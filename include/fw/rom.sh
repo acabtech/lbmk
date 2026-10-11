@@ -71,16 +71,27 @@ mkpayload_grub()
 	done < "$xbtmp/gmod.list" || \
 	    err "can't read gmod.list '$srcdir'" mkpayload_grub "$@"; :
 
+	x_ chkvar "$xbtmp" xbtmp
+
 	garch="i386-coreboot"
-	[ "$target" = "efi" ] && \
+	gmsg="EFI setup"
+	gcmd="fwsetup"
+
+	x_ cp "$grubdata/grub.cfg" "$xbtmp/grubins.cfg"
+
+	if [ "$target" = "efi" ]; then
 		garch="x86_64-efi"
+		printf "\nmenuentry '%s  [q]' --hotkey='q' {\n\t%s\n}\n" >> \
+		    "$xbtmp/grubins.cfg" "$gmsg" "$gcmd" || \
+		    err "can't insert reboot command" mkpayload_grub "$@"
+	fi
 
 	x_ "$srcdir/grub-mkstandalone" \
 	    --grub-mkimage="$srcdir/grub-mkimage" \
 	    -O $garch -o "$srcdir/grub.elf" -d "${srcdir}/grub-core/" \
 	    --fonts= --themes= --locales=  --modules="${grub_modules# }" \
 	    --install-modules="" \
-	    "/boot/grub/grub_default.cfg=$grubdata/grub.cfg" \
+	    "/boot/grub/grub_default.cfg=$xbtmp/grubins.cfg" \
 	    "/boot/grub/grub.cfg=$grubdata/memdisk.cfg"; :
 
 	x_ printf "%s\n" "$grub_modules" > "$srcdir/grub.modlist" || :; :
