@@ -77,11 +77,7 @@ usbserial_usbdebug
 video_bochs
 video_cirrus
 virtionet
-xen_boot
 xhci
 xnu
 xnu_uuid
 xnu_uuid_test
-zfs
-zfscrypt
-zfsinfo
