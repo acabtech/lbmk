@@ -54,7 +54,7 @@ mkpayload_grub()
 
 	while read -r gmod; do
 		mod_blacklist="$mod_blacklist $gmod"
-	done < "$grubdata/blacklist.mod" || \
+	done < "$grubdata/blacklist/$target" || \
 	    err "can't read blacklist '$srcdir'" mkpayload_grub "$@"; :
 
 	while read -r gmod; do
@@ -74,24 +74,15 @@ mkpayload_grub()
 	x_ chkvar "$xbtmp" xbtmp
 
 	garch="i386-coreboot"
-	gmsg="EFI setup"
-	gcmd="fwsetup"
-
-	x_ cp "$grubdata/grub.cfg" "$xbtmp/grubins.cfg"
-
-	if [ "$target" = "efi" ]; then
+	[ "$target" = "efi" ] && \
 		garch="x86_64-efi"
-		printf "\nmenuentry '%s  [q]' --hotkey='q' {\n\t%s\n}\n" >> \
-		    "$xbtmp/grubins.cfg" "$gmsg" "$gcmd" || \
-		    err "can't insert reboot command" mkpayload_grub "$@"
-	fi
 
 	x_ "$srcdir/grub-mkstandalone" \
 	    --grub-mkimage="$srcdir/grub-mkimage" \
 	    -O $garch -o "$srcdir/grub.elf" -d "${srcdir}/grub-core/" \
 	    --fonts= --themes= --locales=  --modules="${grub_modules# }" \
 	    --install-modules="" \
-	    "/boot/grub/grub_default.cfg=$xbtmp/grubins.cfg" \
+	    "/boot/grub/grub_default.cfg=$grubdata/config/$target" \
 	    "/boot/grub/grub.cfg=$grubdata/memdisk.cfg"; :
 
 	x_ printf "%s\n" "$grub_modules" > "$srcdir/grub.modlist" || :; :
