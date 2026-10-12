@@ -34,10 +34,6 @@ else
 	set timeout=8
 fi
 
-if [ -f (cbfsdisk)/keymap.gkb ]; then
-	keymap (cbfsdisk)/keymap.gkb
-fi
-
 function try_user_config {
 	if [ "${1}" = "(proc)" ]; then
 		return 0

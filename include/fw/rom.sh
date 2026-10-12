@@ -494,10 +494,13 @@ add_grub()
 		cbfs "$tmprom" "$grubdata/background/background1280x800.png" \
 		    "background.png" raw; :
 
-	[ "$grubtree" != "efi" ] && \
-		x_ add_grub_coreboot_payloads; :
-
-	fx_ "cprom_grub" x_ find "$grubdata/keymap" -type f -name "*.gkb"
+	if [ "$grubtree" = "efi" ]; then
+		# edk2 payload, with efi grub (pe32) - NOTE: US Qwerty only
+		cprom edk2
+	else
+		# grub as primary payload
+		x_ add_grub_coreboot_payloads
+	fi
 }
 
 # only used on payload_grub (not edk2 grub)
@@ -507,6 +510,9 @@ add_grub_coreboot_payloads()
 	    "fallback/payload"
 
 	add_memtest86plus
+
+	# multiple images with different keymaps
+	fx_ "cprom grub" x_ find "$grubdata/keymap" -type f -name "*.gkb"
 }
 
 add_memtest86plus()
@@ -529,17 +535,6 @@ add_uboot()
 	cbfs "$tmprom" "$ubootelf" "fallback/payload"
 
 	cprom uboot
-}
-
-# prepare the final image in bin/ for user installation:
-
-cprom_grub()
-{
-	if [ "$grubtree" = "efi" ]; then
-		cprom edk2 "$@" # grub efi inside edk2 payload
-	else
-		cprom grub "$@"
-	fi
 }
 
 cprom()
