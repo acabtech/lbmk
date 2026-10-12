@@ -75,9 +75,9 @@ function try_user_config {
 	done
 }
 
-menuentry 'Attempt to auto-boot your Linux distro  [o]' --hotkey='o' {
+menuentry 'Attempt to auto-boot Linux (USB attempted first)  [o]' --hotkey='o' {
 
-	for vol in (*); do
+	for vol in (usb*) (*); do
 		try_user_config "${vol}"
 		echo
 	done
@@ -96,12 +96,6 @@ menuentry 'Attempt to auto-boot your Linux distro  [o]' --hotkey='o' {
 	done
 
 	true # Prevent pager requiring to accept each line instead of whole screen
-}
-
-menuentry 'Boot from USB  [s]' --hotkey='s' {
-	for vol in (usb*); do
-		try_user_config "${vol}"
-	done
 }
 
 if [ -f (cbfsdisk)/img/memtest ]; then
