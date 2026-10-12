@@ -1,0 +1,29 @@
+From d5b06148562a36cc6be82593979beaa5277bac8c Mon Sep 17 00:00:00 2001
+From: Leah Rowe <leah@libreboot.org>
+Date: Mon, 12 Oct 2026 10:08:07 +0100
+Subject: [PATCH 1/1] don't restore ipxe git files
+
+not needed in lbmk as it re-copies the entire source for
+each build. these git files can't be restored in release
+mode on lbmk, because .git no longer exists in ipxe.
+
+Signed-off-by: Leah Rowe <leah@libreboot.org>
+---
+ payloads/external/iPXE/Makefile | 1 -
+ 1 file changed, 1 deletion(-)
+
+diff --git a/payloads/external/iPXE/Makefile b/payloads/external/iPXE/Makefile
+index 54940ac3e5..1b16972393 100644
+--- a/payloads/external/iPXE/Makefile
++++ b/payloads/external/iPXE/Makefile
+@@ -59,7 +59,6 @@ else
+ 	$(MAKE) -C $(project_dir)/src $(IPXE_BUILD_TARGET) $(PXE_MAKE_OPTS)
+ endif
+ 	cp $(project_dir)/src/$(IPXE_BUILD_TARGET) $(project_dir)/ipxe.rom
+-	cd $(project_dir) && git restore src/config/console.h src/config/serial.h src/config/general.h
+ 
+ clean:
+ 	test -d $(project_dir) && $(MAKE) -C $(project_dir)/src veryclean || exit 0
+-- 
+2.47.3
+
