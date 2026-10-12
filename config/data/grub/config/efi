@@ -109,6 +109,6 @@ menuentry 'Reboot  [r]' --hotkey='r' {
 	reboot
 }
 
-menuentry 'EFI setup  [r]' --hotkey='r' {
+menuentry 'EFI setup  [q]' --hotkey='q' {
 	fwsetup
 }
