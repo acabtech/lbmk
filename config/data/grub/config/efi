@@ -15,8 +15,15 @@ gfxpayload=keep
 # otherwise you get two competing outputs
 terminal_output gfxterm
 
-terminal_input --append at_keyboard
-terminal_input --append usb_keyboard
+# use edk2 driver only, for input. grub has
+# a working driver in efi that only works on ps/2
+# keyboards; we can add ehci/xhci, but we need to
+# blacklist those when not including nativedisk,
+# for reliable nvme/sata and usb boot
+# TODO:
+# this means edk2 needs to handle keymaps.
+
+terminal_input console
 
 for dt in cbfsdisk memdisk; do
 	for it in png jpg; do
