@@ -511,8 +511,7 @@ add_grub_coreboot_payloads()
 
 	add_memtest86plus
 
-	# multiple images with different keymaps
-	fx_ "cprom grub" x_ find "$grubdata/keymap" -type f -name "*.gkb"
+	cprom grub
 }
 
 add_memtest86plus()
@@ -555,24 +554,10 @@ cprom()
 		newrom="${newrom%.rom}_${tmpnew%.gkb}.rom"
 	fi
 
-	irom="$tmprom"
-
-	if [ $# -gt 0 ]; then
-		irom="$(mktemp || err "!mk irom, $(echo "$@")")" || \
-		    err "can't copy rom" "cprom" "$@"
-
-		x_ cp "$tmprom" "$irom" && cpcmd="mv"
-
-		if [ "${1%.gkb}" != "$1" ]; then
-			x_ chkvar "$grubdata" grubdata
-			cbfs "$irom" "$grubdata/keymap/$tmpnew" keymap.gkb raw
-		fi
-	fi
-
 	printf "Creating new %s image: '%s'\n" "$projectname" "$newrom"
 
 	x_ mkdir -p "bin/$target"
-	x_ $cpcmd "$irom" "$newrom"
+	x_ $cpcmd "$tmprom" "$newrom"
 }
 
 cbfs()
