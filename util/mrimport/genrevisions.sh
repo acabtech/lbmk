@@ -206,8 +206,9 @@ mkmrtarget()
 	    memtest86plus_submodule
 	x_ ln -s ../../memtest86plus/default/ memtest86plus_tree
 	x_ ln -s ../../../data/grub/ grub_data
-	x_ ln -s ../../../submodule/grub/efi/ grub_submodule
-	x_ ln -s ../../grub/efi/ grub_tree
+	x_ ln -s ../../../submodule/grub/default/ grub_submodule
+	x_ ln -s ../../grub/efi grub_target
+	x_ ln -s ../../grub/default grub_tree
 	) || err "can't make csmwrap and memtest86plus symlinks"; :
 }
 
