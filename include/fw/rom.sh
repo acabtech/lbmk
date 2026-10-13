@@ -356,7 +356,7 @@ mkcorebootbin_real()
 	fi
 
 	if [ -n "$payload_edk2" ] || [ "$edk2_inserted" = "y" ]; then
-		mk_coreboot_with edk2
+		mk_coreboot_with edk2_grub_seabios
 	fi
 
 	[ "$edk2_inserted" = "y" ] && \
@@ -410,7 +410,7 @@ add_cbfs_option()
 	x_ "$cbfstool" "$tmprom" add-int -i "$op_arg" -n "option/$op_name"
 }
 
-add_edk2()
+add_edk2_grub_seabios()
 {
 	# allowed modes for edk2: libgfxinit_corebootfb, fspgop, normal
 
@@ -496,7 +496,7 @@ add_grub()
 
 	if [ "$grubtree" = "efi" ]; then
 		# edk2 payload, with efi grub (pe32) - NOTE: US Qwerty only
-		cprom edk2
+		cprom edk2_grub_seabios
 	else
 		# grub as primary payload
 		x_ add_grub_coreboot_payloads
