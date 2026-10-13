@@ -69,7 +69,7 @@ check_release()
 	*_src.tar.xz)
 		err "'$archive' is a src archive!" "check_release" "$@"
 		;;
-	grub_*|seagrub_*|custom_*|seauboot_*|seabios_withgrub_*)
+	grub_*|seagrub_*|custom_*|seauboot_*|seabios_withgrub_*|edk2_*)
 		err "'$archive' is a ROM image" "check_release" "$@"
 		;;
 	*.tar.xz) _stripped_prefix="${archivename#*_}"
