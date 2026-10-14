@@ -11,7 +11,7 @@ boot firmware on
 [supported motherboards](https://libreboot.org/docs/install/#which-systems-are-supported-by-libreboot). It replaces proprietary vendor BIOS/UEFI implementations, by
 * Using coreboot to initialize the hardware (e.g. memory controller, CPU, etc.) while
   minimizing unwanted functionality (e.g. backdoors such as the Intel Management Engine)
-* ... which runs a payload such as SeaBIOS, GRUB, or U-Boot
+* ... which runs a payload such as EDK2, SeaBIOS, GRUB, or U-Boot
 * ... which loads your operating system's boot loader (BSD and Linux-based
   [systems](systems) are supported).
 
