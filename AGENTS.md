@@ -12,13 +12,9 @@ we only accept contributions submitted by humans.
 if AI generated contributions are found, they will be removed. no exceptions.
 
 more articles about the perils of AI, because libreboot doesn't need to
-reinvent the wheel:
-
-<https://asahilinux.org/llm-policy/>
+reinvent the wheel. This article explains why AI is bad:
 
 <https://blog.codeberg.org/protecting-our-floss-commons-from-llms.html>
-
-<https://dustycloud.org/blog/faulty-towers-vibe-sickness-and-the-vibe-bobsled/>
 
 AI makes you stupid. it will turn the greatest hacker that ever lived into
 a useless fool. don't fall for the hype. stay away from AI.
