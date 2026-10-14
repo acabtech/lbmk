@@ -266,7 +266,7 @@ try_fetch_curl()
 
 try_curl()
 {
-	ua="Mozilla/5.0 (Windows NT 10.0; rv:91.0) Gecko/20100101 Firefox/91.0"
+	ua="Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:157.0) Gecko/20100101 Firefox/157.0"
 
 	( x_ curl --location --retry 3 -A "$ua" "$2" -o "$1" ) \
 	    || ( x_ wget --tries 3 -U "$ua" "$2" -O "$1" ) || return 1; :
