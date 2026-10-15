@@ -117,6 +117,10 @@ cook_coreboot_config()
 	[ -n "$mode" ] && return 0
 	[ -f "$srcdir/$cfgname" ] || return 0
 
+	printf "CONFIG_LOCALVERSION=\"%s %s\"\n" "$projectname" "$version" \
+	    >> "$srcdir/$cfgname" || \
+	    err "can't write to coreboot config" cook_coreboot_config "$@"
+
 	x_ make -C "$srcdir" olddefconfig
 
 	[ "$XBMK_RELEASE" != "y" ] && [ "$skip_gbe_cook" != "y" ] && \

@@ -1,0 +1,28 @@
+From 9bff4403a3fedf086c983cbdd213ff649de24f35 Mon Sep 17 00:00:00 2001
+From: Leah Rowe <leah@libreboot.org>
+Date: Thu, 15 Oct 2026 21:56:18 +0100
+Subject: [PATCH 1/1] libreboot, not coreboot, in printk
+
+for identicfication by upstreams
+
+Signed-off-by: Leah Rowe <leah@libreboot.org>
+---
+ src/console/init.c | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/src/console/init.c b/src/console/init.c
+index d4818580e4..df6d2b6609 100644
+--- a/src/console/init.c
++++ b/src/console/init.c
+@@ -87,7 +87,7 @@ asmlinkage void console_init(void)
+ 
+ 	car_set_var(console_inited, 1);
+ 
+-	printk(BIOS_NOTICE, "\n\ncoreboot-%s%s %s " ENV_STRING " starting (log level: %i)...\n",
++	printk(BIOS_NOTICE, "\n\nlibreboot-%s%s %s " ENV_STRING " starting (log level: %i)...\n",
+ 	       coreboot_version, coreboot_extra_version, coreboot_build,
+ 	       get_log_level());
+ }
+-- 
+2.47.3
+
