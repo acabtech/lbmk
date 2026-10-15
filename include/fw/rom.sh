@@ -584,12 +584,13 @@ cbfs()
 
 mkcoreboottar()
 {
+	mkrom_tarball "bin/$target"
+
 	if [ "$target" = "$tree" ] || [ "$XBMK_RELEASE" != "y" ] || \
 	    [ "$release" = "n" ]; then
 		return 0
 	fi
 
-	mkrom_tarball "bin/$target"
 	x_ "$mk" inject "bin/${relname}_${target}.tar.xz" nuke
 }
 
