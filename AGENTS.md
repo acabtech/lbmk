@@ -1,23 +1,25 @@
-fuck no. AI can get fucked. have a nice day.
-
-think for yourself. AI will only ruin your mind and deskill you. here are some
-articles:
-
 think AI makes you super hacker? think again:
 <https://arxiv.org/abs/2507.09089>
 
-libreboot project is actively discriminatory towards non-human intelligence.
-we only accept contributions submitted by humans.
-
-if AI generated contributions are found, they will be removed. no exceptions.
+libreboot will not accept AI-generated contributions in any of its
+repositories. efforts will be made over time to delete any AI-generated code
+that it finds in e.g. upstream projects.
 
 more articles about the perils of AI, because libreboot doesn't need to
 reinvent the wheel. This article explains why AI is bad:
 
+this article explains why AI is bad:
 <https://blog.codeberg.org/protecting-our-floss-commons-from-llms.html>
 
 AI makes you stupid. it will turn the greatest hacker that ever lived into
-a useless fool. don't fall for the hype. stay away from AI.
+a useless fool. it doesn't take much to understand why; imagine when you were
+at school that you didn't have to think anymore, because someone just gave
+you all the right answers. you might get your homework done faster and maybe
+even get better results in exams, but then you're not learning anything
+anymore. when the help is removed, you realise that you knew nothing and you
+coud do nothing - and that is what AI does. it deskills people at a scale
+unprecedented in human history. one might say that it is a weapon of mass
+intellectual destruction.
 
 also look at these list of projects that use AI, or do not use it, if you
 want to avoid it:
@@ -25,10 +27,6 @@ want to avoid it:
 <https://codeberg.org/ethical-foss/open-slopware>
 
 <https://noai.starlightnet.work/list.html>
-
-and here are some organisations against AI if you want to organise maybe:
-
-<https://stopgenai.com/>
 
 or just watch the futurama episode "the day the earth stood stupid". that is
 a pretty accurate depiction of what would happen if AI got any stronger.
@@ -43,9 +41,7 @@ unprecedented control over human thought through manipulation of information,
 and control over what information is presented through filtering (what they
 call training). AI is a threat to the health and democracy of our entire world.
 
-libreboot will not facilitate its use. AI is the most dangerous technology ever
-invented by human beings.
+AI is the most dangerous technology ever invented by human beings.
 
-one more swing for the road:
-
-Fuck generative AI.
+no exceptions. libreboot will not in any way welcome or facilitate the use
+of AI within the libreboot project.
