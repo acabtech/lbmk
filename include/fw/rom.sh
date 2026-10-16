@@ -305,6 +305,8 @@ mkcorebootbin_real()
 {
 	[ "$target" = "$tree" ] && return 0
 
+	payload_none="n" # will be overridden later
+
 	x_ chkvar "$xbtmp" xbtmp
 
 	tmprom="$xbtmp/coreboot.rom"
@@ -341,22 +343,24 @@ mkcorebootbin_real()
 
 	prep_tmprom
 
-	if grep "CONFIG_PAYLOAD_EDK2=y" "$buildcfg" 1>/dev/null || \
-	    [ "$tree" = "mrchromebox" ]; then
-		edk2_inserted="y" # skip inserting later on
-	fi		
+	while read -r testpayload; do
+		[ "$testpayload" = "CONFIG_PAYLOAD_EDK2=y" ] && \
+			edk2_inserted="y"; : # skip inserting later on
+		[ "$testpayload" = "CONFIG_PAYLOAD_NONE=y" ] && \
+			payload_none="y"; :
+	done < "$buildcfg" || \
+	    err "can't read config (edk2) '$buildfcg'" mkcorebootbin_real "$@"
 
-	if ! grep "CONFIG_PAYLOAD_NONE=y" "$buildcfg" 1>/dev/null; then
-		if [ "$edk2_inserted" != "y" ]; then
+	if [ "$payload_none" != "y" ] && \
+	    [ "$edk2_inserted" != "y" ]; then
 
-			# if edk2_inserted=y, then we're building edk2,
-			# for which lbmk does further processing. we
-			# will otherwise lean entirely on coreboot.git
+		# if edk2_inserted=y, then we're building edk2,
+		# for which lbmk does further processing. we
+		# will otherwise lean entirely on coreboot.git
 
-			cprom custom
-			prep_tmprom
-			return 0
-		fi
+		cprom custom
+		prep_tmprom
+		return 0
 	fi
 
 	if [ -n "$payload_edk2" ] || [ "$edk2_inserted" = "y" ]; then
