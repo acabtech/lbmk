@@ -351,6 +351,9 @@ mkcorebootbin_real()
 	done < "$buildcfg" || \
 	    err "can't read config (edk2) '$buildfcg'" mkcorebootbin_real "$@"
 
+	[ "$tree" = "mrchromebox" ] && \
+		edk2_inserted="y"; :
+
 	if [ "$payload_none" != "y" ] && \
 	    [ "$edk2_inserted" != "y" ]; then
 
