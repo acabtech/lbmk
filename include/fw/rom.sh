@@ -340,6 +340,10 @@ mkcorebootbin_real()
 		payload_crabefi=""
 	fi
 
+	# disable crabEFI for release - not yet tested as standalone payload
+	[ "$XBMK_RELEASE" = "y" ] && \
+		payload_crabefi=""
+
 	$if_skip_build \
 		return 0
 
