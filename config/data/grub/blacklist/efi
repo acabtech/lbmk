@@ -43,7 +43,6 @@ pata
 pbkdf2_test
 pci
 rsa_sexp_test
-serial
 setjmp_test
 shift_test
 signature_test

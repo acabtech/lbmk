@@ -35,7 +35,6 @@ part_sunpc
 pbkdf2_test
 pci
 rsa_sexp_test
-serial
 setjmp_test
 shift_test
 signature_test
@@ -44,10 +43,6 @@ spkmodem
 strtoull_test
 tftp
 tga
-usbserial_common
-usbserial_ftdi
-usbserial_pl2303
-usbserial_usbdebug
 video_bochs
 video_cirrus
 virtionet
