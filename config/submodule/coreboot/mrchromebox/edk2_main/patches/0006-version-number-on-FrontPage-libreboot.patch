@@ -18,15 +18,15 @@ index 8765020180..b09a914a29 100644
  
 -      // Allocate buffer: " FW: " (5) + version + " " (1) + date + null
 -      BufferSize = (5 + StrLen (FwVersion) + 1 + StrLen (FwDate) + 1) * sizeof (CHAR16);
-+      // Allocate buffer: " Libreboot 26.10 Ominous Olive - https://libreboot.org/" + null
-+      BufferSize = 56 * sizeof (CHAR16);
++      // Allocate buffer: " Libreboot 26.10rev1 Ominous Olive - https://libreboot.org/" + null
++      BufferSize = 60 * sizeof (CHAR16);
        TmpBuffer  = AllocateZeroPool (BufferSize);
  
 -      StrCatS (TmpBuffer, BufferSize / sizeof (CHAR16), L" FW: ");
 -      StrCatS (TmpBuffer, BufferSize / sizeof (CHAR16), FwVersion);
 -      StrCatS (TmpBuffer, BufferSize / sizeof (CHAR16), L" ");
 -      StrCatS (TmpBuffer, BufferSize / sizeof (CHAR16), FwDate);
-+      StrCatS (TmpBuffer, BufferSize / sizeof (CHAR16), L" Libreboot 26.10 Ominous Olive - https://libreboot.org/");
++      StrCatS (TmpBuffer, BufferSize / sizeof (CHAR16), L" Libreboot 26.10rev1 Ominous Olive - https://libreboot.org/");
  
        HiiSetString (gFrontPagePrivate.HiiHandle, STRING_TOKEN (STR_FRONT_PAGE_BIOS_VERSION), TmpBuffer, NULL);
  
