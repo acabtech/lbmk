@@ -1,7 +1,9 @@
 ahci
 appleldr
 argon2_test
+at_keyboard
 asn1_test
+bsd
 bswap_test
 cmp_test
 crypto_cipher_mode_test
@@ -16,6 +18,7 @@ geli
 gettext
 hello
 http
+keylayouts
 legacy_password_test
 macbless
 mldsa_test
@@ -50,6 +53,7 @@ strtoull_test
 tftp
 tga
 uhci
+usb_keyboard
 usbms
 usbserial_common
 usbserial_ftdi

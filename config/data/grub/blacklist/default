@@ -1,6 +1,7 @@
 appleldr
 argon2_test
 asn1_test
+bsd
 bswap_test
 cmp_test
 crypto_cipher_mode_test
