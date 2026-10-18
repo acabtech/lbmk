@@ -58,6 +58,7 @@ usbserial_common
 usbserial_ftdi
 usbserial_pl2303
 usbserial_usbdebug
+usb
 usbtest
 video_bochs
 video_cirrus
