@@ -361,7 +361,7 @@ mkcorebootbin_real()
 		# for which lbmk does further processing. we
 		# will otherwise lean entirely on coreboot.git
 
-		cprom custom
+		cprom "custom"
 		prep_tmprom
 		return 0
 	fi
@@ -375,10 +375,11 @@ mkcorebootbin_real()
 			# the coreboot build system was used for the payload;
 			# so ends our post-processing on coreboot edk2 builds
 
+	[ "$payload_grub" = "y" ] && \
+		payload_seabios="y"
+
 	[ "$payload_seabios" = "y" ] && \
 		mk_coreboot_with seabios
-	[ "$payload_grub" = "y" ] && \
-		mk_coreboot_with grub
 	[ "$payload_uboot" = "arm64" ] && \
 		mk_coreboot_with uboot; :
 
@@ -441,7 +442,7 @@ add_edk2_grub_seabios()
 	# inserted and the logic to insert the coreboot one is skipped
 
 	# actual rom will begin with edk2_, not grub_, due to srcdir path
-	mk_coreboot_with grub
+	add_grub
 }
 
 edk2path()
@@ -486,17 +487,24 @@ add_seabios()
 		cbfs "$tmprom" "$seavgabiosrom" vgaroms/seavgabios.bin raw
 	fi
 
-	add_memtest86plus
+	[ "$payload_memtest" = "y" ] && \
+		cbfs "$tmprom" \
+		    "elf/memtest86plus/default/default/noconfig/mt86plus" \
+		    img/memtest; :
 
-	cprom seabios
+	[ "$payload_grub" = "y" ] && \
+		add_grub
+
+	if [ "$payload_grub" = "y" ]; then
+		cprom "seabios_grub"
+	else
+		cprom "seabios"
+	fi
 }
 
 add_grub()
 {
 	x_ chkvar "$grubdata" grubdata
-
-	[ "$initmode" = "normal" ] && \
-		return 1 # no gfxinit required by grub ("normal" not allowed)
 
 	[ -z "$grubtree" ] && \
 		grubtree="default"
@@ -507,30 +515,13 @@ add_grub()
 
 	if [ "$grubtree" = "efi" ]; then
 		# edk2 payload, with efi grub (pe32) - NOTE: US Qwerty only
-		cprom edk2_grub_seabios
+		cprom "edk2_grub_seabios"
 	else
 		# grub as primary payload
-		x_ add_grub_coreboot_payloads
-	fi
-}
-
-# only used on payload_grub (not edk2 grub)
-add_grub_coreboot_payloads()
-{
-	cbfs "$tmprom" "elf/grub/$grubtree/$grubtree/noconfig/grub.elf" \
-	    "fallback/payload"
-
-	add_memtest86plus
-
-	cprom grub
-}
-
-add_memtest86plus()
-{
-	[ "$payload_memtest" = "y" ] && \
 		cbfs "$tmprom" \
-		    "elf/memtest86plus/default/default/noconfig/mt86plus" \
-		    img/memtest; :
+		    "elf/grub/$grubtree/$grubtree/noconfig/grub.elf" \
+		    "img/grub2"
+	fi
 }
 
 add_uboot()
@@ -544,7 +535,7 @@ add_uboot()
 
 	cbfs "$tmprom" "$ubootelf" "fallback/payload"
 
-	cprom uboot
+	cprom "uboot"
 }
 
 cprom()
@@ -555,15 +546,10 @@ cprom()
 
 	cpcmd="cp"
 
-	tmpnew=""
 	newrom="bin/$target/${pname}_${target}_$initmode.rom"
 
 	[ -n "$displaymode" ] && \
 		newrom="${newrom%.rom}_$displaymode.rom"
-	if [ $# -gt 0 ] && [ "${1%.gkb}" != "$1" ]; then
-		tmpnew="${1##*/}"
-		newrom="${newrom%.rom}_${tmpnew%.gkb}.rom"
-	fi
 
 	printf "Creating new %s image: '%s'\n" "$projectname" "$newrom"
 
