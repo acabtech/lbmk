@@ -4,8 +4,6 @@
 
 set prefix=(memdisk)/boot/grub
 
-insmod at_keyboard
-insmod usb_keyboard
 insmod regexp
 
 gfxpayload=keep
