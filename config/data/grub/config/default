@@ -98,6 +98,13 @@ menuentry 'Attempt to auto-boot Linux (USB attempted first)  [o]' --hotkey='o' {
 	true # Prevent pager requiring to accept each line instead of whole screen
 }
 
+if [ -f (cbfsdisk)/img/crabefi ]; then
+menuentry 'CrabEFI UEFI payload (64-bit CPU required)  [j]' --hotkey='j' {
+	set root='cbfsdisk'
+	chainloader /img/crabefi
+}
+fi
+
 if [ -f (cbfsdisk)/img/memtest ]; then
 menuentry 'Load MemTest86+  [m]' --hotkey='m' {
 	set root='cbfsdisk'
@@ -105,6 +112,10 @@ menuentry 'Load MemTest86+  [m]' --hotkey='m' {
 }
 fi
 
+menuentry 'Return to SeaBIOS  [k]' --hotkey='k' {
+	set root='cbfsdisk'
+	chainloader /fallback/payload
+}
 menuentry 'Poweroff  [p]' --hotkey='p' {
 	halt
 }

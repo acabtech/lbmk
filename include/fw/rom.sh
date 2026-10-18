@@ -335,8 +335,10 @@ mkcorebootbin_real()
 
 	[ "$payload_memtest" != "y" ] && \
 		payload_memtest="n"
-	[ "$(uname -m)" != "x86_64" ] && \
+	if [ "$(uname -m)" != "x86_64" ]; then
 		payload_memtest="n"
+		payload_crabefi=""
+	fi
 
 	$if_skip_build \
 		return 0
@@ -376,6 +378,9 @@ mkcorebootbin_real()
 			# so ends our post-processing on coreboot edk2 builds
 
 	[ "$payload_grub" = "y" ] && \
+		payload_seabios="y"
+
+	[ -n "$payload_crabefi" ] && \
 		payload_seabios="y"
 
 	[ "$payload_seabios" = "y" ] && \
@@ -497,10 +502,26 @@ add_seabios()
 	[ "$payload_grub" = "y" ] && \
 		add_grub
 
+	# tree hardcoded because we assume it will always be just one,
+	# but we might want multiple target configs in the future
+	[ -n "$payload_crabefi" ] && \
+	    [ "$displaymode" != "txtmode" ] && \
+		cbfs "$tmprom" \
+		    "elf/crabefi/default/$payload_crabefi/noconfig/crabefi" \
+		    img/crabefi; :
+
 	if [ "$payload_grub" = "y" ]; then
-		cprom "seabios_grub"
+		if [ -n "$payload_crabefi" ]; then
+			cprom "seabios_grub_crabefi"
+		else
+			cprom "seabios_grub"
+		fi
 	else
-		cprom "seabios"
+		if [ -n "$payload_crabefi" ]; then
+			cprom "seabios_crabefi"
+		else
+			cprom "seabios"
+		fi
 	fi
 }
 
