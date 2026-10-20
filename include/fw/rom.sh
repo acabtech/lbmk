@@ -442,7 +442,16 @@ add_seabios()
 		add_grub
 
 	if [ "$payload_grub" = "y" ]; then
-		cprom "seabios_grub"
+
+		# SeaBIOS without auto-loading GRUB; US QWERTY layout
+		cprom "seabios"
+
+		# multiple images with keymaps, and GRUB first in bootorder:
+
+		cbfs "$tmprom" "$grubdata/bootorder" bootorder raw
+
+		fx_ "cprom seagrub" \
+		    x_ find "$grubdata/keymap" -type f -name "*.gkb"
 	else
 		cprom "seabios"
 	fi
@@ -492,15 +501,37 @@ cprom()
 
 	cpcmd="cp"
 
+	tmpnew=""
 	newrom="bin/$target/${pname}_${target}_$initmode.rom"
 
 	[ -n "$displaymode" ] && \
 		newrom="${newrom%.rom}_$displaymode.rom"
 
+	irom="$tmprom"
+
+	# keymapped GRUB images
+	if [ $# -gt 0 ] && [ "${1%.gkb}" != "$1" ]; then
+
+		tmpnew="${1##*/}"
+		newrom="${newrom%.rom}_${tmpnew%.gkb}.rom"
+
+		irom="$(mktemp || err "!mk irom, $(echo "$@")")" || \
+		    err "can't copy rom" "cprom" "$@"
+
+		x_ cp "$tmprom" "$irom"
+
+		cpcmd="mv"
+
+		if [ "${1%.gkb}" != "$1" ]; then
+			x_ chkvar "$grubdata" grubdata
+			cbfs "$irom" "$grubdata/keymap/$tmpnew" keymap.gkb raw
+		fi
+	fi
+
 	printf "Creating new %s image: '%s'\n" "$projectname" "$newrom"
 
 	x_ mkdir -p "bin/$target"
-	x_ $cpcmd "$tmprom" "$newrom"
+	x_ $cpcmd "$irom" "$newrom"
 }
 
 cbfs()

@@ -105,6 +105,11 @@ menuentry 'Load MemTest86+  [m]' --hotkey='m' {
 }
 fi
 
+menuentry 'Return to SeaBIOS  [q]' --hotkey='q' {
+	set root='cbfsdisk'
+	chainloader /fallback/payload
+}
+
 menuentry 'Poweroff  [p]' --hotkey='p' {
 	halt
 }
