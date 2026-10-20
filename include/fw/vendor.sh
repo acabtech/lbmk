@@ -15,7 +15,6 @@
 
 x_ chkvar "$xbmkpwd" xbmkpwd
 
-e6400_unpack="$xbmkpwd/src/bios_extract/default/dell_inspiron_1100_unpacker.py"
 me7updateparser="$xbmkpwd/util/me7_update_parser/me7_update_parser.py"
 pfs_extract="$xbmkpwd/src/biosutilities/default/Dell_PFS_Extract.py"
 uefiextract="$xbmkpwd/elf/uefitool/default/default/noconfig/uefiextract"
@@ -26,23 +25,22 @@ vfix="DO_NOT_FLASH_YET._FIRST,_INJECT_FILES_VIA_INSTRUCTIONS_ON_LIBREBOOT.ORG_"
 
 # lbmk-specific extension to the "checkvars" variable (not suitable for cbmk)
 checkvarschk="CONFIG_INCLUDE_SMSC_SCH5545_EC_FW CONFIG_HAVE_MRC \
-    CONFIG_HAVE_ME_BIN CONFIG_LENOVO_TBFW_BIN CONFIG_VGA_BIOS_FILE \
-    CONFIG_FSP_M_FILE CONFIG_FSP_S_FILE CONFIG_KBC1126_FW1 CONFIG_KBC1126_FW2"
+    CONFIG_HAVE_ME_BIN CONFIG_LENOVO_TBFW_BIN CONFIG_FSP_M_FILE \
+    CONFIG_FSP_S_FILE CONFIG_KBC1126_FW1 CONFIG_KBC1126_FW2"
 
 # lbmk-specific extensions to the "checkvars" variable (not suitable for cbmk)
 checkvarsxbmk="CONFIG_ME_BIN_PATH CONFIG_SMSC_SCH5545_EC_FW_FILE \
     CONFIG_FSP_FULL_FD CONFIG_KBC1126_FW1_OFFSET CONFIG_KBC1126_FW2_OFFSET \
-    CONFIG_FSP_USE_REPO CONFIG_VGA_BIOS_ID CONFIG_BOARD_DELL_E6400 \
-    CONFIG_FSP_S_CBFS CONFIG_HAVE_REFCODE_BLOB CONFIG_REFCODE_BLOB_FILE \
-    CONFIG_FSP_FD_PATH CONFIG_IFD_BIN_PATH CONFIG_MRC_FILE CONFIG_FSP_M_CBFS"
+    CONFIG_FSP_USE_REPO CONFIG_FSP_S_CBFS CONFIG_HAVE_REFCODE_BLOB \
+    CONFIG_REFCODE_BLOB_FILE CONFIG_FSP_FD_PATH CONFIG_IFD_BIN_PATH \
+    CONFIG_MRC_FILE CONFIG_FSP_M_CBFS"
 
 # lbmk-specific extensions; general variables
 eval "`newvar cbdir has_hashes hashfile kbc1126_ec_dump mecleaner _pre_dest \
     mfs nuke rom vcfg xromsize _7ztest _dest _dl _dl_bin _me _metmp`"
 
 # lbmk-specific extensions; declared by pkg.cfg files in config/vendor/
-eval "`newvar DL_hash DL_url DL_url_bkup E6400_VGA_bin_hash E6400_VGA_DL_hash \
-    E6400_VGA_DL_url E6400_VGA_DL_url_bkup E6400_VGA_offset E6400_VGA_romname \
+eval "`newvar DL_hash DL_url DL_url_bkup \
     EC_FW1_hash EC_FW2_hash EC_hash EC_url EC_url_bkup FSPFD_hash \
     FSPM_bin_hash FSPS_bin_hash ME11bootguard ME11delta ME11pch ME11sku \
     ME11version ME_bin_hash MEcheck MEclean MEshrink MRC_bin_hash \
@@ -75,10 +73,6 @@ getfiles()
 	[ -n "$CONFIG_KBC1126_FW2" ] && \
 		fetch kbc1126ec "$EC_url" "$EC_url_bkup" "$EC_hash" \
 		    "$CONFIG_KBC1126_FW2" curl "$EC_FW2_hash"
-	[ -n "$CONFIG_VGA_BIOS_FILE" ] && \
-		fetch e6400vga "$E6400_VGA_DL_url" "$E6400_VGA_DL_url_bkup" \
-		    "$E6400_VGA_DL_hash" "$CONFIG_VGA_BIOS_FILE" "curl" \
-		    "$E6400_VGA_bin_hash"
 	[ -n "$CONFIG_HAVE_MRC" ] && \
 		fetch "mrc" "$MRC_url" "$MRC_url_bkup" "$MRC_hash" \
 		    "$CONFIG_MRC_FILE" "curl" "$MRC_bin_hash"
@@ -145,7 +139,6 @@ fetch()
 
 	[ "$dl_type" = "fsp" ] || \
 		extract_archive "$_dl" "$appdir" || \
-		    [ "$dl_type" = "e6400vga" ] || \
 		    err "$_dest $dl_type: !extract" "fetch" "$@"
 
 	x_ extract_$dl_type "$_dl" "$appdir"
@@ -322,30 +315,6 @@ extract_kbc1126ec_dump()
 	x_ "$kbc1126_ec_dump" ec.bin
 }
 
-extract_e6400vga()
-{
-	x_ chkvar "$appdir" appdir
-
-	set +u +e
-
-	if [ -z "$E6400_VGA_offset" ] || [ -z "$E6400_VGA_romname" ]; then
-		err "$board: E6400_VGA_romname/E6400_VGA_offset unset" \
-		    "extract_e6400vga" "$@"
-	fi
-
-	tail -c +$E6400_VGA_offset "$_dl" | gunzip > "$appdir/bios.bin" || :
-
-	(
-	x_ cd "$appdir"
-	x_ e "bios.bin" f
-	"$e6400_unpack" bios.bin || printf "TODO: fix dell extract util\n"
-	) || err "can't extract e6400 vga rom" "extract_e6400vga" "$@"
-
-	x_ cp "$appdir/$E6400_VGA_romname" "$_pre_dest"
-
-	set -u -e
-}
-
 extract_sch5545ec()
 {
 	# full system ROM (UEFI), to extract with UEFIExtract:
@@ -441,10 +410,9 @@ bootstrap()
 	x_ "$mk" -f me_cleaner
 
 	forx 'x_ \"$mk\" -b %s' biosutilities uefitool libarchive
-	x_ "$mk" -f bios_extract # C util not needed. only python scripts.
 
 	[ -d "${kbc1126_ec_dump%/*}" ] && \
-		x_ make -C "$cbdir/util/kbc1126"
+		x_ make -C "$cbdir/util/kbc1126"; :
 }
 
 prep()
