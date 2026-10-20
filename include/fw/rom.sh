@@ -431,9 +431,11 @@ add_seabios()
 		cbfs "$tmprom" "$seavgabiosrom" vgaroms/seavgabios.bin raw
 	fi
 
+	[ -z "$mt86plus" ] && \
+		mt86plus="mt86plus"
 	[ "$payload_memtest" = "y" ] && \
 		cbfs "$tmprom" \
-		    "elf/memtest86plus/default/default/noconfig/mt86plus" \
+		    "elf/memtest86plus/default/default/noconfig/$mt86plus" \
 		    img/memtest; :
 
 	[ "$payload_grub" = "y" ] && \
