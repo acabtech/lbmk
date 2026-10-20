@@ -1,0 +1,43 @@
+From f44847d71dc4e5a5eae51f8cb8be6b059b372b69 Mon Sep 17 00:00:00 2001
+From: Leah Rowe <leah@libreboot.org>
+Date: Tue, 20 Oct 2026 23:49:50 +0100
+Subject: [PATCH 1/1] 5050sff: disable aspm l0 for wifi card fix
+
+aspm l0 caused AER errors in linux, on ron nazarov's
+wireless card. disabling it universally won't break
+anything else.
+
+ron also gave me a sata hotplug change but i didn't
+merge that. this and that change are made at ron's
+behest, ready for libreboot 26.10 rev9.
+
+Signed-off-by: Leah Rowe <leah@libreboot.org>
+---
+ .../variants/optiplex_5050sff/overridetree.cb                | 5 +++--
+ 1 file changed, 3 insertions(+), 2 deletions(-)
+
+diff --git a/src/mainboard/dell/sklkbl_desktops/variants/optiplex_5050sff/overridetree.cb b/src/mainboard/dell/sklkbl_desktops/variants/optiplex_5050sff/overridetree.cb
+index a6d7e72fd1..5e3bad665f 100644
+--- a/src/mainboard/dell/sklkbl_desktops/variants/optiplex_5050sff/overridetree.cb
++++ b/src/mainboard/dell/sklkbl_desktops/variants/optiplex_5050sff/overridetree.cb
+@@ -86,14 +86,15 @@ chip soc/intel/skylake
+ 		device ref pcie_rp9 on
+ 		       register "PcieRpAdvancedErrorReporting[8]" = "1"
+ 		       register "PcieRpLtrEnable[8]" = "true"
+-		       register "PcieRpHotPlug[8]" = "0"
++		       register "PcieRpHotPlug[8]" = "false"
++		       register "pcie_rp_aspm[8]" = "AspmL1"
+ 		end
+ 
+ 		# M.2 SSD
+ 		device ref pcie_rp17 on
+ 		       register "PcieRpAdvancedErrorReporting[16]" = "1"
+ 		       register "PcieRpLtrEnable[16]" = "true"
+-		       register "PcieRpHotPlug[16]" = "0"
++		       register "PcieRpHotPlug[16]" = "false"
+ 		end
+ 	end
+ end
+-- 
+2.47.3
+
