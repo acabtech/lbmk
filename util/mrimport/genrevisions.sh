@@ -222,7 +222,7 @@ mrtargetname()
 
 	mrplatform="$(mrplatformstr "$mrdir")"
 
-	mrtarget="chromebook_${mrplatform}_${mrtarget}_uefi"
+	mrtarget="cros_${mrplatform}_${mrtarget}_uefi"
 
 	printf "%s\n" "$mrtarget";
 }
