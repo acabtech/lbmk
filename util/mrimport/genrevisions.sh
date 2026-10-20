@@ -4,10 +4,10 @@
 # SPDX-License-Identifier: MIT
 
 # Usage: ./scraper.sh PATH
-# PATH is a mrchromebox coreboot clone.
+# PATH is a chromebook coreboot clone.
 
 # This script creates the directory structure inside
-# config/ for importing mrchromebox coreboot into lbmk.
+# config/ for importing chromebook coreboot into lbmk.
 
 # This script outputs a path to a temporary directory
 # containing that structure. Further scripting can then
@@ -36,7 +36,7 @@ main()
 	[ -z "${1-}" ] && err "no/empty path given"
 
 	(
-	x_ cd "${1-}" # arg1 is the mrchromebox coreboot clone. we use current HEAD
+	x_ cd "${1-}" # arg1 is the chromebook coreboot clone. we use current HEAD
 
 	git submodule update --init --checkout 1>/dev/null 2>/dev/null || \
 	    err "cannot update submodules"
@@ -116,11 +116,11 @@ mkmrdirs()
 	mr_commit="$1"
 	mr_repo="$2"
 
-	x_ mkdir -p "$tmpdir/edk2sha" "$tmpdir/module/mrchromebox"
+	x_ mkdir -p "$tmpdir/edk2sha" "$tmpdir/module/chromebook"
 
 	x_ init_tree_cfg "$mr_commit" "$mr_repo" > \
-	    "$tmpdir/module/mrchromebox/target.cfg" \
-	    || err "can't make mrchromebox/target.cfg"
+	    "$tmpdir/module/chromebook/target.cfg" \
+	    || err "can't make chromebook/target.cfg"
 
 	for mrdir in configs/*/*.uefi; do
 		[ -f "$mrdir" ] && prep_mrtarget "$mrdir";
@@ -144,7 +144,7 @@ init_tree_cfg()
 	printf "rev=\"%s\"\n\n" "$mr_commit"
 	printf "build_depend=\"csmwrap/default memtest86plus/default grub/efi\"\n\n"
 
-	printf "tree=\"mrchromebox\"\n\n"
+	printf "tree=\"chromebook\"\n\n"
 
 	printf "grubtree=\"efi\"\n\n"
 
@@ -222,7 +222,7 @@ mrtargetname()
 
 	mrplatform="$(mrplatformstr "$mrdir")"
 
-	mrtarget="mrchromebox_${mrplatform}_${mrtarget}_uefi"
+	mrtarget="chromebook_${mrplatform}_${mrtarget}_uefi"
 
 	printf "%s\n" "$mrtarget";
 }
@@ -246,7 +246,7 @@ init_target_cfg()
 
 	printf "%s\n\n" "$mkgenstr"
 
-	printf "tree=\"mrchromebox\"\n"
+	printf "tree=\"chromebook\"\n"
 	printf "xarch=\"i386-elf\"\n\n"
 
 	printf "grubtree=\"efi\"\n\n"

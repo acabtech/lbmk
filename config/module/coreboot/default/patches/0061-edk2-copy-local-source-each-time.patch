@@ -8,7 +8,7 @@ its submodules will be handled as submodules of coreboot,
 again with a clean copy. payload_edk2 will not be used in
 lbmk, which means we get custom_*.rom in lbmk when building
 
-this is part of a new design: always rely on mrchromebox
+this is part of a new design: always rely on chromebook
 coreboot.git to build edk2 for every chromebook, to ensure
 that the current build configs and files are always used.
 
