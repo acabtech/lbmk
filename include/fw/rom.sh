@@ -295,7 +295,7 @@ mkcorebootbin_real()
 	done < "$buildcfg" || \
 	    err "can't read config (edk2) '$buildfcg'" mkcorebootbin_real "$@"
 
-	[ "$tree" = "mrchromebox" ] && \
+	[ "$tree" = "chromebook" ] && \
 		edk2_inserted="y"; :
 
 	if [ "$payload_none" != "y" ] && \
@@ -391,14 +391,14 @@ add_edk2_grub_seabios()
 
 edk2path()
 {
-	# on non-mrchromebox targets, we only use one edk2 tree,
-	# universal to all boards. on mrchromebox, we support
-	# multiple edk2 payloads all under coreboot/mrchromebox
+	# on non-chromebook targets, we only use one edk2 tree,
+	# universal to all boards. on chromebook, we support
+	# multiple edk2 payloads all under coreboot/chromebook
 
 	edk2dir="elf/coreboot/default"
-	[ "$payload_edk2" != "edk2_mrchromebox" ] && \
-	[ "$payload_edk2" != "edk2_mrchromebox_nohpet" ] && \
-		edk2dir="elf/coreboot/mrchromebox"
+	[ "$payload_edk2" != "edk2_chromebook" ] && \
+	[ "$payload_edk2" != "edk2_chromebook_nohpet" ] && \
+		edk2dir="elf/coreboot/chromebook"
 
 	printf "%s/%s/libgfxinit_corebootfb/UEFIPAYLOAD.fd\n" \
 	    "$edk2dir" "$payload_edk2"
