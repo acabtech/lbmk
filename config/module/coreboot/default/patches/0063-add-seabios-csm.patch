@@ -16,12 +16,12 @@ index 20ed01ca31..b99c2494db 100644
  	:
  
  $(EDK2_PATH): $(WORKSPACE)
--	rm -Rf $(WORKSPACE)/chromebook
+-	rm -Rf $(WORKSPACE)/mrchromebox
 -	mkdir -p $(WORKSPACE)
--	cp -a edk2_src $(WORKSPACE)/chromebook
-+	rm -Rf $(WORKSPACE)/chromebook; \
+-	cp -a edk2_src $(WORKSPACE)/mrchromebox
++	rm -Rf $(WORKSPACE)/mrchromebox; \
 +	mkdir -p $(WORKSPACE); \
-+	cp -a edk2_src $(WORKSPACE)/chromebook; \
++	cp -a edk2_src $(WORKSPACE)/mrchromebox; \
 +	echo "    Adding SeaBIOS CSM build to edk2"; \
 +	cp $(top)/../../../elf/csmwrap/default/default/noconfig/csmwrap.efi \
 +		$(EDK2_PATH)/UefiPayloadPkg/seabios.efi; \
