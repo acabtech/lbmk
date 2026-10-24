@@ -480,16 +480,14 @@ cbfs()
 mkcoreboottar()
 {
 	mkrom_tarball "bin/$target"
+	injectarg="nuke"
 
 	if [ "$target" = "$tree" ] || [ "$XBMK_RELEASE" != "y" ] || \
 	    [ "$release" = "n" ]; then
-		# non-release mode: randomised MAC address
-		x_ "$mk" inject "bin/${relname}_${target}.tar.xz" \
-		    setmac $XBMK_MAC
-	else
-		# release mode: remove vendor files
-		x_ "$mk" inject "bin/${relname}_${target}.tar.xz" nuke
+		injectarg="setmac ${XBMK_MAC-}"
 	fi
+
+	x_ "$mk" inject "bin/${relname}_${target}.tar.xz" $injectarg
 }
 
 # when we do ./mk -u coreboot after an update, a board may have changed to
