@@ -371,19 +371,14 @@ add_seabios()
 	[ "$payload_grub" = "y" ] && \
 		add_grub
 
+	# SeaBIOS without auto-loading GRUB; US QWERTY layout
+	cprom "seabios"
+
 	if [ "$payload_grub" = "y" ]; then
-
-		# SeaBIOS without auto-loading GRUB; US QWERTY layout
-		cprom "seabios"
-
 		# multiple images with keymaps, and GRUB first in bootorder:
-
 		cbfs "$tmprom" "$grubdata/bootorder" bootorder raw
-
 		fx_ "cprom seagrub" \
 		    x_ find "$grubdata/keymap" -type f -name "*.gkb"
-	else
-		cprom "seabios"
 	fi
 }
 
