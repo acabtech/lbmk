@@ -151,6 +151,10 @@ target_name_backward_compatibility()
 	boarddir="$(echo "$boarddir" | \
 	    sed -e 's,pro3500series,pro_3500series,g')"
 
+	# QEMU 32-bit was deleted, because it was the same as the 64-bit one
+	boarddir="$(echo "$boarddir" | \
+	    sed -e 's,qemu_x86_12,qemu_x86_64_12,g')" # inject unused anyway
+
 	# newer target names don't label MRC at all
 	boarddir="$(echo "$boarddir" | sed -e 's,_mrc,,g')"
 	boarddir="$(echo "$boarddir" | sed -e 's,_bmrc,,g')"
