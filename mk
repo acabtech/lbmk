@@ -46,8 +46,8 @@ x_()
 
 err()
 {
-	printf '%s\n' "$@" | awk '{printf "\"%s\" ", $0}'
-	printf "ERROR!\n"
+	printf '%s\n' "$@" | awk '{printf "\"%s\" ", $0}' 1>&2
+	printf "ERROR!\n" 1>&2
 
 	exit 1
 }

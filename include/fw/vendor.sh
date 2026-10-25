@@ -61,36 +61,36 @@ mkdownload()
 getfiles()
 {
 	[ -n "$CONFIG_HAVE_ME_BIN" ] && \
-		fetch intel_me "$DL_url" "$DL_url_bkup" "$DL_hash" \
+		vfetch intel_me "$DL_url" "$DL_url_bkup" "$DL_hash" \
 		    "$CONFIG_ME_BIN_PATH" curl "$ME_bin_hash"
 	[ -n "$CONFIG_INCLUDE_SMSC_SCH5545_EC_FW" ] && \
-		fetch sch5545ec "$SCH5545EC_DL_url" "$SCH5545EC_DL_url_bkup" \
+		vfetch sch5545ec "$SCH5545EC_DL_url" "$SCH5545EC_DL_url_bkup" \
 		    "$SCH5545EC_DL_hash" "$CONFIG_SMSC_SCH5545_EC_FW_FILE" \
 		    "curl" "$SCH5545EC_bin_hash"
 	[ -n "$CONFIG_KBC1126_FW1" ] && \
-		fetch kbc1126ec "$EC_url" "$EC_url_bkup" "$EC_hash" \
+		vfetch kbc1126ec "$EC_url" "$EC_url_bkup" "$EC_hash" \
 		    "$CONFIG_KBC1126_FW1" curl "$EC_FW1_hash"
 	[ -n "$CONFIG_KBC1126_FW2" ] && \
-		fetch kbc1126ec "$EC_url" "$EC_url_bkup" "$EC_hash" \
+		vfetch kbc1126ec "$EC_url" "$EC_url_bkup" "$EC_hash" \
 		    "$CONFIG_KBC1126_FW2" curl "$EC_FW2_hash"
 	[ -n "$CONFIG_HAVE_MRC" ] && \
-		fetch "mrc" "$MRC_url" "$MRC_url_bkup" "$MRC_hash" \
+		vfetch "mrc" "$MRC_url" "$MRC_url_bkup" "$MRC_hash" \
 		    "$CONFIG_MRC_FILE" "curl" "$MRC_bin_hash"
 	[ -n "$CONFIG_REFCODE_BLOB_FILE" ] && \
-		fetch "refcode" "$MRC_url" "$MRC_url_bkup" "$MRC_hash" \
+		vfetch "refcode" "$MRC_url" "$MRC_url_bkup" "$MRC_hash" \
 		    "$CONFIG_REFCODE_BLOB_FILE" "curl" "$REF_bin_hash"
 	[ -n "$CONFIG_LENOVO_TBFW_BIN" ] && \
-		fetch "tbfw" "$TBFW_url" "$TBFW_url_bkup" "$TBFW_hash" \
+		vfetch "tbfw" "$TBFW_url" "$TBFW_url_bkup" "$TBFW_hash" \
 		    "$CONFIG_LENOVO_TBFW_BIN" "curl" "$TBFW_bin_hash"
 	[ -n "$CONFIG_FSP_M_FILE" ] && \
-		fetch "fsp" "$CONFIG_FSP_FD_PATH" "$CONFIG_FSP_FD_PATH" \
+		vfetch "fsp" "$CONFIG_FSP_FD_PATH" "$CONFIG_FSP_FD_PATH" \
 		    "$FSPFD_hash" "$CONFIG_FSP_M_FILE" "copy" "$FSPM_bin_hash"
 	[ -n "$CONFIG_FSP_S_FILE" ] && \
-		fetch "fsp" "$CONFIG_FSP_FD_PATH" "$CONFIG_FSP_FD_PATH" \
+		vfetch "fsp" "$CONFIG_FSP_FD_PATH" "$CONFIG_FSP_FD_PATH" \
 		    "$FSPFD_hash" "$CONFIG_FSP_S_FILE" copy "$FSPS_bin_hash"; :
 }
 
-fetch()
+vfetch()
 {
 	dl_type="$1"
 	dl="$2"
@@ -101,7 +101,7 @@ fetch()
 	dlop="$6"
 	binsum="$7"
 
-	[ -z "$binsum" ] && err "binsum is empty (no checksum)" "fetch" "$@"
+	[ -z "$binsum" ] && err "binsum is empty (no checksum)" "vfetch" "$@"
 
 	x_ chkvar "$xbmkcache" xbmkcache
 	x_ chkvar "$cbdir" cbdir
@@ -139,7 +139,7 @@ fetch()
 
 	[ "$dl_type" = "fsp" ] || \
 		extract_archive "$_dl" "$appdir" || \
-		    err "$_dest $dl_type: !extract" "fetch" "$@"
+		    err "$_dest $dl_type: !extract" "vfetch" "$@"
 
 	x_ extract_$dl_type "$_dl" "$appdir"
 	set -u -e
@@ -155,7 +155,7 @@ fetch()
 	x_ rm -f "$_dest"
 
 	[ -z "$binsum" ] && printf "WARNING: %s: no checksum\n" "$_dest" 1>&2
-	err "Can't safely extract '$_dest', for board '$board'" "fetch" "$@"
+	err "Can't safely extract '$_dest', for board '$board'" "vfetch" "$@"
 }
 
 mkdst()
