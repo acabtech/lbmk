@@ -147,6 +147,10 @@ target_name_backward_compatibility()
 	# for hp8460pintel translated to the new name:
 	boarddir="$(echo "$boarddir" | sed -e 's,0pintel_,0p_gpu_intel_,g')"
 
+	# HP Elite 3500 series
+	boarddir="$(echo "$boarddir" | \
+	    sed -e 's,pro3500series,pro_3500series,g')"
+
 	# newer target names don't label MRC at all
 	boarddir="$(echo "$boarddir" | sed -e 's,_mrc,,g')"
 	boarddir="$(echo "$boarddir" | sed -e 's,_bmrc,,g')"
