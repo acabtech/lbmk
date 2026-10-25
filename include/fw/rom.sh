@@ -316,7 +316,7 @@ add_edk2_grub_seabios()
 	# for GRUB EFI backward compatibility module
 	add_grub_background
 
-	cprom "edk_grub_seabios"
+	cprom "uefi_edk2_grub_seabios"
 }
 
 edk2path()
@@ -370,7 +370,7 @@ add_seabios()
 		add_grub_coreboot_payload
 
 	# SeaBIOS without auto-loading GRUB; US QWERTY layout
-	cprom "seabios"
+	cprom "bios_seabios"
 
 	[ "$payload_grub" = "y" ] && \
 		mk_seagrub_images; :
@@ -396,7 +396,7 @@ mk_seagrub_images()
 {
 	# multiple images with keymaps, and GRUB first in bootorder:
 	cbfs "$tmprom" "$grubdata/bootorder" bootorder raw
-	fx_ "cprom seagrub" x_ find "$grubdata/keymap" -type f -name "*.gkb"
+	fx_ "cprom bios_seagrub" x_ find "$grubdata/keymap" -type f -name "*.gkb"
 }
 
 add_uboot()
@@ -410,7 +410,7 @@ add_uboot()
 
 	cbfs "$tmprom" "$ubootelf" "fallback/payload"
 
-	cprom "uboot"
+	cprom "uefi_uboot"
 }
 
 cprom()
