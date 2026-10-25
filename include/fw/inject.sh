@@ -109,14 +109,45 @@ check_target()
 # old patterns used in previous releases
 target_name_backward_compatibility()
 {
+	boarddir="$board"
+
 	# prevent directory escape
 	boarddir="${boarddir##*/}"
 	boarddir="${boarddir##*.}"
 
 	# newer lbmk revisions don't append these:
-	boarddir="$board"
 	boarddir="${boarddir%_uefi}"
 	boarddir="${boarddir%_bios}"
+
+	# older dell target names had e.g. dell9*, dell3*
+	# newer ones are dell_9, dell_3*
+	boarddir="${boarddir#dell}"
+
+	# e.g. 9020sff later became 9020_sff
+	boarddir="$(echo "$boarddir" | sed -e 's,0sff,0_sff,g')"
+	boarddir="$(echo "$boarddir" | sed -e 's,0usff,0_usff,g')"
+	boarddir="$(echo "$boarddir" | sed -e 's,0mt,0_mt,g')"
+	boarddir="$(echo "$boarddir" | sed -e 's,0cmt,0_cmt,g')"
+	boarddir="$(echo "$boarddir" | sed -e 's,0usdt,0_usdt,g')"
+	boarddir="$(echo "$boarddir" | sed -e 's,0micro,0_micro,g')"
+	boarddir="$(echo "$boarddir" | sed -e 's,0_microsecure,0_micro,g')"
+
+	# newer target names don't label NRI at all
+	boarddir="$(echo "$boarddir" | sed -e 's,_nri,,g')"
+	boarddir="$(echo "$boarddir" | sed -e 's,plibremrc,p,g')"
+
+	# newer target names don't label FSP at all
+	boarddir="$(echo "$boarddir" | sed -e 's,_vfsp,,g')"
+	boarddir="$(echo "$boarddir" | sed -e 's,_fsp,,g')"
+
+	# newer targets say _gpu_intel, not _intelgpu
+	boarddir="$(echo "$boarddir" | sed -e 's,_intelgpu,_gpu_intel,g')"
+	# for hp8460pintel translated to the new name:
+	boarddir="$(echo "$boarddir" | sed -e 's,0pintel_,0p_gpu_intel,g')"
+
+	# newer target names don't label MRC at all
+	boarddir="$(echo "$boarddir" | sed -e 's,_mrc,,g')"
+	boarddir="$(echo "$boarddir" | sed -e 's,_bmrc,,g')"
 
 	# older revisions don't prefix vendoddr/model:
 	for bdfix in config/module/coreboot/*"$boarddir"; do
