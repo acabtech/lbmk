@@ -176,6 +176,9 @@ scankconfig()
 
 modify_mac()
 {
+	[ "${skip_gbe_cook-}" = "y" ] && \
+		return 0
+
 	x_ chkvar "$xbtmp" xbtmp
 	x_ chkvar "$tmpromdir" tmpromdir
 
@@ -211,6 +214,9 @@ remktar()
 	mkrom_tarball "bin/$board" 1>/dev/null
 
 	[ -z "${CONFIG_GBE_BIN_PATH-}" ] && \
+		exit 0
+
+	[ "${skip_gbe_cook-}" = "y" ] && \
 		exit 0
 
 	printf "You can change Intel GbE MAC addresses by doing e.g.:\n"
