@@ -145,7 +145,7 @@ target_name_backward_compatibility()
 	# newer targets say _gpu_intel, not _intelgpu
 	boarddir="$(echo "$boarddir" | sed -e 's,_intelgpu,_gpu_intel,g')"
 	# for hp8460pintel translated to the new name:
-	boarddir="$(echo "$boarddir" | sed -e 's,0pintel_,0p_gpu_intel,g')"
+	boarddir="$(echo "$boarddir" | sed -e 's,0pintel_,0p_gpu_intel_,g')"
 
 	# newer target names don't label MRC at all
 	boarddir="$(echo "$boarddir" | sed -e 's,_mrc,,g')"
