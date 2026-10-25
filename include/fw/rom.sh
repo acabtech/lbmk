@@ -313,12 +313,10 @@ add_edk2_grub_seabios()
 	[ "$edk2_inserted" != "y" ] && \
 		cbfs "$tmprom" "$(edk2path)" "fallback/payload"
 
-	# we add GRUB EFI to EDK2 images, as a boot option, so now
-	# we will use the GRUB logic; in this context, GRUB is already
-	# inserted and the logic to insert the coreboot one is skipped
+	# for GRUB EFI backward compatibility module
+	add_grub_background
 
-	# actual rom will begin with edk2_, not grub_, due to srcdir path
-	add_grub
+	cprom "edk_grub_seabios"
 }
 
 edk2path()
@@ -384,24 +382,23 @@ add_seabios()
 
 add_grub()
 {
-	x_ chkvar "$grubdata" grubdata
-
 	[ -z "$grubtree" ] && \
 		grubtree="default"
 
+	add_grub_background
+
+	# grub as primary payload
+	cbfs "$tmprom" \
+	    "elf/grub/$grubtree/$grubtree/noconfig/grub.elf" \
+	    "img/grub2"
+}
+
+add_grub_background()
+{
+	x_ chkvar "$grubdata" grubdata
 	[ "$initmode" != "normal" ] && [ "$displaymode" != "txtmode" ] && \
 		cbfs "$tmprom" "$grubdata/background/background1280x800.png" \
 		    "background.png" raw; :
-
-	if [ "$grubtree" = "efi" ]; then
-		# edk2 payload, with efi grub (pe32) - NOTE: US Qwerty only
-		cprom "edk2_grub_seabios"
-	else
-		# grub as primary payload
-		cbfs "$tmprom" \
-		    "elf/grub/$grubtree/$grubtree/noconfig/grub.elf" \
-		    "img/grub2"
-	fi
 }
 
 add_uboot()
