@@ -367,7 +367,7 @@ add_seabios()
 		    img/memtest; :
 
 	[ "$payload_grub" = "y" ] && \
-		add_grub
+		add_grub_coreboot_payload
 
 	# SeaBIOS without auto-loading GRUB; US QWERTY layout
 	cprom "seabios"
@@ -380,14 +380,12 @@ add_seabios()
 	fi
 }
 
-add_grub()
+add_grub_coreboot_payload()
 {
 	add_grub_background
 
-	# grub as primary payload
-	cbfs "$tmprom" \
-	    "elf/grub/default/default/noconfig/grub.elf" \
-	    "img/grub2"
+	# coreboot payload (non-EFI build)
+	cbfs "$tmprom" "elf/grub/default/default/noconfig/grub.elf" "img/grub2"
 }
 
 add_grub_background()
