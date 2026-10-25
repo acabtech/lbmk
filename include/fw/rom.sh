@@ -313,12 +313,10 @@ add_edk2_grub_seabios()
 	[ "$edk2_inserted" != "y" ] && \
 		cbfs "$tmprom" "$(edk2path)" "fallback/payload"
 
-	# we add GRUB EFI to EDK2 images, as a boot option, so now
-	# we will use the GRUB logic; in this context, GRUB is already
-	# inserted and the logic to insert the coreboot one is skipped
+	# for GRUB EFI backward compatibility module
+	add_grub_background
 
-	# actual rom will begin with edk2_, not grub_, due to srcdir path
-	add_grub
+	cprom "uefi_edk2_grub_seabios"
 }
 
 edk2path()
@@ -371,39 +369,36 @@ add_seabios()
 		    img/memtest; :
 
 	[ "$payload_grub" = "y" ] && \
-		add_grub
+		add_grub_coreboot_payload
 
 	# SeaBIOS without auto-loading GRUB; US QWERTY layout
-	cprom "seabios"
+	cprom "bios_seabios"
 
-	if [ "$payload_grub" = "y" ]; then
-		# multiple images with keymaps, and GRUB first in bootorder:
-		cbfs "$tmprom" "$grubdata/bootorder" bootorder raw
-		fx_ "cprom seagrub" \
-		    x_ find "$grubdata/keymap" -type f -name "*.gkb"
-	fi
+	[ "$payload_grub" = "y" ] && \
+		mk_seagrub_images; :
 }
 
-add_grub()
+add_grub_coreboot_payload()
+{
+	add_grub_background
+
+	# coreboot payload (non-EFI build)
+	cbfs "$tmprom" "elf/grub/default/default/noconfig/grub.elf" "img/grub2"
+}
+
+add_grub_background()
 {
 	x_ chkvar "$grubdata" grubdata
-
-	[ -z "$grubtree" ] && \
-		grubtree="default"
-
 	[ "$initmode" != "normal" ] && [ "$displaymode" != "txtmode" ] && \
 		cbfs "$tmprom" "$grubdata/background/background1280x800.png" \
 		    "background.png" raw; :
+}
 
-	if [ "$grubtree" = "efi" ]; then
-		# edk2 payload, with efi grub (pe32) - NOTE: US Qwerty only
-		cprom "edk2_grub_seabios"
-	else
-		# grub as primary payload
-		cbfs "$tmprom" \
-		    "elf/grub/$grubtree/$grubtree/noconfig/grub.elf" \
-		    "img/grub2"
-	fi
+mk_seagrub_images()
+{
+	# multiple images with keymaps, and GRUB first in bootorder:
+	cbfs "$tmprom" "$grubdata/bootorder" bootorder raw
+	fx_ "cprom bios_seagrub" x_ find "$grubdata/keymap" -type f -name "*.gkb"
 }
 
 add_uboot()
@@ -417,11 +412,16 @@ add_uboot()
 
 	cbfs "$tmprom" "$ubootelf" "fallback/payload"
 
-	cprom "uboot"
+	cprom "uefi_uboot"
 }
 
 cprom()
 {
+	# images not intended for use are nobin=y
+	# e.g. coreboot/edk2_chromebook only exists for UEFIPAYLOAD.fd in elf/
+	[ "${nobin-}" = "y" ] && \
+		return 0
+
 	pname="${1-}"
 	[ -z "$pname" ] && pname="undefined"
 	shift 1 2>/dev/null || :
@@ -481,6 +481,11 @@ cbfs()
 
 mkcoreboottar()
 {
+	# images not intended for use are nobin=y
+	# e.g. coreboot/edk2_chromebook only exists for UEFIPAYLOAD.fd in elf/
+	[ "${nobin-}" = "y" ] && \
+		return 0 # don't tar a non-existing build
+
 	mkrom_tarball "bin/$target"
 	injectarg="nuke"
 
