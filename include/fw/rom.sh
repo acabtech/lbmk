@@ -420,6 +420,11 @@ add_uboot()
 
 cprom()
 {
+	# images not intended for use are nobin=y
+	# e.g. coreboot/edk2_chromebook only exists for UEFIPAYLOAD.fd in elf/
+	[ "${nobin-}" = "y" ] && \
+		return 0
+
 	pname="${1-}"
 	[ -z "$pname" ] && pname="undefined"
 	shift 1 2>/dev/null || :
@@ -479,6 +484,11 @@ cbfs()
 
 mkcoreboottar()
 {
+	# images not intended for use are nobin=y
+	# e.g. coreboot/edk2_chromebook only exists for UEFIPAYLOAD.fd in elf/
+	[ "${nobin-}" = "y" ] && \
+		return 0 # don't tar a non-existing build
+
 	mkrom_tarball "bin/$target"
 	injectarg="nuke"
 
