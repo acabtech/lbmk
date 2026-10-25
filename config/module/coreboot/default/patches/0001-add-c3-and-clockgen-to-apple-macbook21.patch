@@ -1,7 +1,7 @@
-From b732a93fe70c7f75a8c4f7a7cf4e90e305fc75d6 Mon Sep 17 00:00:00 2001
+From 9168407aa9f4de70184659f6c020526705b8ff84 Mon Sep 17 00:00:00 2001
 From: Vitali64 <5405891-vitali64yt@users.noreply.gitlab.com>
 Date: Wed, 27 Oct 2021 13:36:01 +0200
-Subject: [PATCH 1/1] add c3 and clockgen to apple/macbook21
+Subject: [PATCH 01/80] add c3 and clockgen to apple/macbook21
 
 ---
  src/mainboard/apple/i945_macs/Kconfig       |  1 +

@@ -1,0 +1,78 @@
+From 7b318fee20fe4fa04d880d9fef52b4a5ca6ea301 Mon Sep 17 00:00:00 2001
+From: Nicholas Chin <nic.c3.14@gmail.com>
+Date: Sun, 6 Apr 2025 10:09:06 -0600
+Subject: [PATCH 71/80] ec/dell/mec5035/acpi: Add lid device
+
+Implement a Control Method Lid Device so that lid open/closed events are
+sent to the OS. This code was derived from kernel dmesg logs with the
+console_loglevel set to 7 (KERN_DEBUG) and debug messages enabled for
+the kernel ACPI EC driver so that raw ACPI EC commands could be logged:
+
+echo 7 > /proc/sys/kernel/printk
+echo 'file drivers/acpi/ec.c +fp' > /sys/kernel/debug/dynamic_debug/control
+
+The observed behavior with vendor firmware appears to be similar to the
+ec/google/wilco code used on the Latitude Chromebooks, so that code was
+used as a reference for register meanings and behavior.
+
+Tested on the following devices:
+- Latitude E6400 (GM45/ICH9)
+- Latitude E6420 (Sandy Bridge/Cougar Point), thanks Walter Sonius!
+- Latitude E6430 (Ivy Bridge/Panther Point)
+- Precision M6800 (Haswell/Lynx Point)
+
+Change-Id: Iaa9c038e15de7357d5b586518d9296aebd00794b
+Signed-off-by: Nicholas Chin <nic.c3.14@gmail.com>
+---
+ src/ec/dell/mec5035/acpi/ec.asl  | 10 ++++++++++
+ src/ec/dell/mec5035/acpi/lid.asl | 11 +++++++++++
+ 2 files changed, 21 insertions(+)
+ create mode 100644 src/ec/dell/mec5035/acpi/lid.asl
+
+diff --git a/src/ec/dell/mec5035/acpi/ec.asl b/src/ec/dell/mec5035/acpi/ec.asl
+index 8aed20d332..4363d73342 100644
+--- a/src/ec/dell/mec5035/acpi/ec.asl
++++ b/src/ec/dell/mec5035/acpi/ec.asl
+@@ -29,6 +29,9 @@ Device (EC)
+ 	OperationRegion(ERAM, EmbeddedControl, 0, 256)
+ 	Field(ERAM, ByteAcc, NoLock, Preserve)
+ 	{
++		Offset (0x00),
++				    , 4,
++				LIDS, 1, /* Lid State */
+ 		Offset (0x05),
+ 				SCIE, 1, /* SCI Enable */
+ 		Offset (0x07),
+@@ -41,5 +44,12 @@ Device (EC)
+ 
+ 	Method (_Q66)
+ 	{
++		Local0 = EVT1
++		/* Lid event */
++		If (Local0 & (1 << 2)) {
++			Notify(LID, 0x80)
++		}
+ 	}
++
++	#include "lid.asl"
+ }
+diff --git a/src/ec/dell/mec5035/acpi/lid.asl b/src/ec/dell/mec5035/acpi/lid.asl
+new file mode 100644
+index 0000000000..2cdb742b95
+--- /dev/null
++++ b/src/ec/dell/mec5035/acpi/lid.asl
+@@ -0,0 +1,11 @@
++/* SPDX-License-Identifier: GPL-2.0-only */
++
++Device(LID)
++{
++	Name(_HID, "PNP0C0D")
++
++	Method(_LID, 0, NotSerialized)
++	{
++		Return (LIDS)
++	}
++}
+-- 
+2.47.3
+

@@ -1,0 +1,56 @@
+From b8b3d6950b14426a9b5fc24087a0d85c8c4f8adf Mon Sep 17 00:00:00 2001
+From: Nicholas Chin <nic.c3.14@gmail.com>
+Date: Sat, 10 Oct 2026 18:46:14 -0600
+Subject: [PATCH 72/80] ec/dell/mec5035/acpi: Add sleep button device
+
+Implement a sleep button device so that the sleep hotkey on the keyboard
+(Fn + F1) generates sleep button events.
+
+When the sleep hotkey is pressed, the EC signals an SCI with a
+notification value of 0x66, and sets bit 6 of byte 7 in the EC RAM to
+signal a sleep button event. This was determined from raw ACPI EC
+command logs in dmesg, which were enabled by setting the kernel loglevel
+set to 7 (KERN_DEBUG) and enabling debug messages for the ACPI AC EC
+driver:
+
+    echo 7 > /proc/sys/kernel/printk
+    echo 'file drivers/acpi/ec.c +fp' > /sys/kernel/debug/dynamic_debug/control
+
+The observed behavior with vendor firmware appears to be similar to the
+ec/google/wilco code used on the Latitude Chromebooks, so that code was
+used as a reference for register meanings and behavior.
+
+Tested on the following devices:
+- Latitude E6400 (GM45/ICH9)
+- Latitude E6420 (Sandy Bridge/Cougar Point), thanks Walter Sonius!
+- Latitude E6430 (Ivy Bridge/Panther Point)
+- Precision M6800 (Haswell/Lynx Point)
+
+Change-Id: Ie5af75a16e11212d45333f0997b1f36afed63451
+Signed-off-by: Nicholas Chin <nic.c3.14@gmail.com>
+---
+ src/ec/dell/mec5035/acpi/ec.asl | 8 ++++++++
+ 1 file changed, 8 insertions(+)
+
+diff --git a/src/ec/dell/mec5035/acpi/ec.asl b/src/ec/dell/mec5035/acpi/ec.asl
+index 4363d73342..9e7b425b79 100644
+--- a/src/ec/dell/mec5035/acpi/ec.asl
++++ b/src/ec/dell/mec5035/acpi/ec.asl
+@@ -49,6 +49,14 @@ Device (EC)
+ 		If (Local0 & (1 << 2)) {
+ 			Notify(LID, 0x80)
+ 		}
++		If (Local0 & (1 << 6)) {
++			Notify(SLPB, 0x80)
++		}
++	}
++
++	Device (SLPB)
++	{
++		Name (_HID, EisaId("PNP0C0E"))
+ 	}
+ 
+ 	#include "lid.asl"
+-- 
+2.47.3
+

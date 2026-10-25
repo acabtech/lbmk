@@ -1,0 +1,26 @@
+From 00c8ee355620668c021706c27e680a8421da7154 Mon Sep 17 00:00:00 2001
+From: Leah Rowe <leah@libreboot.org>
+Date: Tue, 13 Oct 2026 11:09:36 +0100
+Subject: [PATCH 64/80] set power on after fail 0 default on kabylake
+
+Signed-off-by: Leah Rowe <leah@libreboot.org>
+---
+ src/soc/intel/common/block/pmc/Kconfig | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/src/soc/intel/common/block/pmc/Kconfig b/src/soc/intel/common/block/pmc/Kconfig
+index 54320cd2b0..eda9fa5fb7 100644
+--- a/src/soc/intel/common/block/pmc/Kconfig
++++ b/src/soc/intel/common/block/pmc/Kconfig
+@@ -20,7 +20,7 @@ config SOC_INTEL_MEM_MAPPED_PM_CONFIGURATION
+ 	  GEN_PMCON_A/B etc. are memory mapped).
+ 
+ config POWER_STATE_DEFAULT_ON_AFTER_FAILURE
+-	default y
++	default n
+ 
+ config SOC_INTEL_COMMON_BLOCK_PMC_DISCOVERABLE
+ 	bool
+-- 
+2.47.3
+
