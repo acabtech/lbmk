@@ -88,7 +88,8 @@ check_target()
 
 	[ "$board" = "${board#serprog_}" ] || return 1
 
-	boarddir="$cbcfgsdir/$board"
+	# set boarddir with backward-compatibility for older releases
+	target_name_backward_compatibility
 
 	. "$boarddir/target.cfg" || \
 	    err "Can't read '$boarddir/target.cfg'" "check_target" "$@"
@@ -101,6 +102,29 @@ check_target()
 	ifdtool="elf/coreboot/$tree/ifdtool"
 	[ -n "$IFD_platform" ] && \
 		ifdprefix="-p $IFD_platform"; :
+}
+
+# attempt to resolve target names from older releases,
+# for newer versions of lbmk. apply filters based on
+# old patterns used in previous releases
+target_name_backward_compatibility()
+{
+	# prevent directory escape
+	boarddir="${boarddir##*/}"
+	boarddir="${boarddir##*.}"
+
+	# newer lbmk revisions don't append these:
+	boarddir="$board"
+	boarddir="${boarddir%_uefi}"
+	boarddir="${boarddir%_bios}"
+
+	# older revisions don't prefix vendoddr/model:
+	for bdfix in config/module/coreboot/*"$boarddir"; do
+		boarddir="${bdfix##*/}"
+		break
+	done
+
+	boarddir="$cbcfgsdir/$boarddir"
 }
 
 patch_release()
