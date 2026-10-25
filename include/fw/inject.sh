@@ -210,6 +210,9 @@ remktar()
 	printf "Re-building tar archive '%s' (please wait)\n" "$archive"
 	mkrom_tarball "bin/$board" 1>/dev/null
 
+	[ -z "${CONFIG_GBE_BIN_PATH-}" ] && \
+		exit 0
+
 	printf "You can change Intel GbE MAC addresses by doing e.g.:\n"
 	printf "./mk inject \"%s\" setmac 00:aa:bb:dd:ee:ff\n" "$archive"
 
