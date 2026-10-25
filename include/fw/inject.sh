@@ -153,7 +153,7 @@ target_name_backward_compatibility()
 	    sed -e 's,e6400_4mb,e6400_gpu_intel_4mb,g')"
 
 	# older revisions don't prefix vendoddr/model:
-	for bdfix in config/module/coreboot/*"$boarddir"; do
+	for bdfix in config/module/coreboot/*"$boarddir"*; do
 		[ -d "$bdfix" ] || continue
 		boarddir="${bdfix##*/}"
 		break
