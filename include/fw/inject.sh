@@ -122,6 +122,8 @@ target_name_backward_compatibility()
 	# older dell target names had e.g. dell9*, dell3*
 	# newer ones are dell_9, dell_3*
 	boarddir="${boarddir#dell}"
+	# similar for hp
+	boarddir="${boarddir#hp}"
 
 	# e.g. 9020sff later became 9020_sff
 	boarddir="$(echo "$boarddir" | sed -e 's,0sff,0_sff,g')"
