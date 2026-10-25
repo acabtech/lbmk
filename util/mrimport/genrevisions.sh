@@ -220,7 +220,7 @@ mrtargetname()
 
 	mrplatform="$(mrplatformstr "$mrdir")"
 
-	mrtarget="cros_${mrplatform}_${mrtarget}_uefi"
+	mrtarget="cros_${mrplatform}_${mrtarget}"
 
 	printf "%s\n" "$mrtarget";
 }
