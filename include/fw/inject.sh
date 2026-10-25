@@ -207,7 +207,7 @@ remktar()
 	(
 	x_ cd "${tmpromdir%"/bin/$board"}"
 
-	printf "Re-building tar archive (please wait)\n"
+	printf "Re-building tar archive '%s' (please wait)\n" "$archive"
 	mkrom_tarball "bin/$board" 1>/dev/null
 
 	) || err "Cannot re-generate '$archive'" "remktar" "$@"
