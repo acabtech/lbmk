@@ -149,6 +149,9 @@ target_name_backward_compatibility()
 	boarddir="$(echo "$boarddir" | sed -e 's,_mrc,,g')"
 	boarddir="$(echo "$boarddir" | sed -e 's,_bmrc,,g')"
 
+	boarddir="$(echo "$boarddir" | \
+	    sed -e 's,e6400_4mb,e6400_gpu_intel_4mb,g')"
+
 	# older revisions don't prefix vendoddr/model:
 	for bdfix in config/module/coreboot/*"$boarddir"; do
 		[ -d "$bdfix" ] || continue
