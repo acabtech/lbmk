@@ -382,14 +382,11 @@ add_seabios()
 
 add_grub()
 {
-	[ -z "$grubtree" ] && \
-		grubtree="default"
-
 	add_grub_background
 
 	# grub as primary payload
 	cbfs "$tmprom" \
-	    "elf/grub/$grubtree/$grubtree/noconfig/grub.elf" \
+	    "elf/grub/default/default/noconfig/grub.elf" \
 	    "img/grub2"
 }
 
