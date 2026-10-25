@@ -1,7 +1,7 @@
-From 990701ec0bbce4a5c01a1057b69378b47429567b Mon Sep 17 00:00:00 2001
+From 7c4ee835266b9364ad16ccc0a2aa3106052c39d7 Mon Sep 17 00:00:00 2001
 From: Leah Rowe <info@minifree.org>
 Date: Sun, 19 Feb 2023 18:21:43 +0000
-Subject: [PATCH 05/56] util/ifdtool: add --nuke flag (all 0xFF on region)
+Subject: [PATCH 05/80] util/ifdtool: add --nuke flag (all 0xFF on region)
 
 When this option is used, the region's contents are overwritten
 with all ones (0xFF).
