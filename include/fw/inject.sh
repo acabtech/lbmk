@@ -168,6 +168,10 @@ target_name_backward_compatibility()
 	boarddir="$(printf "%s\n" "$boarddir" | \
 	    sed -e 's,e6400_4mb,e6400_gpu_intel_4mb,g')"
 
+	# inject not needed on x60/t60 anyway. just avoid error:
+	boarddir="$(printf "%s\n" "$boarddir" | sed -e 's,x60_16mb,x60,g')"
+	boarddir="$(printf "%s\n" "$boarddir" | sed -e 's,t60_16mb,t60,g')"
+
 	# older revisions don't prefix vendoddr/model:
 	for bdfix in config/module/coreboot/*"$boarddir"*; do
 		[ -d "$bdfix" ] || continue
