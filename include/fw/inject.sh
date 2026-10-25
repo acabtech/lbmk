@@ -109,17 +109,72 @@ check_target()
 # old patterns used in previous releases
 target_name_backward_compatibility()
 {
+	boarddir="$board"
+
 	# prevent directory escape
 	boarddir="${boarddir##*/}"
 	boarddir="${boarddir##*.}"
 
 	# newer lbmk revisions don't append these:
-	boarddir="$board"
 	boarddir="${boarddir%_uefi}"
 	boarddir="${boarddir%_bios}"
 
+	# older dell target names had e.g. dell9*, dell3*
+	# newer ones are dell_9, dell_3*
+	boarddir="${boarddir#dell}"
+	# similar for hp
+	boarddir="${boarddir#hp}"
+
+	# e.g. 9020sff later became 9020_sff
+	boarddir="$(printf "%s\n" "$boarddir" | sed -e 's,0sff,0_sff,g')"
+	boarddir="$(printf "%s\n" "$boarddir" | sed -e 's,0usff,0_usff,g')"
+	boarddir="$(printf "%s\n" "$boarddir" | sed -e 's,0mt,0_mt,g')"
+	boarddir="$(printf "%s\n" "$boarddir" | sed -e 's,0cmt,0_cmt,g')"
+	boarddir="$(printf "%s\n" "$boarddir" | sed -e 's,0usdt,0_usdt,g')"
+	boarddir="$(printf "%s\n" "$boarddir" | sed -e 's,0micro,0_micro,g')"
+	boarddir="$(printf "%s\n" "$boarddir" | \
+	    sed -e 's,0_microsecure,0_micro,g')"
+
+	# newer target names don't label NRI at all
+	boarddir="$(printf "%s\n" "$boarddir" | sed -e 's,_nri,,g')"
+	boarddir="$(printf "%s\n" "$boarddir" | sed -e 's,plibremrc,p,g')"
+
+	# newer target names don't label FSP at all
+	boarddir="$(printf "%s\n" "$boarddir" | sed -e 's,_vfsp,,g')"
+	boarddir="$(printf "%s\n" "$boarddir" | sed -e 's,_fsp,,g')"
+
+	# newer targets say _gpu_intel, not _intelgpu
+	boarddir="$(printf "%s\n" "$boarddir" | \
+	    sed -e 's,_intelgpu,_gpu_intel,g')"
+	# for hp8460pintel translated to the new name:
+	boarddir="$(printf "%s\n" "$boarddir" | \
+	    sed -e 's,0pintel_,0p_gpu_intel_,g')"
+
+	# HP Elite 3500 series
+	boarddir="$(printf "%s\n" "$boarddir" | \
+	    sed -e 's,pro3500series,pro_3500series,g')"
+
+	# QEMU 32-bit was deleted, because it was the same as the 64-bit one
+	boarddir="$(printf "%s\n" "$boarddir" | \
+	    sed -e 's,qemu_x86_12,qemu_x86_64_12,g')" # inject unused anyway
+
+	# t440p 4m cbfs target: modern libreboot is always 4mb on t440p
+	boarddir="$(printf "%s\n" "$boarddir" | sed -e 's,_4mcbfs_,_,g')"
+
+	# newer target names don't label MRC at all
+	boarddir="$(printf "%s\n" "$boarddir" | sed -e 's,_mrc,,g')"
+	boarddir="$(printf "%s\n" "$boarddir" | sed -e 's,_bmrc,,g')"
+
+	boarddir="$(printf "%s\n" "$boarddir" | \
+	    sed -e 's,e6400_4mb,e6400_gpu_intel_4mb,g')"
+
+	# inject not needed on x60/t60 anyway. just avoid error:
+	boarddir="$(printf "%s\n" "$boarddir" | sed -e 's,x60_16mb,x60,g')"
+	boarddir="$(printf "%s\n" "$boarddir" | sed -e 's,t60_16mb,t60,g')"
+
 	# older revisions don't prefix vendoddr/model:
-	for bdfix in config/module/coreboot/*"$boarddir"; do
+	for bdfix in config/module/coreboot/*"$boarddir"*; do
+		[ -d "$bdfix" ] || continue
 		boarddir="${bdfix##*/}"
 		break
 	done
