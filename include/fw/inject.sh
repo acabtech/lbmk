@@ -210,6 +210,9 @@ remktar()
 	printf "Re-building tar archive '%s' (please wait)\n" "$archive"
 	mkrom_tarball "bin/$board" 1>/dev/null
 
+	printf "You can change the MAC address by doing e.g.:\n"
+	printf "./mk inject \"%s\" setmac 00:aa:bb:dd:ee:ff\n" "$archive"
+
 	) || err "Cannot re-generate '$archive'" "remktar" "$@"
 
 	mv "${tmpromdir%"/bin/$board"}/bin/${relname}_${board}.tar.xz" \
