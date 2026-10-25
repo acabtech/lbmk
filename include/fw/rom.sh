@@ -372,12 +372,8 @@ add_seabios()
 	# SeaBIOS without auto-loading GRUB; US QWERTY layout
 	cprom "seabios"
 
-	if [ "$payload_grub" = "y" ]; then
-		# multiple images with keymaps, and GRUB first in bootorder:
-		cbfs "$tmprom" "$grubdata/bootorder" bootorder raw
-		fx_ "cprom seagrub" \
-		    x_ find "$grubdata/keymap" -type f -name "*.gkb"
-	fi
+	[ "$payload_grub" = "y" ] && \
+		mk_seagrub_images; :
 }
 
 add_grub_coreboot_payload()
@@ -394,6 +390,13 @@ add_grub_background()
 	[ "$initmode" != "normal" ] && [ "$displaymode" != "txtmode" ] && \
 		cbfs "$tmprom" "$grubdata/background/background1280x800.png" \
 		    "background.png" raw; :
+}
+
+mk_seagrub_images()
+{
+	# multiple images with keymaps, and GRUB first in bootorder:
+	cbfs "$tmprom" "$grubdata/bootorder" bootorder raw
+	fx_ "cprom seagrub" x_ find "$grubdata/keymap" -type f -name "*.gkb"
 }
 
 add_uboot()
