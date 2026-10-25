@@ -155,6 +155,9 @@ target_name_backward_compatibility()
 	boarddir="$(echo "$boarddir" | \
 	    sed -e 's,qemu_x86_12,qemu_x86_64_12,g')" # inject unused anyway
 
+	# t440p 4m cbfs target: modern libreboot is always 4mb on t440p
+	boarddir="$(echo "$boarddir" | sed -e 's,_4mcbfs_,_,g')"
+
 	# newer target names don't label MRC at all
 	boarddir="$(echo "$boarddir" | sed -e 's,_mrc,,g')"
 	boarddir="$(echo "$boarddir" | sed -e 's,_bmrc,,g')"
