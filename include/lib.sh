@@ -237,7 +237,7 @@ mkcros_info()
 		grep -v config\ BOARD_ $i | \
 		    grep -v SPDX | \
 		    sed -e 's,",,g' | \
-		    sed -e 's,comment ,### Google ,g' | \
+		    sed -e 's,comment ,#### Google ,g' | \
 		    sed -e 's,\t  ,,g' | \
 		    sed -e 's,\t,,g' | \
 		    sed -e 's,See help text),see list below):,g' | \
