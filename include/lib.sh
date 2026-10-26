@@ -232,6 +232,8 @@ mkcros_info()
 {
 	( x_ "$mk" -f coreboot chromebook 1>/dev/null 2>/dev/null ) || return 0
 
+	sedr="board supports the following devices,codename includes"
+
 	for i in `find src/coreboot/default/src/mainboard/google/ -type f \
 	    -name "Kconfig.name" | sort`; do
 		grep -v config\ BOARD_ $i | \
@@ -244,9 +246,11 @@ mkcros_info()
 		    sed -e 's,see help text for details),see list below),g' | \
 		    sed -e 's,help,,g' | sed -e 's,bool ->  ,* ,g' | \
 		    sed -e ':a' -e 'N' -e '$!ba' -e 's/\n\*/\*/g' | \
-		    sed -e ':a' -e 'N' -e '$!ba' -e 's/)\n\*/)\n\nCodenames:\n\n\*/g' | \
-		    sed -e ':a' -e 'N' -e '$!ba' -e 's/ devices:\n-/ devices:\n\n-/g' | \
-		    sed -e 's,board supports the following devices,codename covers these devices,g'
+		    sed -e ':a' -e 'N' -e '$!ba' \
+			-e 's/)\n\*/)\n\nCodenames:\n\n\*/g' | \
+		    sed -e ':a' -e 'N' -e '$!ba' \
+			-e 's/ devices:\n-/ devices:\n\n-/g' | \
+		    sed -e "s,$sedr,g"; :
 	done
 
 	# I got sick of having completely opaque board names in lbmk.
