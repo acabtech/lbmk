@@ -117,7 +117,8 @@ mk_uboot_configs()
 
 	rm -f "$xbtmp/ucfg"
 	for au in $1; do
-		grep -Rli "${au}=y" "$ucfgs" >> "$xbtmp/ucfg" || :
+		grep -Ri "${au}" "$ucfgs" | grep "=y" | \
+		    awk -F ':' '{print $1}' >> "$xbtmp/ucfg" || :
 	done
 	for au in $1; do
 		for af in "$ucfgs"/*"$au"*; do
