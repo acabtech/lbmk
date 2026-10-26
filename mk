@@ -525,9 +525,11 @@ copy_elf()
 	# e.g. u-boot targets (where u-boot does hw init)
 	#
 	if [ "${cpbin-}" = "y" ]; then
+		dest_cpbin="${dest_dir%/*}"
 		x_ mkdir -p "bin"
-		x_ tar -c "$dest_dir" | xz -9e > "bin/${dest_dir##*/}.tar.xz" \
-		    || err "can't copy '$destdir' to bin/" copy_elf "$@"; :
+		x_ tar -c "$dest_cpbin" | \
+		    xz -9e > "bin/${dest_cpbin##*/}.tar.xz" \
+		    || err "can't copy '$dest_cpbin' to bin/" copy_elf "$@"; :
 	fi
 
 	clean_src
