@@ -96,7 +96,8 @@ mkimport_uboot()
 	upstream="${upstream##*/}"
 	[ -z "$upstream" ] && upstream="default"
 
-	arm64="rk3308 rk3328 rk3368 rk3399 rk3568 rk3566 rk3588 pine"
+	arm64="rk3308 rk3328 rk3368 rk3399 rk3568 rk3566 rk3588 pine ARM64 \
+	    mt7981 mt7986 mt7987 mt7988 mt8183 mt8365 mt8512 mt8516 mt8518"
 	arm32="rk3288"
 
 	x_ "$mk" -f u-boot "$upstream"
