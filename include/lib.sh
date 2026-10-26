@@ -99,11 +99,15 @@ mkimport_uboot()
 	arm64="ROCKCHIP_RK3308 ROCKCHIP_RK3328 ROCKCHIP_RK3368 ROCKCHIP_RK3399 \
 	    ROCKCHIP_RK3568 ROCKCHIP_RK3588"
 
+	arm32="ROCKCHIP_RK3288"
+
 	x_ "$mk" -f u-boot "$upstream"
 
 #	mk_uboot_configs X86 "i386-elf" # TODO distinguish amd64 startup
 
 	mk_uboot_configs "$arm64" "aarch64-elf arm-eabi" "$upstream"
+	mk_uboot_configs "$arm32" "arm-eabi" "$upstream"
+
 #	mk_uboot_configs ARCH_RV64I "riscv64-elf" "$upstream"
 }
 
