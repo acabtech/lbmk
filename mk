@@ -538,7 +538,7 @@ copy_elf_bin()
 	# some targets are copied automatically from elf/
 	# e.g. u-boot targets (where u-boot does hw init)
 	#
-	[ "${cpbin-}" = "y" ] && \
+	[ "${cpbin-}" = "y" ] || \
 		return 0; :
 
 	dest_cpbin="${dest_dir%/*}"
