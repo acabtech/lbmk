@@ -399,7 +399,7 @@ check_build_environment()
 
 	if [ $elf_rval -gt 0 ]; then
 		copy_elf_bin
-		return 0
+		return 1
 	fi
 
 	eval "$(printf '%s\n' "$xarch" | awk \
