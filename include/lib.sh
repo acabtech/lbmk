@@ -233,7 +233,7 @@ mkcros_info()
 	( x_ "$mk" -f coreboot chromebook 1>/dev/null 2>/dev/null ) || return 0
 
 	for i in `find src/coreboot/default/src/mainboard/google/ -type f \
-	    -name "Kconfig.name"`; do
+	    -name "Kconfig.name" | sort`; do
 		grep -v config\ BOARD_ $i | \
 		    grep -v SPDX | \
 		    sed -e 's,",,g' | \
