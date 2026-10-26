@@ -140,6 +140,8 @@ cp_uboot_cfg()
 	    err "can't make target.cfg tree=" cp_uboot_config "$@"
 	x_ printf "xarch=\"%s\"\n" "$2" >> \
 	    "$ldir/target.cfg" || err "targetfcg xarch" cp_uboot_config "$@";
+	x_ printf "cpbin=\"y\"\n" >> \
+	    "$ldir/target.cfg" || err "targetfcg cpbin" cp_uboot_config "$@";
 	x_ printf "release=\"n\"" >> "$ldir/target.cfg" || \
 	    err "can't set release=n" cp_uboot_config "$@"; :
 }

@@ -103,7 +103,7 @@ if_skip_build=":"
 cfgvars="autogenargs cmakedir configureargs badhash badtghash bootstrapargs \
     build_depend cleanargs fetch_depend makeargs mkhelper noconfig postmake \
     premake release rev tree xarch xgcctree xlang cfgname \
-    if_not_skip_build cook_config seen preconfig srclink"
+    if_not_skip_build cook_config seen preconfig srclink cpbin"
 
 eval "`newvar buildcfg defscan dest_dir flag forcepull listfile mdir \
     mkhelpercfg mode project srcdir target target_dir _tcfg \
@@ -519,6 +519,15 @@ copy_elf()
 
 		done < "$listfile" || err \
 		    "cannot read '$listfile'" "copy_elf" "$@"; :
+	fi
+
+	# some targets are copied automatically from elf/
+	# e.g. u-boot targets (where u-boot does hw init)
+	#
+	if [ "${cpbin-}" = "y" ]; then
+		x_ mkdir -p "bin"
+		x_ tar -c "$dest_dir" | xz -9e > "bin/${dest_dir##*/}.tar.xz" \
+		    || err "can't copy '$destdir' to bin/" copy_elf "$@"; :
 	fi
 
 	clean_src
