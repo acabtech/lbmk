@@ -141,10 +141,7 @@ cp_uboot_cfg()
 	x_ printf "xarch=\"%s\"\n" "$2" >> \
 	    "$ldir/target.cfg" || err "targetfcg xarch" cp_uboot_config "$@";
 	x_ printf "release=\"n\"" >> "$ldir/target.cfg" || \
-	    err "can't set release=n" cp_uboot_config "$@"
-
-	x_ "$mk" -l u-boot $udir || \
-	    err "can't update cfg" cp_uboot_config "$@";
+	    err "can't set release=n" cp_uboot_config "$@"; :
 }
 
 pad_one_byte()
