@@ -104,7 +104,7 @@ mkimport_uboot()
 #	mk_uboot_configs X86 "i386-elf" # TODO distinguish amd64 startup
 
 	mk_uboot_configs "$arm64" "aarch64-elf arm-eabi" "$upstream"
-	mk_uboot_configs ARCH_RV64I "riscv64-elf"
+	mk_uboot_configs ARCH_RV64I "riscv64-elf" "$upstream"
 }
 
 mk_uboot_configs()
