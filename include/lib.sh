@@ -96,7 +96,7 @@ mkimport_uboot()
 	upstream="${upstream##*/}"
 	[ -z "$upstream" ] && upstream="default"
 
-	arm64="rk3308 rk3328 rk3368 rk3399 rk3568 rk3566 rk3588"
+	arm64="rk3308 rk3328 rk3368 rk3399 rk3568 rk3566 rk3588 pine"
 	arm32="rk3288"
 
 	x_ "$mk" -f u-boot "$upstream"
@@ -117,8 +117,7 @@ mk_uboot_configs()
 
 	rm -f "$xbtmp/ucfg"
 	for au in $1; do
-		x_ grep -Rli "_${au}=y" "$ucfgs" >> "$xbtmp/ucfg" || \
-		    err "can't make ucfg" "mkimport_uboot" "$@"
+		grep -Rli "${au}=y" "$ucfgs" >> "$xbtmp/ucfg" || :
 	done
 	for au in $1; do
 		for af in "$ucfgs"/*"$au"*; do
