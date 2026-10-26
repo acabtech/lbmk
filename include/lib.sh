@@ -218,3 +218,38 @@ xchk()
 		err "arguments must not be empty" "xchk" "$@"
 	fi
 }
+
+# Print human-friendly list of supported chromebooks,
+# in Markdown format, for inclusion in the Libreboot Support List
+#
+# <nic-Pi> The human readable names for Chromebooks only show up in the Kconfig help texts: https://elixir.bootlin.com/coreboot/26.03/source/src/mainboard/google/brya/Kconfig.name#L20
+# <leah> that's fine nic-Pi 
+# <leah> i am a master with grep and awk
+# <leah> the best, in fact. i am grep and awk black belt champion
+# <leah> right after i go to my local shop to buy tea and sugar. and milk
+#
+mkcros_info()
+{
+	( x_ "$mk" -f coreboot chromebook 1>/dev/null 2>/dev/null ) || return 0
+
+	for i in `find src/coreboot/default/src/mainboard/google/ -type f \
+	    -name "Kconfig.name"`; do
+		grep -v config\ BOARD_ $i | \
+		    grep -v SPDX | \
+		    sed -e 's,",,g' | \
+		    sed -e 's,comment ,### Google ,g' | \
+		    sed -e 's,\t  ,,g' | \
+		    sed -e 's,\t,,g' | \
+		    sed -e 's,See help text),see list below):,g' | \
+		    sed -e 's,see help text for details),see list below),g' | \
+		    sed -e 's,help,,g' | sed -e 's,bool ->  ,* ,g' | \
+		    sed -e ':a' -e 'N' -e '$!ba' -e 's/\n\*/\*/g' | \
+		    sed -e ':a' -e 'N' -e '$!ba' -e 's/)\n\*/)\n\nCodenames:\n\n\*/g' | \
+		    sed -e ':a' -e 'N' -e '$!ba' -e 's/ devices:\n-/ devices:\n\n-/g' | \
+		    sed -e 's,board supports the following devices,codename covers these devices,g'
+	done
+
+	# I got sick of having completely opaque board names in lbmk.
+	# This list can go in the docs, corresponding to codenames.
+	:
+}
