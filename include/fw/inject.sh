@@ -89,7 +89,9 @@ check_target()
 	[ "$board" = "${board#serprog_}" ] || return 1
 
 	# set boarddir with backward-compatibility for older releases
-	target_name_backward_compatibility
+	boarddir="$cbcfgsdir/$board"
+	[ -d "$boarddir" ] || \
+		target_name_backward_compatibility
 
 	. "$boarddir/target.cfg" || \
 	    err "Can't read '$boarddir/target.cfg'" "check_target" "$@"
@@ -109,21 +111,21 @@ check_target()
 # old patterns used in previous releases
 target_name_backward_compatibility()
 {
-	boarddir="$board"
+	compatdir="$board"
 
 	# prevent directory escape
-	boarddir="${boarddir##*/}"
-	boarddir="${boarddir##*.}"
+	compatdir="${compatdir##*/}"
+	compatdir="${compatdir##*.}"
 
 	# newer lbmk revisions don't append these:
-	boarddir="${boarddir%_uefi}"
-	boarddir="${boarddir%_bios}"
+	compatdir="${compatdir%_uefi}"
+	compatdir="${compatdir%_bios}"
 
 	# older dell target names had e.g. dell9*, dell3*
 	# newer ones are dell_9, dell_3*
-	boarddir="${boarddir#dell}"
+	compatdir="${compatdir#dell}"
 	# similar for hp
-	boarddir="${boarddir#hp}"
+	compatdir="${compatdir#hp}"
 
 	simon_sed="s,0sff,0_sff,g s,0usff,0_usff,g s,0mt,0_mt,g \
 	    s,0cmt,0_cmt,g s,0usdt,0_usdt,g s,0micro,0_micro,g s,_nri,,g \
@@ -133,17 +135,15 @@ target_name_backward_compatibility()
 	    s,_bmrc,,g s,x60_16mb,x60,g s,t60_16mb,t60,g"
 
 	for sedstr in $simon_sed; do
-		boarddir="$(printf "%s\n" "$boarddir" | sed -e "$sedstr")"
+		compatdir="$(printf "%s\n" "$compatdir" | sed -e "$sedstr")"
 	done
 
 	# older revisions don't prefix vendoddr/model:
-	for bdfix in config/module/coreboot/*"$boarddir"*; do
+	for bdfix in config/module/coreboot/*"$compatdir"*; do
 		[ -d "$bdfix" ] || continue
-		boarddir="${bdfix##*/}"
-		break
+		boarddir="$cbcfgsdir/${bdfix##*/}"
+		return 0
 	done
-
-	boarddir="$cbcfgsdir/$boarddir"
 }
 
 patch_release()
