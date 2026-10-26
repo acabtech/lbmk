@@ -96,10 +96,8 @@ mkimport_uboot()
 	upstream="${upstream##*/}"
 	[ -z "$upstream" ] && upstream="default"
 
-	arm64="ROCKCHIP_RK3308 ROCKCHIP_RK3328 ROCKCHIP_RK3368 ROCKCHIP_RK3399 \
-	    ROCKCHIP_RK3568 ROCKCHIP_RK3588"
-
-	arm32="ROCKCHIP_RK3288"
+	arm64="rk3308 rk3328 rk3368 rk3399 rk3568 rk3566 rk3588"
+	arm32="rk3288"
 
 	x_ "$mk" -f u-boot "$upstream"
 
@@ -118,13 +116,20 @@ mk_uboot_configs()
 	ucfgs="src/u-boot/$3/configs"
 
 	rm -f "$xbtmp/ucfg"
-	for a in $1; do
-		x_ grep -Rl "CONFIG_${a}=y" "$ucfgs" >> "$xbtmp/ucfg" || \
+	for au in $1; do
+		x_ grep -Rli "_${au}=y" "$ucfgs" >> "$xbtmp/ucfg" || \
 		    err "can't make ucfg" "mkimport_uboot" "$@"
 	done
+	for au in $1; do
+		for af in "$ucfgs"/*"$au"*; do
+			[ -f "$af" ] || continue; :
+			printf "%s\n" "$af" >> "$xbtmp/ucfg" || \
+			    err "can't make ucfg" "mkimport_uboot" "$@"; :
+		done
+	done
 
-	while read -r a; do
-		cp_uboot_cfg "$a" "$2"
+	while read -r af; do
+		cp_uboot_cfg "$af" "$2"
 	done < "$xbtmp/ucfg" || err "can't read ucfg" mkimport_uboot "$@";
 }
 
