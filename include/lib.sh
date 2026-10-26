@@ -244,7 +244,8 @@ mkcros_info()
 		    sed -e 's,\t,,g' | \
 		    sed -e 's,See help text),see list below):,g' | \
 		    sed -e 's,see help text for details),see list below),g' | \
-		    sed -e 's,help,,g' | sed -e 's,bool ->  ,* ,g' | \
+		    sed -e 's,help,,g' | \
+		    sed -e 's,bool ->  ,* ,g' | \
 		    sed -e ':a' -e 'N' -e '$!ba' -e 's/\n\*/\*/g' | \
 		    sed -e ':a' -e 'N' -e '$!ba' \
 			-e 's/)\n\*/)\n\nCodenames:\n\n\*/g' | \
