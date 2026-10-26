@@ -390,10 +390,17 @@ handle_buildcfg()
 
 check_build_environment()
 {
+	elf_rval=0
+
 	[ ! -f "$1" ] && return 1
 
 	x_ chkvar "$dest_dir" dest_dir
-	( fx_ "eval exit 1 && err" find "$dest_dir" -type f ) || return 1
+	( fx_ "eval exit 1 && err" find "$dest_dir" -type f ) || elf_rval=1; :
+
+	if [ $elf_rval -gt 0 ]; then
+		copy_elf_bin
+		return 0
+	fi
 
 	eval "$(printf '%s\n' "$xarch" | awk \
 	    '{ for (i=1; i<=NF; i++) $i = "check_xgcc \""$i"\";"; print }')"
@@ -521,18 +528,24 @@ copy_elf()
 		    "cannot read '$listfile'" "copy_elf" "$@"; :
 	fi
 
+	copy_elf_bin
+
+	clean_src
+}
+
+copy_elf_bin()
+{
 	# some targets are copied automatically from elf/
 	# e.g. u-boot targets (where u-boot does hw init)
 	#
-	if [ "${cpbin-}" = "y" ]; then
-		dest_cpbin="${dest_dir%/*}"
-		x_ mkdir -p "bin"
-		x_ tar -c "$dest_cpbin" | \
-		    xz -9e > "bin/${dest_cpbin##*/}.tar.xz" \
-		    || err "can't copy '$dest_cpbin' to bin/" copy_elf "$@"; :
-	fi
+	[ "${cpbin-}" = "y" ] && \
+		return 0; :
 
-	clean_src
+	dest_cpbin="${dest_dir%/*}"
+	x_ mkdir -p "bin"
+	x_ tar -c "$dest_cpbin" | \
+	    xz -9e > "bin/${dest_cpbin##*/}.tar.xz" \
+	    || err "can't copy '$dest_cpbin' to bin/" copy_elf "$@"; :
 }
 
 clean_src()
