@@ -160,6 +160,12 @@ coreboot_pad_one_byte()
 	$if_not_skip_build pad_one_byte "$srcdir/build/coreboot.rom"
 }
 
+cook_uboot_config()
+{
+	# u-boot uses defconfigs now in lbmk
+	x_ make -C "$srcdir" olddefconfig
+}
+
 mkcorebootbin()
 {
 	[ "$XBMK_RELEASE" = "y" ] && [ "$release" = "n" ] && \
