@@ -1,7 +1,7 @@
-From 790a783d57fe3e0bad3e6e4d294bf5b42653934b Mon Sep 17 00:00:00 2001
+From 2f1b03eac092dbaf4511274fdc5e52018fc1f8eb Mon Sep 17 00:00:00 2001
 From: Riku Viitanen <riku.viitanen@protonmail.com>
 Date: Sat, 27 Sep 2025 23:30:46 +0300
-Subject: [PATCH 09/17] soc/intel/alderlake: Disable
+Subject: [PATCH 09/24] soc/intel/alderlake: Disable
  MRC_CACHE_USING_MRC_VERSION
 
 There's some issue with building against the FSP headers in src/vendorcode.

@@ -1,7 +1,7 @@
-From 8a5c0d9e00a4fa80ea6b5ea2f1bec745bce99fd2 Mon Sep 17 00:00:00 2001
+From a899a4b6c124dedd7deb000b2e8e0213b0b227c1 Mon Sep 17 00:00:00 2001
 From: Leah Rowe <leah@libreboot.org>
 Date: Sat, 4 Oct 2025 21:57:43 +0100
-Subject: [PATCH 11/17] soc/intel/alderlake: Don't compress FSP-S
+Subject: [PATCH 11/24] soc/intel/alderlake: Don't compress FSP-S
 
 Build systems like lbmk need to reproducibly insert
 certain vendor files on release images.

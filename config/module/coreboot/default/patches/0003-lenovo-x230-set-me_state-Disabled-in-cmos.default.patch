@@ -1,7 +1,7 @@
-From f3de3263a8bf50e58cc45f7c1f7b64ffacff0f33 Mon Sep 17 00:00:00 2001
+From e3ee630c13da37f64ea811ea0283155d9bce9fd0 Mon Sep 17 00:00:00 2001
 From: Leah Rowe <leah@libreboot.org>
 Date: Mon, 3 Jan 2022 19:06:22 +0000
-Subject: [PATCH 03/80] lenovo/x230: set me_state=Disabled in cmos.default
+Subject: [PATCH 03/78] lenovo/x230: set me_state=Disabled in cmos.default
 
 I only recently found out about this. It's possible to use me_cleaner to
 do the same thing, but some people might just flash coreboot and not do

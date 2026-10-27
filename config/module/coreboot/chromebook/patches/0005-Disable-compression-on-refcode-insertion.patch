@@ -1,7 +1,7 @@
-From 459381c2c7d09b38ddd1fa8f4f0f0371e445b1db Mon Sep 17 00:00:00 2001
+From 60e4abdb3bed213eed2aa64396eb35b951712adc Mon Sep 17 00:00:00 2001
 From: Leah Rowe <info@minifree.org>
 Date: Tue, 31 Dec 2024 14:42:24 +0000
-Subject: [PATCH 05/17] Disable compression on refcode insertion
+Subject: [PATCH 05/24] Disable compression on refcode insertion
 
 Compression is not reliably reproducible. In an lbmk release
 context, this means we cannot rely on vendorfile insertion.

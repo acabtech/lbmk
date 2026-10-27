@@ -1,7 +1,7 @@
-From 91258cf2af76a61ed3f1cb1588af27d7800297d4 Mon Sep 17 00:00:00 2001
+From b9f57df327c8dc69886ccb59e0924dce62cbded1 Mon Sep 17 00:00:00 2001
 From: Leah Rowe <leah@libreboot.org>
 Date: Mon, 6 Jan 2025 01:36:23 +0000
-Subject: [PATCH 07/17] src/intel/skylake: Disable stack overflow debug options
+Subject: [PATCH 07/24] src/intel/skylake: Disable stack overflow debug options
 
 The option was appearing in T480/3050micro configs of lbmk,
 after updating on the coreboot/next uprev for 20241206 rev8:

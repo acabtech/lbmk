@@ -142,7 +142,7 @@ init_tree_cfg()
 	printf "bkup_url=\"%s\"\n\n" "$mr_repo"
 
 	printf "rev=\"%s\"\n\n" "$mr_commit"
-	printf "build_depend=\"csmwrap/default memtest86plus/default grub/efi\"\n\n"
+	printf "build_depend=\"memtest86plus/default grub/efi\"\n\n"
 
 	printf "tree=\"chromebook\"\n\n"
 
@@ -196,9 +196,6 @@ mkmrtarget()
 
 	(
 	x_ cd "$tmpdir/module/$mrtarget"
-	x_ ln -s ../../../data/csmwrap/ csmwrap_data
-	x_ ln -s ../../../submodule/csmwrap/default/ csmwrap_submodule
-	x_ ln -s ../../csmwrap/default/ csmwrap_tree
 	x_ ln -s ../../../data/memtest86plus/ memtest86plus_data
 	x_ ln -s ../../../submodule/memtest86plus/default/ \
 	    memtest86plus_submodule
@@ -207,7 +204,7 @@ mkmrtarget()
 	x_ ln -s ../../../submodule/grub/default/ grub_submodule
 	x_ ln -s ../../grub/efi grub_target
 	x_ ln -s ../../grub/default grub_tree
-	) || err "can't make csmwrap and memtest86plus symlinks"; :
+	) || err "can't make grubefi and memtest86plus symlinks"; :
 }
 
 mrtargetname()

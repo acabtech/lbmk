@@ -1,7 +1,7 @@
-From f037474f2838bef586ae4e9abf6867a6bb361b90 Mon Sep 17 00:00:00 2001
+From 60a06c89ed2659c7fc27c463be9d13170aeec4fe Mon Sep 17 00:00:00 2001
 From: Leah Rowe <info@minifree.org>
 Date: Thu, 26 Dec 2024 19:45:20 +0000
-Subject: [PATCH 08/17] soc/intel/skylake: Don't compress FSP-S
+Subject: [PATCH 08/24] soc/intel/skylake: Don't compress FSP-S
 
 Build systems like lbmk need to reproducibly insert
 certain vendor files on release images.

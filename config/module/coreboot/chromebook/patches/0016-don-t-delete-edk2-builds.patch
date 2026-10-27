@@ -1,7 +1,7 @@
-From 80f5fe2cae94f416d6095a17c1bab5cc34dd1603 Mon Sep 17 00:00:00 2001
+From 8fb9dc11efdea0e8eec29a750bec9a3cf425b854 Mon Sep 17 00:00:00 2001
 From: Leah Rowe <leah@libreboot.org>
 Date: Tue, 22 Sep 2026 08:01:01 +0100
-Subject: [PATCH 16/17] don't delete edk2 builds
+Subject: [PATCH 16/24] don't delete edk2 builds
 
 lbmk build.list needs to be able to copy this
 

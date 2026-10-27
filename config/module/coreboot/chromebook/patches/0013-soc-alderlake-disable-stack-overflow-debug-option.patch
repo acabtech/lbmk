@@ -1,7 +1,7 @@
-From cf45b5cd5b5d8dc0e4617d0c7611cdd6c300e6be Mon Sep 17 00:00:00 2001
+From 0faf0fdf338b575fcd83d63f28636002e9ce8897 Mon Sep 17 00:00:00 2001
 From: Leah Rowe <leah@libreboot.org>
 Date: Mon, 6 Oct 2025 04:47:06 +0100
-Subject: [PATCH 13/17] soc/alderlake: disable stack overflow debug option
+Subject: [PATCH 13/24] soc/alderlake: disable stack overflow debug option
 
 same as on other boards. based on this commit:
 

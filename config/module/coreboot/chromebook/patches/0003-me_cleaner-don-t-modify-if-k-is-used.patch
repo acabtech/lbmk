@@ -1,7 +1,7 @@
-From 9b3b9cfa8bd8f091dae4734c68a6becda31a9da5 Mon Sep 17 00:00:00 2001
+From 0e6f25d8a4d08a695ff236e36fa86820c0d0b110 Mon Sep 17 00:00:00 2001
 From: Leah Rowe <leah@libreboot.org>
 Date: Fri, 20 Feb 2026 19:31:19 +0000
-Subject: [PATCH 03/17] me_cleaner: don't modify if -k is used
+Subject: [PATCH 03/24] me_cleaner: don't modify if -k is used
 
 don't remove *anything*. in libreboot, we only
 ever use -k when we werely want to extract the

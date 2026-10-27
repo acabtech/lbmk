@@ -1,0 +1,27 @@
+From 3b1f3c681de1323e18d403401c6b35c3b1b5e455 Mon Sep 17 00:00:00 2001
+From: Leah Rowe <leah@libreboot.org>
+Date: Thu, 8 Oct 2026 22:52:02 +0100
+Subject: [PATCH 60/78] add edk2 grub build
+
+Signed-off-by: Leah Rowe <leah@libreboot.org>
+---
+ payloads/external/edk2/Makefile | 3 +++
+ 1 file changed, 3 insertions(+)
+
+diff --git a/payloads/external/edk2/Makefile b/payloads/external/edk2/Makefile
+index 80959eefb7..c0fc6a4a5f 100644
+--- a/payloads/external/edk2/Makefile
++++ b/payloads/external/edk2/Makefile
+@@ -270,6 +270,9 @@ $(EDK2_PATH): $(WORKSPACE)
+ 	echo "    Adding MemTest86+ EFI build to edk2"; \
+ 	cp $(top)/../../../elf/memtest86plus/default/default/noconfig/mt86plus \
+ 		$(EDK2_PATH)/UefiPayloadPkg/memtest.efi; \
++	echo "    Adding GRUB EFI build to edk2"; \
++	cp $(top)/../../../elf/grub/default/efi/noconfig/grub.elf \
++		$(EDK2_PATH)/UefiPayloadPkg/grub.efi; \
+ 
+ logo: $(EDK2_PATH)
+ 	case "$(CONFIG_EDK2_BOOTSPLASH_FILE)" in \
+-- 
+2.47.3
+
