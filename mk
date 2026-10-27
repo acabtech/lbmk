@@ -85,7 +85,8 @@ x_ xbmk_init "$@"
 _f="${1-}"
 shift 1 2>/dev/null || :
 
-for xmkarg in version test release download inject import_uboot cbtest; do
+for xmkarg in version test release download inject import_uboot cbtest \
+    cros_info; do
 	[ "$_f" = "$xmkarg" ] || continue;
 	x_ mk$xmkarg "$@"
 	exit 0
@@ -102,7 +103,7 @@ if_skip_build=":"
 cfgvars="autogenargs cmakedir configureargs badhash badtghash bootstrapargs \
     build_depend cleanargs fetch_depend makeargs mkhelper noconfig postmake \
     premake release rev tree xarch xgcctree xlang cfgname \
-    if_not_skip_build cook_config seen preconfig srclink"
+    if_not_skip_build cook_config seen preconfig srclink cpbin"
 
 eval "`newvar buildcfg defscan dest_dir flag forcepull listfile mdir \
     mkhelpercfg mode project srcdir target target_dir _tcfg \
@@ -389,10 +390,17 @@ handle_buildcfg()
 
 check_build_environment()
 {
+	elf_rval=0
+
 	[ ! -f "$1" ] && return 1
 
 	x_ chkvar "$dest_dir" dest_dir
-	( fx_ "eval exit 1 && err" find "$dest_dir" -type f ) || return 1
+	( fx_ "eval exit 1 && err" find "$dest_dir" -type f ) || elf_rval=1; :
+
+	if [ $elf_rval -gt 0 ]; then
+		copy_elf_bin
+		return 1
+	fi
 
 	eval "$(printf '%s\n' "$xarch" | awk \
 	    '{ for (i=1; i<=NF; i++) $i = "check_xgcc \""$i"\";"; print }')"
@@ -520,7 +528,24 @@ copy_elf()
 		    "cannot read '$listfile'" "copy_elf" "$@"; :
 	fi
 
+	copy_elf_bin
+
 	clean_src
+}
+
+copy_elf_bin()
+{
+	# some targets are copied automatically from elf/
+	# e.g. u-boot targets (where u-boot does hw init)
+	#
+	[ "${cpbin-}" = "y" ] || \
+		return 0; :
+
+	dest_cpbin="${dest_dir%/*}"
+	x_ mkdir -p "bin"
+	x_ tar -c "$dest_cpbin" | \
+	    xz -9e > "bin/${dest_cpbin##*/}.tar.xz" \
+	    || err "can't copy '$dest_cpbin' to bin/" copy_elf "$@"; :
 }
 
 clean_src()

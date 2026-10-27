@@ -96,15 +96,18 @@ mkimport_uboot()
 	upstream="${upstream##*/}"
 	[ -z "$upstream" ] && upstream="default"
 
-	arm64="ROCKCHIP_RK3308 ROCKCHIP_RK3328 ROCKCHIP_RK3368 ROCKCHIP_RK3399 \
-	    ROCKCHIP_RK3568 ROCKCHIP_RK3588"
+	arm64="rk3308 rk3328 rk3368 rk3399 rk3568 rk3566 rk3588 pine ARM64 \
+	    mt7981 mt7986 mt7987 mt7988 mt8183 mt8365 mt8512 mt8516 mt8518"
+	arm32="rk3288"
 
 	x_ "$mk" -f u-boot "$upstream"
 
 #	mk_uboot_configs X86 "i386-elf" # TODO distinguish amd64 startup
 
 	mk_uboot_configs "$arm64" "aarch64-elf arm-eabi" "$upstream"
-	mk_uboot_configs RISCV "riscv64-elf"
+	mk_uboot_configs "$arm32" "arm-eabi" "$upstream"
+
+#	mk_uboot_configs ARCH_RV64I "riscv64-elf" "$upstream"
 }
 
 mk_uboot_configs()
@@ -114,13 +117,20 @@ mk_uboot_configs()
 	ucfgs="src/u-boot/$3/configs"
 
 	rm -f "$xbtmp/ucfg"
-	for a in $1; do
-		x_ grep -Rl "CONFIG_${a}=y" "$ucfgs" >> "$xbtmp/ucfg" || \
-		    err "can't make ucfg" "mkimport_uboot" "$@"
+	for au in $1; do
+		grep -Ri "${au}" "$ucfgs" | grep "=y" | \
+		    awk -F ':' '{print $1}' >> "$xbtmp/ucfg" || :
+	done
+	for au in $1; do
+		for af in "$ucfgs"/*"$au"*; do
+			[ -f "$af" ] || continue; :
+			printf "%s\n" "$af" >> "$xbtmp/ucfg" || \
+			    err "can't make ucfg" "mkimport_uboot" "$@"; :
+		done
 	done
 
-	while read -r a; do
-		cp_uboot_cfg "$a" "$2"
+	while read -r af; do
+		cp_uboot_cfg "$af" "$2"
 	done < "$xbtmp/ucfg" || err "can't read ucfg" mkimport_uboot "$@";
 }
 
@@ -131,7 +141,7 @@ cp_uboot_cfg()
 
 	x_ chkvar "$udir" udir
 
-	ldir="config/module/u-boot/$udir"
+	ldir="config/module/u-boot/uboot_$udir"
 
 	x_ remkdir "$ldir" "$ldir/config"
 	x_ cp "$1" "$ldir/config/default"
@@ -140,11 +150,10 @@ cp_uboot_cfg()
 	    err "can't make target.cfg tree=" cp_uboot_config "$@"
 	x_ printf "xarch=\"%s\"\n" "$2" >> \
 	    "$ldir/target.cfg" || err "targetfcg xarch" cp_uboot_config "$@";
+	x_ printf "cpbin=\"y\"\n" >> \
+	    "$ldir/target.cfg" || err "targetfcg cpbin" cp_uboot_config "$@";
 	x_ printf "release=\"n\"" >> "$ldir/target.cfg" || \
-	    err "can't set release=n" cp_uboot_config "$@"
-
-	x_ "$mk" -l u-boot $udir || \
-	    err "can't update cfg" cp_uboot_config "$@";
+	    err "can't set release=n" cp_uboot_config "$@"; :
 }
 
 pad_one_byte()
@@ -217,4 +226,44 @@ xchk()
 	elif [ -z "$2" ] || [ -z "$3" ]; then
 		err "arguments must not be empty" "xchk" "$@"
 	fi
+}
+
+# Print human-friendly list of supported chromebooks,
+# in Markdown format, for inclusion in the Libreboot Support List
+#
+# <nic-Pi> The human readable names for Chromebooks only show up in the Kconfig help texts: https://elixir.bootlin.com/coreboot/26.03/source/src/mainboard/google/brya/Kconfig.name#L20
+# <leah> that's fine nic-Pi 
+# <leah> i am a master with grep and awk
+# <leah> the best, in fact. i am grep and awk black belt champion
+# <leah> right after i go to my local shop to buy tea and sugar. and milk
+#
+mkcros_info()
+{
+	( x_ "$mk" -f coreboot chromebook 1>/dev/null 2>/dev/null ) || return 0
+
+	sedr="board supports the following devices,codename includes"
+
+	for i in `find src/coreboot/default/src/mainboard/google/ -type f \
+	    -name "Kconfig.name" | sort`; do
+		grep -v config\ BOARD_ $i | \
+		    grep -v SPDX | \
+		    sed -e 's,",,g' | \
+		    sed -e 's,comment ,#### Google ,g' | \
+		    sed -e 's,\t  ,,g' | \
+		    sed -e 's,\t,,g' | \
+		    sed -e 's,See help text),see list below):,g' | \
+		    sed -e 's,see help text for details),see list below),g' | \
+		    sed -e 's,help,,g' | \
+		    sed -e 's,bool ->  ,* ,g' | \
+		    sed -e ':a' -e 'N' -e '$!ba' -e 's/\n\*/\*/g' | \
+		    sed -e ':a' -e 'N' -e '$!ba' \
+			-e 's/)\n\*/)\n\nCodenames:\n\n\*/g' | \
+		    sed -e ':a' -e 'N' -e '$!ba' \
+			-e 's/ devices:\n-/ devices:\n\n-/g' | \
+		    sed -e "s,$sedr,g"; :
+	done
+
+	# I got sick of having completely opaque board names in lbmk.
+	# This list can go in the docs, corresponding to codenames.
+	:
 }
