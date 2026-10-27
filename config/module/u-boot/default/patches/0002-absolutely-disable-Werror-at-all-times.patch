@@ -1,7 +1,7 @@
-From 89a13662d56483fe586ed94d89ebc6971f0e40b6 Mon Sep 17 00:00:00 2001
+From fda7b6dec199015cf224081549d26a3bf570a725 Mon Sep 17 00:00:00 2001
 From: Leah Rowe <leah@libreboot.org>
 Date: Mon, 21 Sep 2026 12:37:46 +0100
-Subject: [PATCH 6/6] absolutely disable -Werror at all times
+Subject: [PATCH 2/2] absolutely disable -Werror at all times
 
 Signed-off-by: Leah Rowe <leah@libreboot.org>
 ---
@@ -23,7 +23,7 @@ Signed-off-by: Leah Rowe <leah@libreboot.org>
  15 files changed, 84 insertions(+), 108 deletions(-)
 
 diff --git a/Makefile b/Makefile
-index c8933363c5e..dec9d151103 100644
+index 7f5d83658d7..1628e75734e 100644
 --- a/Makefile
 +++ b/Makefile
 @@ -542,9 +542,8 @@ UBOOTINCLUDE    := \
