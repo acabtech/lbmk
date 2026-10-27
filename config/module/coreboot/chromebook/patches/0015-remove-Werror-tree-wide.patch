@@ -1,7 +1,7 @@
-From 6d3ad952afa32a49e0e8aef561598237b28b08fb Mon Sep 17 00:00:00 2001
+From 8d1eca26d53f94c8c77e8f0698ab3c03d510d0a8 Mon Sep 17 00:00:00 2001
 From: Leah Rowe <leah@libreboot.org>
 Date: Mon, 21 Sep 2026 10:46:07 +0100
-Subject: [PATCH 1/4] remove -Werror tree-wide
+Subject: [PATCH 15/24] remove -Werror tree-wide
 
 Remove KCONFIG_WERROR as well
 

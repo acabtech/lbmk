@@ -1,7 +1,7 @@
-From b0974d74b389ee6c7152201177458cd3c51236c9 Mon Sep 17 00:00:00 2001
+From bc87c64823f88a6952aaa76bb747b3d7999b0d3b Mon Sep 17 00:00:00 2001
 From: Leah Rowe <leah@libreboot.org>
 Date: Sat, 20 Dec 2025 22:36:18 +0100
-Subject: [PATCH 14/17] tests/Makefile.mk: use 3rdparty/cmocka by default
+Subject: [PATCH 14/24] tests/Makefile.mk: use 3rdparty/cmocka by default
 
 (tests)
 

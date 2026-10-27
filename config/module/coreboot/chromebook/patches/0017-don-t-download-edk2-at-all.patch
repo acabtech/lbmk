@@ -1,7 +1,7 @@
-From e959f856a1695ebd330613db0bfd8cf9914b9935 Mon Sep 17 00:00:00 2001
+From cf2311f6070171b9eca76b6235dacbe0e5498916 Mon Sep 17 00:00:00 2001
 From: Leah Rowe <leah@libreboot.org>
 Date: Thu, 24 Sep 2026 22:18:41 +0100
-Subject: [PATCH 17/17] don't download edk2 at all
+Subject: [PATCH 17/24] don't download edk2 at all
 
 lbmk handles it now.
 

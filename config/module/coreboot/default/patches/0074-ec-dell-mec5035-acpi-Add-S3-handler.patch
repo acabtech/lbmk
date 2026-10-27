@@ -1,0 +1,50 @@
+From a043b8c705d6d46f82ae01aea9f25cb3c1bbb826 Mon Sep 17 00:00:00 2001
+From: Nicholas Chin <nic.c3.14@gmail.com>
+Date: Sat, 12 Apr 2025 20:23:50 -0600
+Subject: [PATCH 74/78] ec/dell/mec5035/acpi: Add S3 handler
+
+Add a method to inform the EC that the system is about to enter S3. It
+should be called from the _PTS method in the mainboard specific ACPI
+code. Without this, DRAM power is lost on at least Sandy Bridge Latitude
+laptops and newer, causing the system to fail to resume. This also
+enables the breathing LED while in S3.
+
+The correct EC command was determined by logging the LPC bus while
+entering S3 and systematically replaying them in the S3 handler until
+one was isolated.
+
+I later found out that the ec/google/wilco code uses the same EC command
+ID in its S3 handler, though implemented in SMM and without parameters.
+
+Tested on the following devices:
+- Latitude E6400 (GM45/ICH9)
+- Latitude E6430 (Ivy Bridge/Panther Point)
+- Precision M6800 (Haswell/Lynx Point)
+
+Change-Id: I23b4690629544e6fd27ee5319c4474631647893b
+Signed-off-by: Nicholas Chin <nic.c3.14@gmail.com>
+---
+ src/ec/dell/mec5035/acpi/ec.asl | 7 +++++++
+ 1 file changed, 7 insertions(+)
+
+diff --git a/src/ec/dell/mec5035/acpi/ec.asl b/src/ec/dell/mec5035/acpi/ec.asl
+index 46558d6306..ee30060c8b 100644
+--- a/src/ec/dell/mec5035/acpi/ec.asl
++++ b/src/ec/dell/mec5035/acpi/ec.asl
+@@ -24,6 +24,13 @@ Device (EC)
+ 		PWSL = PWST
+ 	}
+ 
++	Method (EPTS, 1)
++	{
++		if (Arg0 == 3) {
++			EMBC(0x64, 2, Buffer(2) {3, 0})
++		}
++	}
++
+ 	/* EmbeddedControl Mutex */
+ 	Mutex (ECLK, 0)
+ 
+-- 
+2.47.3
+

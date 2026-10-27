@@ -1,7 +1,7 @@
-From 0183616d2f4acf9a1c529f93a9020f6feed05a55 Mon Sep 17 00:00:00 2001
+From fc510a956292884ba6fb42a88f62c67ca12ddfd2 Mon Sep 17 00:00:00 2001
 From: Leah Rowe <leah@libreboot.org>
 Date: Fri, 20 Feb 2026 01:23:32 +0000
-Subject: [PATCH 02/17] util/ifdtool: option to allow region override
+Subject: [PATCH 02/24] util/ifdtool: option to allow region override
 
 Signed-off-by: Leah Rowe <leah@libreboot.org>
 ---

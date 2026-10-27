@@ -249,7 +249,7 @@ mkcorebootbin_real()
 	fi
 
 	if [ -n "$payload_edk2" ] || [ "$edk2_inserted" = "y" ]; then
-		mk_coreboot_with edk2_grub_seabios
+		mk_coreboot_with edk2_grub
 	fi
 
 	[ "$edk2_inserted" = "y" ] && \
@@ -304,7 +304,7 @@ add_cbfs_option()
 	x_ "$cbfstool" "$tmprom" add-int -i "$op_arg" -n "option/$op_name"
 }
 
-add_edk2_grub_seabios()
+add_edk2_grub()
 {
 	# allowed modes for edk2: libgfxinit_corebootfb, fspgop, normal
 
@@ -322,7 +322,7 @@ add_edk2_grub_seabios()
 	# for GRUB EFI backward compatibility module
 	add_grub_background
 
-	cprom "uefi_edk2_grub_seabios"
+	cprom "uefi_edk2_grub"
 }
 
 edk2path()

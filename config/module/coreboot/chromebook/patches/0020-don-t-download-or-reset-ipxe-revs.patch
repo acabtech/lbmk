@@ -1,7 +1,7 @@
-From 873c4eaf89d37a4fab623782189e947130e0c1a7 Mon Sep 17 00:00:00 2001
+From c32c83a464f2a463d25d4e93008652a6fd8c26cd Mon Sep 17 00:00:00 2001
 From: Leah Rowe <leah@libreboot.org>
 Date: Mon, 5 Oct 2026 00:51:03 +0100
-Subject: [PATCH 1/1] don't download or reset ipxe revs
+Subject: [PATCH 20/24] don't download or reset ipxe revs
 
 lbmk handles it as a submodule and we copy it. this
 is for edk2, also handled by lbmk (built by coreboot).

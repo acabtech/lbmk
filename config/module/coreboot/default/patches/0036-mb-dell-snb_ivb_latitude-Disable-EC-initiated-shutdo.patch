@@ -1,0 +1,40 @@
+From 199323edb39708c5023083b45720e33c43f953ea Mon Sep 17 00:00:00 2001
+From: Nicholas Chin <nic.c3.14@gmail.com>
+Date: Sun, 11 May 2025 16:28:23 -0600
+Subject: [PATCH 36/78] mb/dell/snb_ivb_latitude: Disable EC initiated shutdown
+ at 87 degrees
+
+Call mec5035_allow_cpu_thermal_throttle() with a "key" of 0x07 to stop
+the EC from shutting down the system as soon as the CPU reaches 87
+degrees. The key was found by logging messages sent to the EC on the LPC
+bus.
+
+TEST=The Latitude E6430 does not suddenly shut down under load as soon
+as the CPU reaches 87 degrees.
+
+Change-Id: I2b2dc1e3ab115e05d05eaac06892343394d37fdf
+Signed-off-by: Nicholas Chin <nic.c3.14@gmail.com>
+Reviewed-on: https://review.coreboot.org/c/coreboot/+/90095
+Tested-by: build bot (Jenkins) <no-reply@coreboot.org>
+Reviewed-by: Angel Pons <th3fanbus@gmail.com>
+---
+ src/mainboard/dell/snb_ivb_latitude/early_init.c | 5 +++++
+ 1 file changed, 5 insertions(+)
+
+diff --git a/src/mainboard/dell/snb_ivb_latitude/early_init.c b/src/mainboard/dell/snb_ivb_latitude/early_init.c
+index ff83db095b..e9516c9612 100644
+--- a/src/mainboard/dell/snb_ivb_latitude/early_init.c
++++ b/src/mainboard/dell/snb_ivb_latitude/early_init.c
+@@ -11,4 +11,9 @@ void bootblock_mainboard_early_init(void)
+ 			| KBC_LPC_EN | FDD_LPC_EN | LPT_LPC_EN
+ 			| COMB_LPC_EN | COMA_LPC_EN);
+ 	mec5035_early_init();
++
++	/* Observed from LPC logs with vendor firmware. Seems to disable
++	 * EC-initiated shutdown when the CPU reaches approximately 87 degrees.
++	 * The exact meaning of the parameter is currently unknown. */
++	mec5035_allow_cpu_thermal_throttle(0x07);
+ }
+-- 
+2.47.3
+

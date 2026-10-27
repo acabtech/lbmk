@@ -1,7 +1,7 @@
-From 2d2b798ff47216029a4f85b6983d74ad90162da2 Mon Sep 17 00:00:00 2001
+From b1a33baacc565265d441d7486a6789108e7954bc Mon Sep 17 00:00:00 2001
 From: Leah Rowe <leah@libreboot.org>
 Date: Mon, 28 Sep 2026 05:31:02 +0100
-Subject: [PATCH 1/1] disable DEBUG_STACK_OVERFLOW_BREAKPOINTS by default
+Subject: [PATCH 18/24] disable DEBUG_STACK_OVERFLOW_BREAKPOINTS by default
 
 otherwise it shows up in lbmk configs
 
