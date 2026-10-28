@@ -93,7 +93,8 @@ corebootpreconfig()
 	[ "$XBMK_RELEASE" = "y" ] && [ "$release" = "n" ] && \
 		return 0
 
-	forx 'check_coreboot_util %s' cbfstool ifdtool
+	check_coreboot_util cbfstool
+	check_coreboot_util ifdtool
 }
 
 corebootpremake()

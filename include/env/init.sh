@@ -167,7 +167,8 @@ xbmk_parent_set_env()
 
 	x_ chmod -w "$xbmklock"
 
-	forx 'xbmk_%s' parent_set_export set_version
+	xbmk_parent_set_export
+	xbmk_set_version
 
 	x_ chkvar "$xbtmp" xbtmp
 	remkdir "$xbtmp" "$xbtmp/xbmkpath"

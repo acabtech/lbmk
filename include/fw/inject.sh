@@ -228,7 +228,8 @@ modify_mac()
 	x_ cp "${CONFIG_GBE_BIN_PATH##*../}" "$xbtmp/gbe"
 
 	if [ -n "$new_mac" ] && [ "$new_mac" != "restore" ]; then
-		forx 'x_ make -C util/nvmutil %s' clean nvmutil
+		x_ make -C util/nvmutil clean
+		x_ make -C util/nvmutil nvmutil
 		x_ "$nvmutil" "$xbtmp/gbe" setmac "$new_mac"
 	fi
 

@@ -409,7 +409,9 @@ bootstrap()
 	x_ "$mk" -f coreboot "${cbdir##*/}"
 	x_ "$mk" -f me_cleaner
 
-	forx 'x_ \"$mk\" -b %s' biosutilities uefitool libarchive
+	x_ "$mk" -b biosutilities
+	x_ "$mk" -b uefitool
+	x_ "$mk" -b libarchive
 
 	[ -d "${kbc1126_ec_dump%/*}" ] && \
 		x_ make -C "$cbdir/util/kbc1126"; :

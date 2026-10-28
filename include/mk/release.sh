@@ -40,7 +40,9 @@ mkrelease()
 	if [ "$mktest" = "y" ]; then # ./mk test
 		x_ prep_release test
 	else # ./mk release
-		x_ forx 'x_ prep_release %s' $release_args
+		for relcmd in $release_args; do
+			x_ prep_release $relcmd
+		done
 	fi
 
 	x_ rm -Rf "$rsrc"
@@ -71,7 +73,8 @@ prep_release_src()
 	x_ cp -R "util/sbase" "util/sbase2"
 	x_ ./mk -f
 
-	forx 'fx_ \"x_ rm -Rf\" x_ find . -name \".%s\"' git gitmodules
+	fx_ "x_ rm -Rf" x_ find . -name ".git"
+	fx_ "x_ rm -Rf" x_ find . -name ".gitmodules"
 
 	( fx_ nuke x_ find config/module -type f -name "nuke.list" ) || \
 	    err "can't prune project files" "prep_release_src" "$@"; :
@@ -112,8 +115,9 @@ prep_release_bin()
 {
 	x_ ./mk -d coreboot
 
-	forx 'x_ ./mk -b' coreboot pico-serprog stm32-vserprog \
-	    pcsx-redux
+	for bincmd in coreboot pico-serprog stm32-vserprog pcsx-redux; do
+		x_ ./mk -b $bincmd
+	done
 
 	fx_ mkrom_tarball x_ find bin -mindepth 1 -maxdepth 1 \
 	    -type d -name "serprog_*"

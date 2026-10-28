@@ -9,26 +9,28 @@
 
 set -u -e
 
+export LC_ALL="C.UTF-8"
+
+export LANG="C.UTF-8"
+export LANGUAGE="C.UTF-8"
+export LC_CTYPE="C.UTF-8"
+export LC_NUMERIC="C.UTF-8"
+export LC_TIME="C.UTF-8"
+export LC_COLLATE="C.UTF-8"
+export LC_MONETARY="C.UTF-8"
+export LC_MESSAGES="C.UTF-8"
+export LC_PAPER="C.UTF-8"
+export LC_NAME="C.UTF-8"
+export LC_ADDRESS="C.UTF-8"
+export LC_TELEPHONE="C.UTF-8"
+export LC_MEASUREMENT="C.UTF-8"
+export LC_IDENTIFICATION="C.UTF-8"
+
 findpath()
 {
-	forx 'readlink -f \"%s\" 2>/dev/null || \
-	    x_ realpath \"%s\" 2>/dev/null' "$@"
-}
-
-printf "%s\n" "%s" | grep -o "%s" 1>/dev/null || exit 1 # safety (-o check)
-forx()
-{
-	awkarg="{printf \"${1-};\""
-	shift 1 2>/dev/null || :
-
-	scount="$(printf "%s\n" "$awkarg" | grep -o "%s" | wc -l)"
-	while [ $scount -gt 0 ]; do
-		awkarg="$awkarg,\$0"
-		scount="$(expr $scount - 1 || :)"
-	done
-
 	while [ $# -gt 0 ]; do
-		eval "$(printf '%s\n' "$1" | awk "$awkarg}")"
+		readlink -f "$1" 2>/dev/null || \
+		    x_ realpath "$1" 2>/dev/null; :
 		shift 1
 	done
 }
@@ -51,10 +53,6 @@ err()
 
 	exit 1
 }
-
-forx 'export %s=\"C.UTF-8\"' LANG LANGUAGE LC_CTYPE LC_NUMERIC LC_TIME \
-    LC_COLLATE LC_MONETARY LC_MESSAGES LC_PAPER LC_NAME LC_ADDRESS \
-    LC_TELEPHONE LC_MEASUREMENT LC_IDENTIFICATION LC_ALL
 
 (
 mk="$0"
