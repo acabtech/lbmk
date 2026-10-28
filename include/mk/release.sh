@@ -12,6 +12,10 @@ mktest()
 
 mkrelease()
 {
+	release_args="src tarball bin"
+	[ "${1-}" = "src" ] && \
+		release_args="src tarball" # don't build binary tarballs
+
 	unset XBMK_RELEASE
 	[ "$mktest" != "y" ] && \
 		export XBMK_RELEASE="y"
@@ -36,7 +40,7 @@ mkrelease()
 	if [ "$mktest" = "y" ]; then # ./mk test
 		x_ prep_release test
 	else # ./mk release
-		x_ forx 'x_ prep_release %s' src tarball bin
+		x_ forx 'x_ prep_release %s' $release_args
 	fi
 
 	x_ rm -Rf "$rsrc"
