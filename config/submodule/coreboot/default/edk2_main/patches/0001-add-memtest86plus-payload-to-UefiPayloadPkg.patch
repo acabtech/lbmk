@@ -1,7 +1,7 @@
 From 774f2c9719be3f838857704a8a51595c5ebbf829 Mon Sep 17 00:00:00 2001
 From: Leah Rowe <leah@libreboot.org>
 Date: Tue, 6 Oct 2026 17:40:23 +0100
-Subject: [PATCH 1/8] add memtest86plus payload to UefiPayloadPkg
+Subject: [PATCH 1/9] add memtest86plus payload to UefiPayloadPkg
 
 build using lbmk and inserted at build time
 

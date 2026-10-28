@@ -1,7 +1,7 @@
 From 326101531a60003e1e5a65b1d40f18cb453f67a2 Mon Sep 17 00:00:00 2001
 From: Leah Rowe <leah@libreboot.org>
 Date: Fri, 9 Oct 2026 16:41:34 +0100
-Subject: [PATCH 5/8] version number on FrontPage (libreboot)
+Subject: [PATCH 5/9] version number on FrontPage (libreboot)
 
 Signed-off-by: Leah Rowe <leah@libreboot.org>
 ---

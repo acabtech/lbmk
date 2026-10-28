@@ -1,7 +1,7 @@
 From 73e8fe74924447b7362b1ce5092370c6987ace55 Mon Sep 17 00:00:00 2001
 From: santhoshkumarv <santhoshkumarv@ami.com>
 Date: Mon, 28 Sep 2026 06:06:24 -0700
-Subject: [PATCH 7/8] NetworkPkg/UefiPxeBcDxe: Fix ICMP buffer overflow in
+Subject: [PATCH 7/9] NetworkPkg/UefiPxeBcDxe: Fix ICMP buffer overflow in
  IPv4/IPv6 handlers (CVE-2026-97631)
 
 Root Cause:
