@@ -1,7 +1,7 @@
 From fb6bbb1e29d4f0b3905282fbc3ba5ce7afc09d17 Mon Sep 17 00:00:00 2001
 From: Michael D Kinney <michael.d.kinney@intel.com>
 Date: Wed, 14 Oct 2026 12:34:35 -0700
-Subject: [PATCH 8/8] NetworkPkg/UefiPxeBcDxe: Clear ICMP error buffer before
+Subject: [PATCH 8/9] NetworkPkg/UefiPxeBcDxe: Clear ICMP error buffer before
  copying
 
 Zero the ICMP error buffer before copying fragments so short packets do not
