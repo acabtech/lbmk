@@ -145,8 +145,6 @@ init_tree_cfg()
 	printf "build_depend=\"memtest86plus/default grub/efi\"\n\n"
 
 	printf "tree=\"chromebook\"\n\n"
-
-	printf "release=\"n\"\n"
 }
 
 prep_mrtarget()
