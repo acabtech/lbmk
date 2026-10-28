@@ -1,7 +1,7 @@
-From 1a5fcc9f527a470721fc376e26efe08b3fc1d5ed Mon Sep 17 00:00:00 2001
+From 1a5e3c2bde5d395b5842f248d22ce38309b574f9 Mon Sep 17 00:00:00 2001
 From: Leah Rowe <leah@libreboot.org>
 Date: Thu, 8 Oct 2026 23:02:47 +0100
-Subject: [PATCH 3/5] add grub efi to UefiPayloadPkg
+Subject: [PATCH 3/8] add grub efi to UefiPayloadPkg
 
 Signed-off-by: Leah Rowe <leah@libreboot.org>
 ---
