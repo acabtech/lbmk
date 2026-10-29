@@ -74,7 +74,7 @@ same_pjhash()
 		    same_pjhash "$hashdir" "$hashname" "$badhashvar" "$@"
 	fi
 
-	eval "$build_sbase"
+	build_sbase
 	fx_ "x_ util/sbase/sha512sum" find -L "$@" -type f -not -path \
 	    "*/.git*/*" | awk '{print $1}' > "$xbtmp/tmp.hash" || \
 	    err "!h $project $hashdir" \
@@ -320,7 +320,7 @@ bad_checksum()
 	e "$2" f missing && \
 		return 0
 
-	eval "$build_sbase"
+	build_sbase
 	csum="$(x_ "$sha512sum" "$2" | awk '{print $1}')" || \
 	    err "!sha512 '$2' $1" bad_checksum "$@"
 

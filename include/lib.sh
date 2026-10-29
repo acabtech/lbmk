@@ -8,7 +8,14 @@
 cbfstool="elf/coreboot/default/cbfstool"
 rmodtool="elf/coreboot/default/rmodtool"
 
-build_sbase="[ ! -f \"\$sha512sum\" ] && x_ make -C util/sbase"
+# build locally to ensure correct
+# validation of sha512sum on config metadata
+#
+build_sbase()
+{
+	[ -f "$sha512sum" ] || \
+		x_ make -C "util/sbase"; :
+}
 
 newvar()
 {
