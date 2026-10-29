@@ -406,10 +406,13 @@ check_build_environment()
 		return 1
 	fi
 
-	eval "$(printf '%s\n' "$xarch" | awk \
-	    '{ for (i=1; i<=NF; i++) $i = "check_xgcc \""$i"\";"; print }')"
+	for xgccarg in $xarch; do
+		check_xgcc "$xgccarg"
+	done
 }
 
+# build coreboot crossgcc, for coreboot and u-boot builds
+#
 check_xgcc()
 {
 	cbdir="src/coreboot/$tree"

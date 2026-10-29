@@ -51,8 +51,9 @@ xbmk_init()
 
 	x_ mkdir -p "$basetmp" "cache"
 
-	eval "$(printf "get_ver set_env set_threads git_init xchild\n" | awk \
-	    '{ for (i=1; i<=NF; i++) $i = $i " \"$@\" || return 0;"; print }')"
+	for xbtask in get_ver set_env set_threads git_init xchild; do
+		$xbtask "$@" || return 0; :
+	done
 }
 
 xbmkpkg()
