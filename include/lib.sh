@@ -54,8 +54,8 @@ mkversion()
 
 xbmk_sanitize_version()
 {
-	[ -n "$version" ] && version="`printf '%s\n' "$version" | sed \
-		's/[[:space:]]//g; s/\.\.//g; s/\.\///g; s/\//-/g; s/^-//'`" \
+	[ -n "$version" ] && version="$(printf '%s\n' "$version" | sed \
+		's/[[:space:]]//g; s/\.\.//g; s/\.\///g; s/\//-/g; s/^-//')" \
 	&& [ -z "$version" ] && \
 		err "'version' empty after sanitization" \
 		    "xbmk_sanitize_version" "$@"; :
@@ -158,7 +158,7 @@ cp_uboot_cfg()
 
 pad_one_byte()
 {
-	paddedfile="`mktemp || err "mktemp pad_one_byte"`" || \
+	paddedfile="$(mktemp || err "mktemp pad_one_byte")" || \
 	    err "can't make tmp file" "pad_one_byte" "$@"
 
 	x_ cat "$1" "config/snippet/0" > "$paddedfile" || \
@@ -175,7 +175,7 @@ unpad_one_byte()
 	[ $xromsize -lt 524288 ] && \
 		err "too small, $xromsize: $1" "unpad_one_byte" "$@"
 
-	unpaddedfile="`mktemp || err "mktemp unpad_one_byte"`" || \
+	unpaddedfile="$(mktemp || err "mktemp unpad_one_byte")" || \
 	    err "can't make tmp file" "unpad_one_byte" "$@"
 
 	x_ dd if="$1" of="$unpaddedfile" bs=$xromsize count=1
@@ -193,7 +193,7 @@ fx_()
 	xchk fx_ "$@"
 	xcmd="$1"
 
-	xfile="`mktemp || err "can't create tmpfile"`" || \
+	xfile="$(mktemp || err "can't create tmpfile")" || \
 	    err "can't make tmpfile" "fx_" "$@"
 
 	x_ rm -f "$xfile"

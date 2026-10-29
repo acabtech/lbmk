@@ -3,8 +3,8 @@
 # Copyright (c) 2020-2021,2023-2026 Leah Rowe <leah@libreboot.org>
 # Copyright (c) 2022 Caleb La Grange <thonkpeasant@protonmail.com>
 
-eval "`newvar url bkup_url fetch_depend loc subcurl subcurl_bkup subgit \
-    subgit_bkup subhash badhash badtghash`"
+eval "$(newvar url bkup_url fetch_depend loc subcurl subcurl_bkup subgit \
+    subgit_bkup subhash badhash badtghash)"
 
 x_ chkvar "$xbtmp" xbtmp
 
@@ -44,7 +44,7 @@ delete_old_project_files()
 
 same_pjhash()
 {
-	eval "`newvar hash old_hash`"
+	eval "$(newvar hash old_hash)"
 
 	hashdir="$1"
 	hashname="$2"
@@ -146,7 +146,7 @@ fetch_submodule()
 
 	subpdir="$1"
 
-	eval "`newvar st subcurl subcurl_bkup subgit subgit_bkup subhash`"
+	eval "$(newvar st subcurl subcurl_bkup subgit subgit_bkup subhash)"
 
 	x_ chkvar "$mcfgdir" mcfgdir
 
@@ -279,7 +279,7 @@ try_copy()
 
 try_git()
 {
-	gitdest="`findpath "$1" || err "Can't get findpath for '$1'"`" || \
+	gitdest="$(findpath "$1" || err "Can't get findpath for '$1'")" || \
 	    err "failed findpath for '$1'" try_get "$@"
 
 	x_ rm -Rf "$tmpgitcache"
@@ -324,7 +324,7 @@ tmpclone()
 	[ ! -d "$4" ] && \
 		return 0
 
-	tmpclone_patchlist="`mktemp || err "Can't create tmp patch list"`" || \
+	tmpclone_patchlist="$(mktemp || err "Can't create tmp patch list")" || \
 	    err "Can't create tmp patch list" "tmpclone" "$@"
 
 	x_ find "$4" -type f | sort > "$tmpclone_patchlist" || \

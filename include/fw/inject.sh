@@ -11,8 +11,8 @@ ifdtool="elf/coreboot/default/ifdtool"
 
 checkvars="CONFIG_GBE_BIN_PATH ${checkvarsxbmk-} ${checkvarschk-}"
 
-eval "`newvar archive board boarddir IFD_platform ifdprefix \
-    new_mac nuke tmpromdir tree xchanged $checkvars`"
+eval "$(newvar archive board boarddir IFD_platform ifdprefix \
+    new_mac nuke tmpromdir tree xchanged $checkvars)"
 
 mkinject()
 {
@@ -59,7 +59,7 @@ check_release()
 	e "$archive" f missing && \
 		err "'$archive' missing" "check_release" "$@"
 
-	archivename="`basename "$archive" || err "Can't get '$archive' name"`" \
+	archivename="$(basename "$archive" || err "Can't get '$archive' name")" \
 	    || err "can't get '$archive' name" "check_release" "$@"
 
 	[ -z "$archivename" ] && \

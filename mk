@@ -94,7 +94,7 @@ done
 if_make_config=":"
 if_build=":" # can be false even if make is true
 if_dry_build=":"
-eval "`newvar if_not_make_config if_not_build if_not_dry_build if_not_fetch`"
+eval "$(newvar if_not_make_config if_not_build if_not_dry_build if_not_fetch)"
 if_skip_build=":"
 
 # these variables will also be initialised in configure_target
@@ -103,9 +103,9 @@ cfgvars="autogenargs cmakedir configureargs badhash badtghash bootstrapargs \
     premake release rev tree xarch xgcctree xlang cfgname \
     if_not_skip_build cook_config seen preconfig cpbin"
 
-eval "`newvar buildcfg defscan dest_dir flag forcepull listfile mdir \
+eval "$(newvar buildcfg defscan dest_dir flag forcepull listfile mdir \
     mkhelpercfg mode project srcdir target target_dir _tcfg \
-    $cfgvars`"
+    $cfgvars)"
 
 # when saved to e.g. coreboot src. can be overridden by projects
 cfgname_default=".config" # e.g. src/coreboot/default/.config
@@ -241,7 +241,7 @@ configure_target()
 
 	_tcfg="$1/target.cfg"
 
-	eval "`newvar $cfgvars`"
+	eval "$(newvar $cfgvars)"
 
 	. "$mkhelpercfg" # mkhelper reinitialisation
 
@@ -293,7 +293,7 @@ configure_target()
 try_target_config()
 {
 	printf "Try %s/%s config: %s\n" "$project" "$_tcfg" "$target"
-	eval "`newvar rev tree`"
+	eval "$(newvar rev tree)"
 
 	. "$_tcfg" || err "Can't read '$_tcfg'" configure_target "$@"
 

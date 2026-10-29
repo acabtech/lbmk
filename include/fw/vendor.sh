@@ -36,17 +36,17 @@ checkvarsxbmk="CONFIG_ME_BIN_PATH CONFIG_SMSC_SCH5545_EC_FW_FILE \
     CONFIG_MRC_FILE CONFIG_FSP_M_CBFS"
 
 # lbmk-specific extensions; general variables
-eval "`newvar cbdir has_hashes hashfile kbc1126_ec_dump mecleaner _pre_dest \
-    mfs nuke rom vcfg xromsize _7ztest _dest _dl _dl_bin _me _metmp`"
+eval "$(newvar cbdir has_hashes hashfile kbc1126_ec_dump mecleaner _pre_dest \
+    mfs nuke rom vcfg xromsize _7ztest _dest _dl _dl_bin _me _metmp)"
 
 # lbmk-specific extensions; declared by pkg.cfg files in config/vendor/
-eval "`newvar DL_hash DL_url DL_url_bkup \
+eval "$(newvar DL_hash DL_url DL_url_bkup \
     EC_FW1_hash EC_FW2_hash EC_hash EC_url EC_url_bkup FSPFD_hash \
     FSPM_bin_hash FSPS_bin_hash ME11bootguard ME11delta ME11pch ME11sku \
     ME11version ME_bin_hash MEcheck MEclean MEshrink MRC_bin_hash \
     MRC_refcode_gbe REF_bin_hash SCH5545EC_bin_hash \
     SCH5545EC_DL_hash SCH5545EC_DL_url SCH5545EC_DL_url_bkup TBFW_bin_hash \
-    TBFW_hash TBFW_size TBFW_url TBFW_url_bkup XBMKmecleaner`"
+    TBFW_hash TBFW_size TBFW_url TBFW_url_bkup XBMKmecleaner)"
 
 mkdownload()
 {
@@ -225,7 +225,7 @@ find_me()
 
 	_r="-r" # re-locate modules
 	_trunc="-t" # -t: truncate the ME size
-	eval "`newvar _keep _pass`" # -k (keep fptr modules), -p (skip checks)
+	eval "$(newvar _keep _pass)" # -k (keep fptr modules), -p (skip checks)
 
 	[ "$ME11bootguard" = "y" ] && \
 		mfs="-w MFS"
@@ -235,7 +235,7 @@ find_me()
 		mfs="" # no MFS whitelist needed, due to -r:
 	fi
 	if [ "$MEclean" = "n" ] || [ "$MEshrink" != "y" ]; then
-		eval "`newvar _r _trunc`"
+		eval "$(newvar _r _trunc)"
 	fi
 	[ "$MEcheck" = "n" ] && \
 		_pass="-p" # skip fptr check

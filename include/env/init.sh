@@ -8,9 +8,9 @@
 projectname="libreboot"
 projectsite="https://libreboot.org/"
 
-eval "`newvar aur_notice basetmp board checkvarschk checkvarsxbmk configdir \
+eval "$(newvar aur_notice basetmp board checkvarschk checkvarsxbmk configdir \
     datadir is_child python pyver reinstall relname version versiondate \
-    xbmklock xbmkpath xbtmp sha512sum`"
+    xbmklock xbmkpath xbtmp sha512sum)"
 
 xbmk_init()
 {
@@ -63,7 +63,7 @@ xbmkpkg()
 		printf "Updating package use...\n"
 		printf "Writing into %s" "$pkg_use_file..."
 
-		x_ mkdir -p "`dirname $pkg_use_file`"
+		x_ mkdir -p "$(dirname $pkg_use_file)"
 
 		printf "%s\n" "$pkg_use" >> "$pkg_use_file"
 	fi
@@ -136,9 +136,9 @@ xbmk_child_set_env()
 
 xbmk_child_set_tmp()
 {
-	eval "`newvar badtmp locktmp xbtmpchk`"
+	eval "$(newvar badtmp locktmp xbtmpchk)"
 
-	xbtmpchk="`findpath "$TMPDIR" || err "!findpath $TMPDIR"`" || \
+	xbtmpchk="$(findpath "$TMPDIR" || err "!findpath $TMPDIR")" || \
 	    err "!findpath '$TMPDIR'" "xbmk_child_set_tmp" "$@"
 
 	read -r locktmp < "$xbmklock" || \
@@ -180,7 +180,7 @@ xbmk_parent_check_tmp()
 {
 	export TMPDIR="$basetmp"
 
-	xbmklist="`mktemp || err "can't make tmplist"`" || \
+	xbmklist="$(mktemp || err "can't make tmplist")" || \
 	    err "can't make tmplist" xbmk_parent_check_tmp "$@"
 
 	x_ rm -f "$xbmklist"
@@ -196,7 +196,7 @@ xbmk_parent_check_tmp()
 	done
 
 	# set up a unified temporary directory, for common deletion later:
-	export TMPDIR="`x_ mktemp -d -t xbmk_XXXXXXXX`" || \
+	export TMPDIR="$(x_ mktemp -d -t xbmk_XXXXXXXX)" || \
 	    err "can't export TMPDIR" "xbmk_parent_check_tmp" "$@"
 	xbtmp="$TMPDIR"
 
@@ -277,7 +277,7 @@ xbmk_set_pyver()
 		pyver=""
 
 	[ -z "$pyver" ] || \
-		"`x_ pybin "$python"`" -c "$pyv" 1>/dev/null \
+		"$(x_ pybin "$python")" -c "$pyv" 1>/dev/null \
 		    2>/dev/null || \
 		    err "Can't detect Python version." "xbmk_set_pyver" "$@"
 	if [ -n "$pyver" ]; then
@@ -292,7 +292,7 @@ xbmk_set_pyver()
 	(
 		x_ chkvar "$xbtmp" xbtmp
 		x_ cd "$xbtmp/xbmkpath"
-		x_ ln -s "`x_ pybin "$python"`" python || \
+		x_ ln -s "$(x_ pybin "$python")" python || \
 		    err "can't make symlink" "xbmk_set_pyver" "$@"
 
 	) || err "Can't link Python in $xbtmp/xbmkpath" xbmk_set_pyver "$@"; :
@@ -315,7 +315,7 @@ pybin()
 
 	# try the direct path from PATH first. the binary specified by venv
 	# can be called directly, which then removes use of the venv
-	if [ $venv -gt 0 ] && [ -L "`command -v "$1" 2>/dev/null`" ]; then
+	if [ $venv -gt 0 ] && [ -L "$(command -v "$1" 2>/dev/null)" ]; then
 		pypath="$(findpath \
 		    "$(command -v "$1" 2>/dev/null)" 2>/dev/null || :)"
 		if [ -e "$pypath" ] && [ ! -d "$pypath" ] && \

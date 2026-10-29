@@ -2,7 +2,7 @@
 
 # Copyright (c) 2023-2026 Leah Rowe <leah@libreboot.org>
 
-eval "`newvar reldest reldir rsrc vdir mktest`"
+eval "$(newvar reldest reldir rsrc vdir mktest)"
 
 mktest()
 {
@@ -25,7 +25,7 @@ mkrelease()
 	[ -e "$reldest" ] && \
 		err "already exists: \"$reldest\"" "release" "$@"
 
-	vdir="`mktemp -d || err "can't make vdir"`" || \
+	vdir="$(mktemp -d || err "can't make vdir")" || \
 	    err "can't make tmp vdir" "release" "$@"
 
 	x_ chkvar "$vdir" vdir
