@@ -10,9 +10,18 @@ nvmutil="util/nvmutil/nvmutil"
 ifdtool="elf/coreboot/default/ifdtool"
 
 checkvars="CONFIG_GBE_BIN_PATH ${checkvarsxbmk-} ${checkvarschk-}"
+eval "$(newvar $checkvars)"
 
-eval "$(newvar archive board boarddir IFD_platform ifdprefix \
-    new_mac nuke tmpromdir tree xchanged $checkvars)"
+archive=""
+board=""
+boarddir=""
+IFD_platform=""
+ifdprefix=""
+new_mac=""
+nuke=""
+tmpromdir=""
+tree=""
+xchanged=""
 
 mkinject()
 {

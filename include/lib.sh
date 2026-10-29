@@ -12,8 +12,10 @@ build_sbase="[ ! -f \"\$sha512sum\" ] && x_ make -C util/sbase"
 
 newvar()
 {
-	printf "%s\n" "$*" | \
-	    awk '{ for (i=1; i<=NF; i++) $i = $i "=;"; print }'; :
+	while [ $# -gt 0 ]; do
+		printf "%s=\"\";\n" "$1"
+		shift 1
+	done
 }
 
 mkrom_tarball()

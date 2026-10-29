@@ -8,9 +8,24 @@
 projectname="libreboot"
 projectsite="https://libreboot.org/"
 
-eval "$(newvar aur_notice basetmp board checkvarschk checkvarsxbmk configdir \
-    datadir is_child python pyver reinstall relname version versiondate \
-    xbmklock xbmkpath xbtmp sha512sum)"
+aur_notice=""
+basetmp=""
+board=""
+checkvarschk=""
+checkvarsxbmk=""
+configdir=""
+datadir=""
+is_child=""
+python=""
+pyver=""
+reinstall=""
+relname=""
+version=""
+versiondate=""
+xbmklock=""
+xbmkpath=""
+xbtmp=""
+sha512sum=""
 
 xbmk_init()
 {
@@ -136,7 +151,9 @@ xbmk_child_set_env()
 
 xbmk_child_set_tmp()
 {
-	eval "$(newvar badtmp locktmp xbtmpchk)"
+	badtmp=""
+	locktmp=""
+	xbtmpchk=""
 
 	xbtmpchk="$(findpath "$TMPDIR" || err "!findpath $TMPDIR")" || \
 	    err "!findpath '$TMPDIR'" "xbmk_child_set_tmp" "$@"

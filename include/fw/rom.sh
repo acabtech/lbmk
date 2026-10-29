@@ -41,7 +41,8 @@ copyps1bios()
 
 mkpayload_grub()
 {
-	eval "$(newvar grub_modules mod_blacklist)"
+	grub_modules=""
+	mod_blacklist=""
 
 	x_ chkvar "$srcdir" srcdir
 	x_ chkvar "$xbtmp" xbtmp
