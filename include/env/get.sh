@@ -12,8 +12,6 @@ subcurl_bkup=""
 subgit=""
 subgit_bkup=""
 subhash=""
-badhash=""
-badtghash=""
 
 x_ chkvar "$xbtmp" xbtmp
 
@@ -31,11 +29,11 @@ delete_old_project_files()
 	x_ chkvar "$xbtmp" xbtmp
 
 	# delete an entire source tree along with its builds:
-	same_pjhash mhash "$tree" badhash "$datadir" \
+	same_pjhash "$tree" "$datadir" \
 	    "$configdir/$tree" "$mdir" || \
 		x_ rm -Rf "src/$project/$tree" "elf/$project/$tree"
 
-	x_ cp "$xbtmp/new.hash" "$xbmkcache/mhash/$project$tree"
+	x_ cp "$xbtmp/new.hash" "$xbmkcache/xhash/$project$tree"
 
 	if [ -z "$target" ] || [ "$target" = "$tree" ]; then
 		return 0
@@ -45,10 +43,10 @@ delete_old_project_files()
 	x_ chkvar "$xbmkcache" xbmkcache
 
 	# delete only target builds, if only the target changed
-	same_pjhash mtghash "$target" badtghash "$configdir/$target" \
-	    || x_ rm -Rf "elf/$project/$tree/$target"
+	same_pjhash "$target" "$configdir/$target" || \
+	    x_ rm -Rf "elf/$project/$tree/$target"
 
-	x_ cp "$xbtmp/new.hash" "$xbmkcache/mtghash/$project$target"
+	x_ cp "$xbtmp/new.hash" "$xbmkcache/xhash/$project$target"
 }
 
 same_pjhash()
@@ -56,44 +54,41 @@ same_pjhash()
 	hash=""
 	old_hash=""
 
-	hashdir="$1"
-	hashname="$2"
-	badhashvar="$3"
+	hashname="$1"
+	badhash=""
 
-	shift 3
+	shift 1
 
 	x_ chkvar "$xbmkcache" xbmkcache
 	x_ chkvar "$xbtmp" xbtmp
 
-	x_ mkdir -p "$xbmkcache/$hashdir"
+	x_ mkdir -p "$xbmkcache/xhash"
 
-	if [ -f "$xbmkcache/$hashdir/$project$hashname" ]; then
-		read -r old_hash < "$xbmkcache/$hashdir/$project$hashname" \
-		    || err \
-		    "$hashdir: err '$xbmkcache/$hashdir/$project$hashname'" \
-		    same_pjhash "$hashdir" "$hashname" "$badhashvar" "$@"
+	if [ -f "$xbmkcache/xhash/$project$hashname" ]; then
+		read -r old_hash < "$xbmkcache/xhash/$project$hashname" || \
+		    err "xhash: err '$xbmkcache/xhash/$project$hashname'" \
+			same_pjhash "xhash" "$hashname" "badhash" "$@"
 	fi
 
 	build_sbase
 	fx_ "x_ util/sbase/sha512sum" find -L "$@" -type f -not -path \
 	    "*/.git*/*" | awk '{print $1}' > "$xbtmp/tmp.hash" || \
-	    err "!h $project $hashdir" \
-	    "same_pjhash" "$hashdir" "$hashname" "$badhashvar" "$@"
+	    err "!h $project xhash" same_pjhash "$hashname" "$@"
 
-	hash="$(x_ "$sha512sum" "$xbtmp/tmp.hash" | awk '{print $1}' || \
-	    err)" || err "$hashname: Can't read sha512 of '$xbtmp/tmp.hash'" \
-	    "same_pjhash" "$hashdir" "$hashname" "$badhashvar" "$@"
+	hash="$(x_ "$sha512sum" "$xbtmp/tmp.hash" | awk '{print $1}' || err)" \
+	    || err "$hashname: Can't read sha512 of '$xbtmp/tmp.hash'" \
+		same_pjhash "$hashname" "$@"
 
 	if [ "$hash" != "$old_hash" ] || \
-	    [ ! -f "$xbmkcache/$hashdir/$project$hashname" ]; then
-		eval "$badhashvar=\"y\""
+	    [ ! -f "$xbmkcache/xhash/$project$hashname" ]; then
+		badhash="y"
 	fi
 
 	printf "%s\n" "$hash" > "$xbtmp/new.hash" || \
-	    err "!mkhash $xbtmp/new.hash ($hashdir $hashname $badhashvar)" \
-	    "same_pjhash" "$hashdir" "$hashname" "$badhashvar" "$@"
+	    err "!mkhash $xbtmp/new.hash ($hashname)" \
+		same_pjhash "$hashname" "$@"
 
-	eval "[ \"\$$badhashvar\" = \"y\" ] && return 1"; :
+	[ "$badhash" = "y" ] && return 1; :
 }
 
 fetch_trees()
