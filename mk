@@ -558,7 +558,7 @@ copy_elf_bin()
 	dest_cpbin="${dest_dir%/*}"
 	x_ mkdir -p "bin"
 	x_ tar -c "$dest_cpbin" | \
-	    xz -9e > "bin/${dest_cpbin##*/}.tar.xz" \
+	    xz -9e > "bin/$relname-$project-${dest_cpbin##*/}.tar.xz" \
 	    || err "can't copy '$dest_cpbin' to bin/" copy_elf "$@"; :
 }
 

@@ -25,20 +25,6 @@ buildser()
 	x_ mv "$serx" "bin/serprog_$1/serprog_$2.${serx##*.}"
 }
 
-copyps1bios()
-{
-	remkdir "bin/playstation"
-	x_ cp src/pcsx-redux/default/src/mips/openbios/openbios.bin \
-	    bin/playstation
-
-	printf "MIT License\n\nCopyright (c) 2019-2025 PCSX-Redux authors\n\n" \
-	    > bin/playstation/COPYING.txt || \
-	    err "can't write PCSX Redux copyright info" "copyps1bios" "$@"
-
-	x_ cat config/snippet/mit >>bin/playstation/COPYING.txt || \
-	    err "can't copy MIT license snippet" "copyps1bios" "$@";
-}
-
 mkpayload_grub()
 {
 	grub_modules=""
