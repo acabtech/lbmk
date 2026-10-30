@@ -455,8 +455,7 @@ check_xgcc()
 
 handle_makefile()
 {
-	$if_not_skip_build $if_build \
-		clean_src
+	clean_src
 
 	x_ chkvar "$srcdir" srcdir
 	x_ chkvar "$cfgname" cfgname
