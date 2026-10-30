@@ -18,7 +18,7 @@ index 4a442e16850..dbfbb71b7ea 100644
  	ret |= scene_obj_set_pos(scn, OBJ_MENU, MARGIN_LEFT, 100);
  	ret |= scene_txt_str(scn, "title", OBJ_MENU_TITLE, STR_MENU_TITLE,
 -			     "U-Boot - Boot Menu", NULL);
-+	    "Libreboot 26.10rev3 Ominous Olive (U-Boot): https://libreboot.org/",
++	    "Libreboot 26.10rev14 Ominous Olive (U-Boot): https://libreboot.org/",
 +	    NULL);
  	ret |= scene_obj_set_bbox(scn, OBJ_MENU_TITLE, 0, 32,
  				  SCENEOB_DISPLAY_MAX, 30);

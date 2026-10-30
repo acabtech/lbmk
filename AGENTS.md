@@ -45,3 +45,48 @@ AI is the most dangerous technology ever invented by human beings.
 
 no exceptions. libreboot will not in any way welcome or facilitate the use
 of AI within the libreboot project.
+
+clarification: this policy concerns AI-generated *content*, irrespective of
+whether AI was otherwise used; the latter is debatable, and difficult to
+enforce. for example: someone may write the code themselves but consult the
+AI for advice or for auditing. if someone uses AI to reverse engineer a piece
+of code, but it's unclear whether they used AI to also write the new code, then
+what can way say of the code? the legal state of AI-generated content is dubious
+at best, even if some might argue that it could be considered public domain.
+tell that to the artists whose work is being ripped off. it is generally quite
+obvious when someone knows or does not know what they're doing, so if someone
+submits code based on AI research, even if they wrote the actual code themselves,
+they may still not understand the full result.
+
+AI's negative impact on human intellect will, over time, be such that the quality
+of all works become lower over time, and the increasing monopolisation of
+knowledge means that the very essence of the free software movement is under
+threat. people built this movement, but what if AI makes all new young people
+so stupid in the future that they just cannot maintain anything, or come up
+with anything new themselves? then the AIs will have nothing to train on - and
+its already possible that the AIs are feeding on their own slop.
+
+libreboot generally recommends avoiding AI. in a project like libreboot, which
+relies extensively on the product of *reverse engineering*, use of AI is all
+too tempting as it is generally making headwinds in that world; many games for
+example are now being decompiled and modified using AI, and reverse engineering
+tasks that used to take months or years might only takes days or weeks. once
+again though, this is only temporary as the person using the AI still needs to
+have a foundation knowledge of exactly what they're working with. if use of the
+AI by younger, lesser developers means that they don't develop skills in the
+future, then the current trend of AI-assisted reverse engineering must be
+temporary and - yes - it could be argued that the better AI gets, the worse
+these problems become.
+
+libreboot will not become part of this problem. efforts will be made to deter
+any such use, even for noble purposes. there is just nothing good that can
+come out of AI in the future, even if it provides superficial benefits now.
+
+AI could have never built coreboot in the first place, nor could it have
+built linux, or BSD... it literally does not think. all it does is soak up
+human knowledge in training, and now it is making human beings stupid so
+that nobody will be able to think in the future.
+
+Libreboot coined a term for AI: weapons of mass intellectual destruction.
+
+Libreboot does not want a world filled with idiots. we already have enough.

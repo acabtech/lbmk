@@ -4,7 +4,12 @@
 # Modifications in this version are Copyright 2021,2023-2025 Leah Rowe.
 # Original copyright detailed in repo: https://review.coreboot.org/coreboot/
 
-eval "`newvar MRC_board MRC_hash MRC_url MRC_url_bkup SHELLBALL`"
+MRC_board=""
+MRC_hash=""
+MRC_url=""
+MRC_url_bkup=""
+
+SHELLBALL=""
 
 extract_refcode()
 {

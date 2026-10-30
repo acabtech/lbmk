@@ -41,7 +41,8 @@ copyps1bios()
 
 mkpayload_grub()
 {
-	eval "`newvar grub_modules mod_blacklist`"
+	grub_modules=""
+	mod_blacklist=""
 
 	x_ chkvar "$srcdir" srcdir
 	x_ chkvar "$xbtmp" xbtmp
@@ -93,7 +94,8 @@ corebootpreconfig()
 	[ "$XBMK_RELEASE" = "y" ] && [ "$release" = "n" ] && \
 		return 0
 
-	forx 'check_coreboot_util %s' cbfstool ifdtool
+	check_coreboot_util cbfstool
+	check_coreboot_util ifdtool
 }
 
 corebootpremake()
@@ -291,8 +293,8 @@ prep_tmprom()
 
 add_cbfs_option()
 {
-	op_name="`printf "%s\n" "$1" | awk '{print $1}'`"
-	op_arg="`printf "%s\n" "$1" | awk '{print $2}'`"
+	op_name="$(printf "%s\n" "$1" | awk '{print $1}')"
+	op_arg="$(printf "%s\n" "$1" | awk '{print $2}')"
 
 	if [ -z "$op_name" ] || [ -z "$op_arg" ]; then
 		return 0

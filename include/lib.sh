@@ -8,12 +8,21 @@
 cbfstool="elf/coreboot/default/cbfstool"
 rmodtool="elf/coreboot/default/rmodtool"
 
-build_sbase="[ ! -f \"\$sha512sum\" ] && x_ make -C util/sbase"
+# build locally to ensure correct
+# validation of sha512sum on config metadata
+#
+build_sbase()
+{
+	[ -f "$sha512sum" ] || \
+		x_ make -C "util/sbase"; :
+}
 
 newvar()
 {
-	printf "%s\n" "$*" | \
-	    awk '{ for (i=1; i<=NF; i++) $i = $i "=;"; print }'; :
+	while [ $# -gt 0 ]; do
+		printf "%s=\"\";\n" "$1"
+		shift 1
+	done
 }
 
 mkrom_tarball()
@@ -54,8 +63,8 @@ mkversion()
 
 xbmk_sanitize_version()
 {
-	[ -n "$version" ] && version="`printf '%s\n' "$version" | sed \
-		's/[[:space:]]//g; s/\.\.//g; s/\.\///g; s/\//-/g; s/^-//'`" \
+	[ -n "$version" ] && version="$(printf '%s\n' "$version" | sed \
+		's/[[:space:]]//g; s/\.\.//g; s/\.\///g; s/\//-/g; s/^-//')" \
 	&& [ -z "$version" ] && \
 		err "'version' empty after sanitization" \
 		    "xbmk_sanitize_version" "$@"; :
@@ -158,7 +167,7 @@ cp_uboot_cfg()
 
 pad_one_byte()
 {
-	paddedfile="`mktemp || err "mktemp pad_one_byte"`" || \
+	paddedfile="$(mktemp || err "mktemp pad_one_byte")" || \
 	    err "can't make tmp file" "pad_one_byte" "$@"
 
 	x_ cat "$1" "config/snippet/0" > "$paddedfile" || \
@@ -175,7 +184,7 @@ unpad_one_byte()
 	[ $xromsize -lt 524288 ] && \
 		err "too small, $xromsize: $1" "unpad_one_byte" "$@"
 
-	unpaddedfile="`mktemp || err "mktemp unpad_one_byte"`" || \
+	unpaddedfile="$(mktemp || err "mktemp unpad_one_byte")" || \
 	    err "can't make tmp file" "unpad_one_byte" "$@"
 
 	x_ dd if="$1" of="$unpaddedfile" bs=$xromsize count=1
@@ -193,7 +202,7 @@ fx_()
 	xchk fx_ "$@"
 	xcmd="$1"
 
-	xfile="`mktemp || err "can't create tmpfile"`" || \
+	xfile="$(mktemp || err "can't create tmpfile")" || \
 	    err "can't make tmpfile" "fx_" "$@"
 
 	x_ rm -f "$xfile"

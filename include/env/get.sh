@@ -3,8 +3,17 @@
 # Copyright (c) 2020-2021,2023-2026 Leah Rowe <leah@libreboot.org>
 # Copyright (c) 2022 Caleb La Grange <thonkpeasant@protonmail.com>
 
-eval "`newvar url bkup_url fetch_depend loc subcurl subcurl_bkup subgit \
-    subgit_bkup subhash badhash badtghash`"
+url=""
+bkup_url=""
+fetch_depend=""
+loc=""
+subcurl=""
+subcurl_bkup=""
+subgit=""
+subgit_bkup=""
+subhash=""
+badhash=""
+badtghash=""
 
 x_ chkvar "$xbtmp" xbtmp
 
@@ -44,7 +53,8 @@ delete_old_project_files()
 
 same_pjhash()
 {
-	eval "`newvar hash old_hash`"
+	hash=""
+	old_hash=""
 
 	hashdir="$1"
 	hashname="$2"
@@ -64,7 +74,7 @@ same_pjhash()
 		    same_pjhash "$hashdir" "$hashname" "$badhashvar" "$@"
 	fi
 
-	eval "$build_sbase"
+	build_sbase
 	fx_ "x_ util/sbase/sha512sum" find -L "$@" -type f -not -path \
 	    "*/.git*/*" | awk '{print $1}' > "$xbtmp/tmp.hash" || \
 	    err "!h $project $hashdir" \
@@ -146,7 +156,12 @@ fetch_submodule()
 
 	subpdir="$1"
 
-	eval "`newvar st subcurl subcurl_bkup subgit subgit_bkup subhash`"
+	st=""
+	subcurl=""
+	subcurl_bkup=""
+	subgit=""
+	subgit_bkup=""
+	subhash=""
 
 	x_ chkvar "$mcfgdir" mcfgdir
 
@@ -279,7 +294,7 @@ try_copy()
 
 try_git()
 {
-	gitdest="`findpath "$1" || err "Can't get findpath for '$1'"`" || \
+	gitdest="$(findpath "$1" || err "Can't get findpath for '$1'")" || \
 	    err "failed findpath for '$1'" try_get "$@"
 
 	x_ rm -Rf "$tmpgitcache"
@@ -305,7 +320,7 @@ bad_checksum()
 	e "$2" f missing && \
 		return 0
 
-	eval "$build_sbase"
+	build_sbase
 	csum="$(x_ "$sha512sum" "$2" | awk '{print $1}')" || \
 	    err "!sha512 '$2' $1" bad_checksum "$@"
 
@@ -324,7 +339,7 @@ tmpclone()
 	[ ! -d "$4" ] && \
 		return 0
 
-	tmpclone_patchlist="`mktemp || err "Can't create tmp patch list"`" || \
+	tmpclone_patchlist="$(mktemp || err "Can't create tmp patch list")" || \
 	    err "Can't create tmp patch list" "tmpclone" "$@"
 
 	x_ find "$4" -type f | sort > "$tmpclone_patchlist" || \

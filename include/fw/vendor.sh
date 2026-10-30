@@ -36,17 +36,58 @@ checkvarsxbmk="CONFIG_ME_BIN_PATH CONFIG_SMSC_SCH5545_EC_FW_FILE \
     CONFIG_MRC_FILE CONFIG_FSP_M_CBFS"
 
 # lbmk-specific extensions; general variables
-eval "`newvar cbdir has_hashes hashfile kbc1126_ec_dump mecleaner _pre_dest \
-    mfs nuke rom vcfg xromsize _7ztest _dest _dl _dl_bin _me _metmp`"
+cbdir=""
+has_hashes=""
+hashfile=""
+kbc1126_ec_dump=""
+mecleaner=""
+_pre_dest=""
+mfs=""
+nuke=""
+rom=""
+vcfg=""
+xromsize=""
+_7ztest=""
+_dest=""
+_dl=""
+_dl_bin=""
+_me=""
+_metmp=""
 
 # lbmk-specific extensions; declared by pkg.cfg files in config/vendor/
-eval "`newvar DL_hash DL_url DL_url_bkup \
-    EC_FW1_hash EC_FW2_hash EC_hash EC_url EC_url_bkup FSPFD_hash \
-    FSPM_bin_hash FSPS_bin_hash ME11bootguard ME11delta ME11pch ME11sku \
-    ME11version ME_bin_hash MEcheck MEclean MEshrink MRC_bin_hash \
-    MRC_refcode_gbe REF_bin_hash SCH5545EC_bin_hash \
-    SCH5545EC_DL_hash SCH5545EC_DL_url SCH5545EC_DL_url_bkup TBFW_bin_hash \
-    TBFW_hash TBFW_size TBFW_url TBFW_url_bkup XBMKmecleaner`"
+DL_hash=""
+DL_url=""
+DL_url_bkup=""
+EC_FW1_hash=""
+EC_FW2_hash=""
+EC_hash=""
+EC_url=""
+EC_url_bkup=""
+FSPFD_hash=""
+FSPM_bin_hash=""
+FSPS_bin_hash=""
+ME11bootguard=""
+ME11delta=""
+ME11pch=""
+ME11sku=""
+ME11version=""
+ME_bin_hash=""
+MEcheck=""
+MEclean=""
+MEshrink=""
+MRC_bin_hash=""
+MRC_refcode_gbe=""
+REF_bin_hash=""
+SCH5545EC_bin_hash=""
+SCH5545EC_DL_hash=""
+SCH5545EC_DL_url=""
+SCH5545EC_DL_url_bkup=""
+TBFW_bin_hash=""
+TBFW_hash=""
+TBFW_size=""
+TBFW_url=""
+TBFW_url_bkup=""
+XBMKmecleaner=""
 
 mkdownload()
 {
@@ -225,7 +266,8 @@ find_me()
 
 	_r="-r" # re-locate modules
 	_trunc="-t" # -t: truncate the ME size
-	eval "`newvar _keep _pass`" # -k (keep fptr modules), -p (skip checks)
+	_keep="" # -k (keep fptr modules)
+	_pass="" # -p (skip fptr checks)
 
 	[ "$ME11bootguard" = "y" ] && \
 		mfs="-w MFS"
@@ -235,7 +277,8 @@ find_me()
 		mfs="" # no MFS whitelist needed, due to -r:
 	fi
 	if [ "$MEclean" = "n" ] || [ "$MEshrink" != "y" ]; then
-		eval "`newvar _r _trunc`"
+		_r="" # don't re-locate me.bin modules
+		_trunc="" # don't truncate me.bin
 	fi
 	[ "$MEcheck" = "n" ] && \
 		_pass="-p" # skip fptr check
@@ -409,7 +452,9 @@ bootstrap()
 	x_ "$mk" -f coreboot "${cbdir##*/}"
 	x_ "$mk" -f me_cleaner
 
-	forx 'x_ \"$mk\" -b %s' biosutilities uefitool libarchive
+	x_ "$mk" -b biosutilities
+	x_ "$mk" -b uefitool
+	x_ "$mk" -b libarchive
 
 	[ -d "${kbc1126_ec_dump%/*}" ] && \
 		x_ make -C "$cbdir/util/kbc1126"; :
@@ -454,7 +499,7 @@ prep()
 
 mksha512()
 {
-	eval "$build_sbase"
+	build_sbase
 
 	[ "${1%/*}" != "$1" ] && \
 		x_ cd "${1%/*}"
@@ -551,7 +596,7 @@ vfile()
 # must be called from a subshell
 check_vendor_hashes()
 {
-	eval "$build_sbase"
+	build_sbase
 
 	x_ cd "$tmpromdir"
 

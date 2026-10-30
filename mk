@@ -9,26 +9,28 @@
 
 set -u -e
 
+export LC_ALL="C.UTF-8"
+
+export LANG="C.UTF-8"
+export LANGUAGE="C.UTF-8"
+export LC_CTYPE="C.UTF-8"
+export LC_NUMERIC="C.UTF-8"
+export LC_TIME="C.UTF-8"
+export LC_COLLATE="C.UTF-8"
+export LC_MONETARY="C.UTF-8"
+export LC_MESSAGES="C.UTF-8"
+export LC_PAPER="C.UTF-8"
+export LC_NAME="C.UTF-8"
+export LC_ADDRESS="C.UTF-8"
+export LC_TELEPHONE="C.UTF-8"
+export LC_MEASUREMENT="C.UTF-8"
+export LC_IDENTIFICATION="C.UTF-8"
+
 findpath()
 {
-	forx 'readlink -f \"%s\" 2>/dev/null || \
-	    x_ realpath \"%s\" 2>/dev/null' "$@"
-}
-
-printf "%s\n" "%s" | grep -o "%s" 1>/dev/null || exit 1 # safety (-o check)
-forx()
-{
-	awkarg="{printf \"${1-};\""
-	shift 1 2>/dev/null || :
-
-	scount="$(printf "%s\n" "$awkarg" | grep -o "%s" | wc -l)"
-	while [ $scount -gt 0 ]; do
-		awkarg="$awkarg,\$0"
-		scount="$(expr $scount - 1 || :)"
-	done
-
 	while [ $# -gt 0 ]; do
-		eval "$(printf '%s\n' "$1" | awk "$awkarg}")"
+		readlink -f "$1" 2>/dev/null || \
+		    x_ realpath "$1" 2>/dev/null; :
 		shift 1
 	done
 }
@@ -51,10 +53,6 @@ err()
 
 	exit 1
 }
-
-forx 'export %s=\"C.UTF-8\"' LANG LANGUAGE LC_CTYPE LC_NUMERIC LC_TIME \
-    LC_COLLATE LC_MONETARY LC_MESSAGES LC_PAPER LC_NAME LC_ADDRESS \
-    LC_TELEPHONE LC_MEASUREMENT LC_IDENTIFICATION LC_ALL
 
 (
 mk="$0"
@@ -96,18 +94,34 @@ done
 if_make_config=":"
 if_build=":" # can be false even if make is true
 if_dry_build=":"
-eval "`newvar if_not_make_config if_not_build if_not_dry_build if_not_fetch`"
+if_not_make_config=""
+if_not_build=""
+if_not_dry_build=""
+if_not_fetch=""
 if_skip_build=":"
 
-# these variables will also be initialised in configure_target
+# per-project, per-target variables reinitialised per-target
 cfgvars="autogenargs cmakedir configureargs badhash badtghash bootstrapargs \
     build_depend cleanargs fetch_depend makeargs mkhelper noconfig postmake \
     premake release rev tree xarch xgcctree xlang cfgname \
-    if_not_skip_build cook_config seen preconfig srclink cpbin"
+    if_not_skip_build cook_config seen preconfig cpbin"
 
-eval "`newvar buildcfg defscan dest_dir flag forcepull listfile mdir \
-    mkhelpercfg mode project srcdir target target_dir _tcfg \
-    $cfgvars`"
+eval "$(newvar $cfgvars)" # initialise them here as well
+
+buildcfg=""
+defscan=""
+dest_dir=""
+flag=""
+forcepull=""
+listfile=""
+mdir=""
+mkhelpercfg=""
+mode=""
+project=""
+srcdir=""
+target=""
+target_dir=""
+_tcfg=""
 
 # when saved to e.g. coreboot src. can be overridden by projects
 cfgname_default=".config" # e.g. src/coreboot/default/.config
@@ -243,7 +257,7 @@ configure_target()
 
 	_tcfg="$1/target.cfg"
 
-	eval "`newvar $cfgvars`"
+	eval "$(newvar $cfgvars)"
 
 	. "$mkhelpercfg" # mkhelper reinitialisation
 
@@ -285,19 +299,7 @@ configure_target()
 
 	if [ ! -f "CHANGELOG" ]; then
 		delete_old_project_files
-		if [ -z "$srclink" ]; then
-			x_ fetch_trees
-		else
-			# used when multiple targets use the same source
-			# e.g. edk2 source trees
-			srctree="${srcdir#"src/$project/"}"
-			x_ "$mk" -f "$project" "$srclink"
-			(
-			x_ cd "src/$project/"
-			x_ rm -f "$srctree"
-			x_ ln -s "$srclink" "$srctree"
-			) || err "can't link projects"
-		fi
+		x_ fetch_trees
 	fi
 
 	$if_build $if_not_dry_build $if_not_fetch \
@@ -307,7 +309,9 @@ configure_target()
 try_target_config()
 {
 	printf "Try %s/%s config: %s\n" "$project" "$_tcfg" "$target"
-	eval "`newvar rev tree`"
+
+	rev=""
+	tree=""
 
 	. "$_tcfg" || err "Can't read '$_tcfg'" configure_target "$@"
 
@@ -402,10 +406,13 @@ check_build_environment()
 		return 1
 	fi
 
-	eval "$(printf '%s\n' "$xarch" | awk \
-	    '{ for (i=1; i<=NF; i++) $i = "check_xgcc \""$i"\";"; print }')"
+	for xgccarg in $xarch; do
+		check_xgcc "$xgccarg"
+	done
 }
 
+# build coreboot crossgcc, for coreboot and u-boot builds
+#
 check_xgcc()
 {
 	cbdir="src/coreboot/$tree"
@@ -473,6 +480,15 @@ handle_makefile()
 		x_ cp "$srcdir/$_copy" "$buildcfg"; :
 }
 
+clean_src()
+{
+	check_makefile "$srcdir" || return 0
+	$if_dry_build return 0
+
+	make -C "$srcdir" distclean $cleanargs || \
+	    x_ make -C "$srcdir" clean $cleanargs
+}
+
 run_make_command()
 {
 	[ -z "$cmakedir" ] || \
@@ -529,8 +545,6 @@ copy_elf()
 	fi
 
 	copy_elf_bin
-
-	clean_src
 }
 
 copy_elf_bin()
@@ -546,15 +560,6 @@ copy_elf_bin()
 	x_ tar -c "$dest_cpbin" | \
 	    xz -9e > "bin/${dest_cpbin##*/}.tar.xz" \
 	    || err "can't copy '$dest_cpbin' to bin/" copy_elf "$@"; :
-}
-
-clean_src()
-{
-	check_makefile "$srcdir" || return 0
-	$if_dry_build return 0
-
-	make -C "$srcdir" distclean $cleanargs || \
-	    x_ make -C "$srcdir" clean $cleanargs
 }
 
 x_ main "$_f" "$@"
