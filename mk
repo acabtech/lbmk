@@ -480,6 +480,15 @@ handle_makefile()
 		x_ cp "$srcdir/$_copy" "$buildcfg"; :
 }
 
+clean_src()
+{
+	check_makefile "$srcdir" || return 0
+	$if_dry_build return 0
+
+	make -C "$srcdir" distclean $cleanargs || \
+	    x_ make -C "$srcdir" clean $cleanargs
+}
+
 run_make_command()
 {
 	[ -z "$cmakedir" ] || \
@@ -536,8 +545,6 @@ copy_elf()
 	fi
 
 	copy_elf_bin
-
-	clean_src
 }
 
 copy_elf_bin()
@@ -553,15 +560,6 @@ copy_elf_bin()
 	x_ tar -c "$dest_cpbin" | \
 	    xz -9e > "bin/${dest_cpbin##*/}.tar.xz" \
 	    || err "can't copy '$dest_cpbin' to bin/" copy_elf "$@"; :
-}
-
-clean_src()
-{
-	check_makefile "$srcdir" || return 0
-	$if_dry_build return 0
-
-	make -C "$srcdir" distclean $cleanargs || \
-	    x_ make -C "$srcdir" clean $cleanargs
 }
 
 x_ main "$_f" "$@"
