@@ -537,8 +537,8 @@ copy_elf()
 
 	if [ -f "$listfile" ]; then
 		while read -r f; do
-			[ -f "$srcdir/$f" ] && \
-				x_ cp "$srcdir/$f" "$dest_dir"; :
+			[ -e "$srcdir/$f" ] && \
+				x_ cp -R "$srcdir/$f" "$dest_dir"; :
 
 		done < "$listfile" || err \
 		    "cannot read '$listfile'" "copy_elf" "$@"; :

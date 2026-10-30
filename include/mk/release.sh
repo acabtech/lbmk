@@ -123,9 +123,6 @@ prep_release_bin()
 		x_ ./mk -b $bincmd
 	done
 
-	fx_ mkrom_tarball x_ find bin -mindepth 1 -maxdepth 1 \
-	    -type d -name "serprog_*"
-
 	x_ mv bin ../roms
 }
 
