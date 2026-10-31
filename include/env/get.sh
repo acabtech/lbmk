@@ -29,7 +29,7 @@ delete_old_project_files()
 	x_ chkvar "$xbtmp" xbtmp
 
 	# delete an entire source tree along with its builds:
-	same_pjhash "$tree" "$datadir" \
+	same_pjhash n "$tree" "$datadir" \
 	    "$configdir/$tree" "$mdir" || \
 		x_ rm -Rf "src/$project/$tree" "elf/$project/$tree"
 
@@ -43,7 +43,7 @@ delete_old_project_files()
 	x_ chkvar "$xbmkcache" xbmkcache
 
 	# delete only target builds, if only the target changed
-	same_pjhash "$target" "$configdir/$target" || \
+	same_pjhash y "$target" "$configdir/$target" || \
 	    x_ rm -Rf "elf/$project/$tree/$target"
 
 	x_ cp "$xbtmp/new.hash" "$xbmkcache/xhash/$project$target"
@@ -54,10 +54,12 @@ same_pjhash()
 	hash=""
 	old_hash=""
 
-	hashname="$1"
+	hash_depend="$1"
+	hashname="$2"
+
 	badhash=""
 
-	shift 1
+	shift 2
 
 	x_ chkvar "$xbmkcache" xbmkcache
 	x_ chkvar "$xbtmp" xbtmp
@@ -71,8 +73,8 @@ same_pjhash()
 	fi
 
 	build_sbase
-	fx_ "x_ util/sbase/sha512sum" find -L "$@" -type f -not -path \
-	    "*/.git*/*" | awk '{print $1}' > "$xbtmp/tmp.hash" || \
+	fx_ "x_ util/sbase/sha512sum" pjhashes "$hash_depend" "$@" | \
+	    awk '{print $1}' > "$xbtmp/tmp.hash" || \
 	    err "!h $project xhash" same_pjhash "$hashname" "$@"
 
 	hash="$(x_ "$sha512sum" "$xbtmp/tmp.hash" | awk '{print $1}' || err)" \
@@ -89,6 +91,66 @@ same_pjhash()
 		same_pjhash "$hashname" "$@"
 
 	[ "$badhash" = "y" ] && return 1; :
+}
+
+pjhashes()
+{
+	hash_depend="$1"
+	shift 1
+
+	# we only detect changes to dependencies
+	# on target builds, not tree builds, or
+	# else everything builds in an infinite loop
+	#
+	if [ "$hash_depend" = "y" ]; then
+		pjhash_catfiles | uniq; :
+	fi
+
+	while [ $# -gt 0 ]; do
+		[ -d "$1" ] && \
+			x_ find "$1" -type f -not -path "*/.git*/*"; :
+		shift 1
+	done
+}
+
+# When a given target specifies other projects
+# and trees as dependencies, or targets of those
+# trees as such, we must allow their hashes to
+# trigger a re-build; by virtue of this very same
+# process, the hashes of the concatenations of their
+# hashes shall be added to the concatenation of hashes
+# on the current project, and then hashed
+#
+# this allows e.g. coreboot/cros_byt_kip to auto-rebuild
+# if grub/efi changes - and grub/efi further falls under
+# this same logic. grub/efi would otherwise not itself
+# change or re-build if it's tree, grub/default, changes
+#
+pjhash_catfiles()
+{
+	for pdep in $build_depend $fetch_depend "$project/$tree"; do
+
+		pfile="$xbmkcache/xhash/${pdep%/*}"
+
+		[ "${pdep#*/}" != "$pdep" ] && \
+			pfile="$pfile${pdep#*/}"
+
+		# if so: exact tree/target specified
+		#
+		if [ -f "$pfile" ]; then
+			printf "%s\n" "$pfile"; :
+			continue
+		fi # else:
+
+		# if e.g. build_depend specifies e.g. grub
+		# instead of e.g. grub/efi, it means that
+		# we must include all trees/targets
+		#
+		for ptree in "$pfile"*; do
+			[ -f "$ptree" ] || continue; :
+			printf "%s\n" "$ptree"
+		done
+	done
 }
 
 fetch_trees()
