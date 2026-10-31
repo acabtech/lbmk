@@ -298,6 +298,8 @@ configure_target()
 	mdir="$xbmkpwd/config/submodule/$project/$tree"
 
 	if [ ! -f "CHANGELOG" ]; then
+		mk_dependencies -f $fetch_depend $build_depend
+
 		delete_old_project_files
 		x_ fetch_trees
 	fi
@@ -537,8 +539,8 @@ copy_elf()
 
 	if [ -f "$listfile" ]; then
 		while read -r f; do
-			[ -f "$srcdir/$f" ] && \
-				x_ cp "$srcdir/$f" "$dest_dir"; :
+			[ -e "$srcdir/$f" ] && \
+				x_ cp -R "$srcdir/$f" "$dest_dir"; :
 
 		done < "$listfile" || err \
 		    "cannot read '$listfile'" "copy_elf" "$@"; :

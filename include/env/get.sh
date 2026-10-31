@@ -12,8 +12,6 @@ subcurl_bkup=""
 subgit=""
 subgit_bkup=""
 subhash=""
-badhash=""
-badtghash=""
 
 x_ chkvar "$xbtmp" xbtmp
 
@@ -31,11 +29,11 @@ delete_old_project_files()
 	x_ chkvar "$xbtmp" xbtmp
 
 	# delete an entire source tree along with its builds:
-	same_pjhash mhash "$tree" badhash "$datadir" \
+	same_pjhash n "$tree" "$datadir" \
 	    "$configdir/$tree" "$mdir" || \
 		x_ rm -Rf "src/$project/$tree" "elf/$project/$tree"
 
-	x_ cp "$xbtmp/new.hash" "$xbmkcache/mhash/$project$tree"
+	x_ cp "$xbtmp/new.hash" "$xbmkcache/xhash/$project$tree"
 
 	if [ -z "$target" ] || [ "$target" = "$tree" ]; then
 		return 0
@@ -45,10 +43,10 @@ delete_old_project_files()
 	x_ chkvar "$xbmkcache" xbmkcache
 
 	# delete only target builds, if only the target changed
-	same_pjhash mtghash "$target" badtghash "$configdir/$target" \
-	    || x_ rm -Rf "elf/$project/$tree/$target"
+	same_pjhash y "$target" "$configdir/$target" || \
+	    x_ rm -Rf "elf/$project/$tree/$target"
 
-	x_ cp "$xbtmp/new.hash" "$xbmkcache/mtghash/$project$target"
+	x_ cp "$xbtmp/new.hash" "$xbmkcache/xhash/$project$target"
 }
 
 same_pjhash()
@@ -56,44 +54,103 @@ same_pjhash()
 	hash=""
 	old_hash=""
 
-	hashdir="$1"
+	hash_depend="$1"
 	hashname="$2"
-	badhashvar="$3"
 
-	shift 3
+	badhash=""
+
+	shift 2
 
 	x_ chkvar "$xbmkcache" xbmkcache
 	x_ chkvar "$xbtmp" xbtmp
 
-	x_ mkdir -p "$xbmkcache/$hashdir"
+	x_ mkdir -p "$xbmkcache/xhash"
 
-	if [ -f "$xbmkcache/$hashdir/$project$hashname" ]; then
-		read -r old_hash < "$xbmkcache/$hashdir/$project$hashname" \
-		    || err \
-		    "$hashdir: err '$xbmkcache/$hashdir/$project$hashname'" \
-		    same_pjhash "$hashdir" "$hashname" "$badhashvar" "$@"
+	if [ -f "$xbmkcache/xhash/$project$hashname" ]; then
+		read -r old_hash < "$xbmkcache/xhash/$project$hashname" || \
+		    err "xhash: err '$xbmkcache/xhash/$project$hashname'" \
+			same_pjhash "xhash" "$hashname" "badhash" "$@"
 	fi
 
 	build_sbase
-	fx_ "x_ util/sbase/sha512sum" find -L "$@" -type f -not -path \
-	    "*/.git*/*" | awk '{print $1}' > "$xbtmp/tmp.hash" || \
-	    err "!h $project $hashdir" \
-	    "same_pjhash" "$hashdir" "$hashname" "$badhashvar" "$@"
+	fx_ "x_ util/sbase/sha512sum" pjhashes "$hash_depend" "$@" | \
+	    awk '{print $1}' > "$xbtmp/tmp.hash" || \
+	    err "!h $project xhash" same_pjhash "$hashname" "$@"
 
-	hash="$(x_ "$sha512sum" "$xbtmp/tmp.hash" | awk '{print $1}' || \
-	    err)" || err "$hashname: Can't read sha512 of '$xbtmp/tmp.hash'" \
-	    "same_pjhash" "$hashdir" "$hashname" "$badhashvar" "$@"
+	hash="$(x_ "$sha512sum" "$xbtmp/tmp.hash" | awk '{print $1}' || err)" \
+	    || err "$hashname: Can't read sha512 of '$xbtmp/tmp.hash'" \
+		same_pjhash "$hashname" "$@"
 
 	if [ "$hash" != "$old_hash" ] || \
-	    [ ! -f "$xbmkcache/$hashdir/$project$hashname" ]; then
-		eval "$badhashvar=\"y\""
+	    [ ! -f "$xbmkcache/xhash/$project$hashname" ]; then
+		badhash="y"
 	fi
 
 	printf "%s\n" "$hash" > "$xbtmp/new.hash" || \
-	    err "!mkhash $xbtmp/new.hash ($hashdir $hashname $badhashvar)" \
-	    "same_pjhash" "$hashdir" "$hashname" "$badhashvar" "$@"
+	    err "!mkhash $xbtmp/new.hash ($hashname)" \
+		same_pjhash "$hashname" "$@"
 
-	eval "[ \"\$$badhashvar\" = \"y\" ] && return 1"; :
+	[ "$badhash" = "y" ] && return 1; :
+}
+
+pjhashes()
+{
+	hash_depend="$1"
+	shift 1
+
+	# we only detect changes to dependencies
+	# on target builds, not tree builds, or
+	# else everything builds in an infinite loop
+	#
+	if [ "$hash_depend" = "y" ]; then
+		pjhash_catfiles | uniq; :
+	fi
+
+	while [ $# -gt 0 ]; do
+		[ -d "$1" ] && \
+			x_ find "$1" -type f -not -path "*/.git*/*"; :
+		shift 1
+	done
+}
+
+# When a given target specifies other projects
+# and trees as dependencies, or targets of those
+# trees as such, we must allow their hashes to
+# trigger a re-build; by virtue of this very same
+# process, the hashes of the concatenations of their
+# hashes shall be added to the concatenation of hashes
+# on the current project, and then hashed
+#
+# this allows e.g. coreboot/cros_byt_kip to auto-rebuild
+# if grub/efi changes - and grub/efi further falls under
+# this same logic. grub/efi would otherwise not itself
+# change or re-build if it's tree, grub/default, changes
+#
+pjhash_catfiles()
+{
+	for pdep in $build_depend $fetch_depend "$project/$tree"; do
+
+		pfile="$xbmkcache/xhash/${pdep%/*}"
+
+		[ "${pdep#*/}" != "$pdep" ] && \
+			pfile="$pfile${pdep#*/}"
+
+		# if so: exact tree/target specified
+		#
+		if [ -f "$pfile" ]; then
+			printf "%s\n" "$pfile"; :
+			continue
+		fi # else:
+
+		# if e.g. build_depend specifies e.g. grub
+		# instead of e.g. grub/efi, it means that
+		# we must include all trees/targets
+		#
+		for ptree in "$pfile"*; do
+			[ -f "$ptree" ] || continue; :
+			printf "%s\n" "$ptree"
+		done
+	done
 }
 
 fetch_trees()

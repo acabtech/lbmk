@@ -191,18 +191,6 @@ mkmrtarget()
 	    > "$tmpdir/module/$mrtarget/target.cfg" || \
 	    err "can't make target.cfg for target '$mrtarget'";
 	x_ init_target_defconfig "$mrdir" "$mrcbcfg"
-
-	(
-	x_ cd "$tmpdir/module/$mrtarget"
-	x_ ln -s ../../../data/memtest86plus/ memtest86plus_data
-	x_ ln -s ../../../submodule/memtest86plus/default/ \
-	    memtest86plus_submodule
-	x_ ln -s ../../memtest86plus/default/ memtest86plus_tree
-	x_ ln -s ../../../data/grub/ grub_data
-	x_ ln -s ../../../submodule/grub/default/ grub_submodule
-	x_ ln -s ../../grub/efi grub_target
-	x_ ln -s ../../grub/default grub_tree
-	) || err "can't make grubefi and memtest86plus symlinks"; :
 }
 
 mrtargetname()
