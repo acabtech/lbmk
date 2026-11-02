@@ -346,6 +346,11 @@ edk2path()
 	[ "$payload_edk2" != "edk2_chromebook_nohpet" ] && \
 		edk2dir="elf/coreboot/chromebook"
 
+	# these are used on targets with 2-3MB of CBFS space
+	# NOTE: hpet timer used on these configs
+	[ "$payload_edk2" = "edk2_nogrub" ] && \
+		edk2dir="elf/coreboot/cros_arm"
+
 	printf "%s/%s/libgfxinit_corebootfb/UEFIPAYLOAD.fd\n" \
 	    "$edk2dir" "$payload_edk2"
 }
