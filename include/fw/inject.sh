@@ -100,7 +100,8 @@ check_target()
 	# set boarddir with backward-compatibility for older releases
 	boarddir="$cbcfgsdir/$board"
 	[ -d "$boarddir" ] || \
-		target_name_backward_compatibility
+		boarddir="$(x_ coreboot_target_translate "$board")" || \
+		    err "Can't translate coreboot target" check_target "$@"; :
 
 	. "$boarddir/target.cfg" || \
 	    err "Can't read '$boarddir/target.cfg'" "check_target" "$@"
@@ -118,13 +119,17 @@ check_target()
 # attempt to resolve target names from older releases,
 # for newer versions of lbmk. apply filters based on
 # old patterns used in previous releases
-target_name_backward_compatibility()
+coreboot_target_translate()
 {
-	compatdir="$board"
+	[ -z "${1-}" ] && \
+		err "empty target" coreboot_target_translate "$@"
 
 	# prevent directory escape
-	compatdir="${compatdir##*/}"
+	compatdir="${1##*/}"
 	compatdir="${compatdir##*.}"
+
+	[ -z "$compatdir" ] && \
+		err "empty target post-filter" coreboot_target_translate "$@"
 
 	# newer lbmk revisions don't append these:
 	compatdir="${compatdir%_uefi}"
@@ -150,7 +155,7 @@ target_name_backward_compatibility()
 	# older revisions don't prefix vendoddr/model:
 	for bdfix in config/module/coreboot/*"$compatdir"*; do
 		[ -d "$bdfix" ] || continue
-		boarddir="$cbcfgsdir/${bdfix##*/}"
+		printf "config/module/coreboot/%s\n" "${bdfix##*/}"
 		return 0
 	done
 }

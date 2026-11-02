@@ -104,7 +104,7 @@ if_skip_build=":"
 cfgvars="autogenargs cmakedir configureargs badhash badtghash bootstrapargs \
     build_depend cleanargs fetch_depend makeargs mkhelper noconfig postmake \
     premake release rev tree xarch xgcctree xlang cfgname \
-    if_not_skip_build cook_config seen preconfig cpbin"
+    if_not_skip_build cook_config seen preconfig cpbin target_translate"
 
 eval "$(newvar $cfgvars)" # initialise them here as well
 
@@ -260,6 +260,25 @@ configure_target()
 	eval "$(newvar $cfgvars)"
 
 	. "$mkhelpercfg" # mkhelper reinitialisation
+
+	# support translating old target names, handled per project.
+	# e.g. coreboot sets target_translate to use function:
+	# coreboot_target_translate
+	# and if it's fed x200_8mb, it returns lenovo_thinkpad_x200_8mb
+	#
+	if [ -n "$target_translate" ] && [ ! -d "${_tcfg%/*}" ]; then
+		_tst="$(x_ $target_translate "$target")" || \
+		    err "can't translate '$target'" configure_target "$@"; :
+		if [ -d "$_tst" ]; then
+			printf "Old target '%s/%s' translated to '%s/%s'\n" \
+			    "$project" "$target" "$project" "${_tst##*/}"
+
+			target="${_tst##*/}"
+			_tcfg="${_tst}/target.cfg"
+			target_dir="$configdir/$target"
+			defscan="$target_dir/config"
+		fi
+	fi
 
 	# override target/tree specific variables from per-target config:
 	while [ -z "$rev" ] && try_target_config; do :; done

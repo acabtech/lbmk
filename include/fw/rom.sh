@@ -97,6 +97,12 @@ mkpayload_grub()
 	x_ printf "%s\n" "$grub_modules" > "$srcdir/grub.modlist" || :; :
 }
 
+# translate old names (shim)
+coreboot_build_target()
+{
+	x_ coreboot_target_translate "$target"
+}
+
 corebootpreconfig()
 {
 	[ "$XBMK_RELEASE" = "y" ] && [ "$release" = "n" ] && \
