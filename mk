@@ -261,24 +261,7 @@ configure_target()
 
 	. "$mkhelpercfg" # mkhelper reinitialisation
 
-	# support translating old target names, handled per project.
-	# e.g. coreboot sets target_translate to use function:
-	# coreboot_target_translate
-	# and if it's fed x200_8mb, it returns lenovo_thinkpad_x200_8mb
-	#
-	if [ -n "$target_translate" ] && [ ! -d "${_tcfg%/*}" ]; then
-		_tst="$(x_ $target_translate "$target")" || \
-		    err "can't translate '$target'" configure_target "$@"; :
-		if [ -d "$_tst" ]; then
-			printf "Old target '%s/%s' translated to '%s/%s'\n" \
-			    "$project" "$target" "$project" "${_tst##*/}"
-
-			target="${_tst##*/}"
-			_tcfg="${_tst}/target.cfg"
-			target_dir="$configdir/$target"
-			defscan="$target_dir/config"
-		fi
-	fi
+	x_ try_target_translate "$@"
 
 	# override target/tree specific variables from per-target config:
 	while [ -z "$rev" ] && try_target_config; do :; done
@@ -325,6 +308,30 @@ configure_target()
 
 	$if_build $if_not_dry_build $if_not_fetch \
 		mk_dependencies -b $build_depend; :
+}
+
+# e.g. coreboot/x220_8mb -> coreboot/lenovo_thinkpad_x220_8mb
+try_target_translate()
+{
+	[ -z "$target_translate" ] && \
+		return 0; :
+
+	[ -d "${_tcfg%/*}" ] && \
+		return 0; :
+
+	_tst="$(x_ $target_translate "$target")" || \
+	    err "can't translate '$target'" configure_target "$@"; :
+
+	[ ! -d "$_tst" ] && \
+		return 0; :
+
+	printf "Old target '%s/%s' translated to '%s/%s'\n" \
+	    "$project" "$target" "$project" "${_tst##*/}"
+
+	target="${_tst##*/}"
+	_tcfg="${_tst}/target.cfg"
+	target_dir="$configdir/$target"
+	defscan="$target_dir/config"
 }
 
 try_target_config()
