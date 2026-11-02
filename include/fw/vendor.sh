@@ -602,7 +602,7 @@ check_vendor_hashes()
 
 	if [ "$has_hashes" != "n" ] && [ "$nuke" != "nuke" ]; then
 		( x_ "$sha512sum" -c "$hashfile" ) || \
-		    x_ sha1sum -c "$hashfile"
+		    x_ "$sha1sum" -c "$hashfile"
 	fi
 
 	x_ rm -f "$hashfile"

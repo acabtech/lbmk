@@ -13,6 +13,7 @@ checkvars="CONFIG_GBE_BIN_PATH ${checkvarsxbmk-} ${checkvarschk-}"
 eval "$(newvar $checkvars)"
 
 archive=""
+archivename=""
 board=""
 boarddir=""
 IFD_platform=""
@@ -141,7 +142,9 @@ coreboot_target_translate()
 	# similar for hp
 	compatdir="${compatdir#hp}"
 
-	simon_sed="s,0sff,0_sff,g s,0usff,0_usff,g s,0mt,0_mt,g \
+	simon_sed="s,t440pmrc_12mb,legacy_lenovo_thinkpad_t440pmrc_12mb,g \
+	    s,w541mrc_12mb,legacy_lenovo_thinkpad_w541mrc_12mb,g \
+	    s,0sff,0_sff,g s,0usff,0_usff,g s,0mt,0_mt,g \
 	    s,0cmt,0_cmt,g s,0usdt,0_usdt,g s,0micro,0_micro,g s,_nri,,g \
 	    s,plibremrc,p,g s,_vfsp,,g s,_fsp,,g s,_intelgpu,_gpu_intel,g \
 	    s,0pintel_,0p_gpu_intel_,g s,pro3500series,pro_3500series,g \

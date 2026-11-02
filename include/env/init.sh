@@ -26,6 +26,7 @@ xbmklock=""
 xbmkpath=""
 xbtmp=""
 sha512sum=""
+sha1sum="" # for vendor files in old releases
 
 xbmk_init()
 {
@@ -34,6 +35,7 @@ xbmk_init()
 	xbmklock="$xbmkpwd/lock"
 	basetmp="$xbmkpwd/xbmkwd"
 	sha512sum="$xbmkpwd/util/sbase/sha512sum"
+	sha1sum="$xbmkpwd/util/sbase/sha1sum"
 
 	export PATH="$PATH"
 	export PWD="$xbmkpwd"
