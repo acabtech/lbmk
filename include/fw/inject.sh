@@ -161,6 +161,8 @@ coreboot_target_translate()
 		printf "config/module/coreboot/%s\n" "${bdfix##*/}"
 		return 0
 	done
+
+	printf "config/module/coreboot/${1##*/}"
 }
 
 patch_release()
