@@ -156,7 +156,9 @@ coreboot_target_translate()
 	# e.g. 20160907 x200_8mb Gbe file injection (change MAC address)
 	#
 	compatdir="${compatdir#*_seabios_}"
+	compatdir="${compatdir#seabios_}" # just target
 	compatdir="${compatdir#*_grub_}"
+	compatdir="${compatdir#grub_}" # just target
 
 	for sedstr in $simon_sed; do
 		compatdir="$(printf "%s\n" "$compatdir" | sed -e "$sedstr")"
