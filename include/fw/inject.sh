@@ -155,8 +155,8 @@ coreboot_target_translate()
 	# used underscores for the version number. this tweak makes
 	# e.g. 20160907 x200_8mb Gbe file injection (change MAC address)
 	#
-	compatdir="${compatdir#*_seabios}"
-	compatdir="${compatdir#*_grub}"
+	compatdir="${compatdir#*_seabios_}"
+	compatdir="${compatdir#*_grub_}"
 
 	for sedstr in $simon_sed; do
 		compatdir="$(printf "%s\n" "$compatdir" | sed -e "$sedstr")"
