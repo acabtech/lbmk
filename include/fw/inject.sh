@@ -149,7 +149,7 @@ coreboot_target_translate()
 	    s,plibremrc,p,g s,_vfsp,,g s,_fsp,,g s,_intelgpu,_gpu_intel,g \
 	    s,0pintel_,0p_gpu_intel_,g s,pro3500series,pro_3500series,g \
 	    s,qemu_x86_12,qemu_x86_64_12,g s,_4mcbfs_,_,g s,_mrc,,g \
-	    s,_bmrc,,g s,x60_16mb,x60,g s,t60_16mb,t60,g"
+	    s,_bmrc,,g s,x60_16mb,x60,g s,t60_16mb,t60,g s,x230edp,x230,g"
 
 	for sedstr in $simon_sed; do
 		compatdir="$(printf "%s\n" "$compatdir" | sed -e "$sedstr")"
