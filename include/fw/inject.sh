@@ -151,6 +151,13 @@ coreboot_target_translate()
 	    s,qemu_x86_12,qemu_x86_64_12,g s,_4mcbfs_,_,g s,_mrc,,g \
 	    s,_bmrc,,g s,x60_16mb,x60,g s,t60_16mb,t60,g s,x230edp,x230,g"
 
+	# 2016 releases specified payload names per tarball, but also
+	# used underscores for the version number. this tweak makes
+	# e.g. 20160907 x200_8mb Gbe file injection (change MAC address)
+	#
+	compatdir="${compatdir#*_seabios}"
+	compatdir="${compatdir#*_grub}"
+
 	for sedstr in $simon_sed; do
 		compatdir="$(printf "%s\n" "$compatdir" | sed -e "$sedstr")"
 	done
