@@ -79,6 +79,21 @@ prep_release_src()
 
 	fx_ "x_ rm -Rf" x_ find . -name ".git"
 	fx_ "x_ rm -Rf" x_ find . -name ".gitmodules"
+
+	( fx_ nuke x_ find config/module -type f -name "nuke.list" ) || \
+	    err "can't prune project files" "prep_release_src" "$@"; :
+}
+
+nuke()
+{
+	x_ chkvar "$rsrc" rsrc
+
+	r="$rsrc/src/${1#config/module/}"
+
+	if [ -d "${r%/*}" ]; then
+		x_ cd "${r%/*}"
+		dx_ "x_ rm -Rf" "$rsrc/$1"
+	fi
 }
 
 prep_release_tarball()
