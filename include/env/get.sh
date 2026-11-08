@@ -163,6 +163,17 @@ fetch_trees()
 
 	git_prep "$url" "$bkup_url" "$xbmkpwd/$configdir/$tree/patches" \
 	    "src/$project/$tree"
+
+	( fx_ nuke_git x_ find config/module -type f -name "nuke.list" ) || \
+	    err "can't prune project files" "prep_release_src" "$@"; :
+}
+
+nuke_git()
+{
+	x_ chkvar "$xbmkpwd" xbmkpwd
+	x_ chkvar "${1-}" "nuke_rsrc arg1"
+
+	nuke "$xbmkpwd" "$1"
 }
 
 git_prep()
