@@ -83,8 +83,7 @@ x_ xbmk_init "$@"
 _f="${1-}"
 shift 1 2>/dev/null || :
 
-for xmkarg in version test release download inject cbtest \
-    cros_info; do
+for xmkarg in version test release download inject cros_info; do
 	[ "$_f" = "$xmkarg" ] || continue;
 	x_ mk$xmkarg "$@"
 	exit 0
