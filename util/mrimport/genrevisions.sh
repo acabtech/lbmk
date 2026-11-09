@@ -142,9 +142,11 @@ init_tree_cfg()
 	printf "bkup_url=\"%s\"\n\n" "$mr_repo"
 
 	printf "rev=\"%s\"\n\n" "$mr_commit"
-	printf "build_depend=\"\"\n\n"
 
 	printf "tree=\"chromebook\"\n\n"
+
+	printf "build_depend=\"\"\n"
+	printf "payload_edk2=\"\"\n"
 }
 
 prep_mrtarget()
