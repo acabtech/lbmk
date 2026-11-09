@@ -120,12 +120,6 @@ pjhashes()
 # process, the hashes of the concatenations of their
 # hashes shall be added to the concatenation of hashes
 # on the current project, and then hashed
-#
-# this allows e.g. coreboot/cros_byt_kip to auto-rebuild
-# if grub/efi changes - and grub/efi further falls under
-# this same logic. grub/efi would otherwise not itself
-# change or re-build if it's tree, grub/default, changes
-#
 pjhash_catfiles()
 {
 	for pdep in $build_depend $fetch_depend "$project/$tree"; do
@@ -142,10 +136,6 @@ pjhash_catfiles()
 			continue
 		fi # else:
 
-		# if e.g. build_depend specifies e.g. grub
-		# instead of e.g. grub/efi, it means that
-		# we must include all trees/targets
-		#
 		for ptree in "$pfile"*; do
 			[ -f "$ptree" ] || continue; :
 			printf "%s\n" "$ptree"

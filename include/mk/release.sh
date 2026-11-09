@@ -144,7 +144,7 @@ prep_release_test()
 	# is the most time-consuming part. we often want to test that
 	# earlier parts don't fail first.
 
-	progs="biosutilities deguard docs flashprog grub int libarchive \
+	progs="biosutilities deguard docs flashprog int libarchive \
 	    me_cleaner memtest86plus mxmdump pcsx-redux pico-sdk pico-serprog \
 	    seabios stm32-vserprog u-boot uefitool coreboot"
 

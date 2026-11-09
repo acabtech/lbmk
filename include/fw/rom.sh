@@ -6,8 +6,6 @@
 # Copyright (c) 2022-2023 Alper Nebi Yasak <alpernebiyasak@gmail.com>
 # Copyright (c) 2023-2024 Riku Viitanen <riku.viitanen@protonmail.com>
 
-grubdata="config/data/grub"
-
 buildser()
 {
 	x_ chkvar "$serdir" serdir
@@ -45,56 +43,6 @@ buildser_stm32()
 {
 	x_ make -C "$srcdir" libopencm3-just-make BOARD=$1
 	x_ make -C "$srcdir" BOARD=$1
-}
-
-mkpayload_grub()
-{
-	grub_modules=""
-	mod_blacklist=""
-
-	x_ chkvar "$srcdir" srcdir
-	x_ chkvar "$xbtmp" xbtmp
-	x_ chkvar "$grubdata" grubdata
-
-	x_ rm -f "$srcdir/grub.elf"
-
-	x_ find "$srcdir" -type f -name "*.mod" > "$xbtmp/gmod.list" || \
-	    err "can't make glist '$srcdir'" mkpayload_grub "$@"; :
-
-	while read -r gmod; do
-		mod_blacklist="$mod_blacklist $gmod"
-	done < "$grubdata/blacklist/$target" || \
-	    err "can't read blacklist '$srcdir'" mkpayload_grub "$@"; :
-
-	while read -r gmod; do
-
-		gmodname="${gmod##*/}"
-		gmodname=" ${gmodname%.mod}"
-
-		for skip_gmod in $mod_blacklist; do
-			[ "$skip_gmod" = "${gmodname# }" ] && gmodname=""; :
-		done
-
-		grub_modules="$grub_modules$gmodname"
-
-	done < "$xbtmp/gmod.list" || \
-	    err "can't read gmod.list '$srcdir'" mkpayload_grub "$@"; :
-
-	x_ chkvar "$xbtmp" xbtmp
-
-	garch="i386-coreboot"
-	[ "$target" = "efi" ] && \
-		garch="x86_64-efi"
-
-	x_ "$srcdir/grub-mkstandalone" \
-	    --grub-mkimage="$srcdir/grub-mkimage" \
-	    -O $garch -o "$srcdir/grub.elf" -d "${srcdir}/grub-core/" \
-	    --fonts= --themes= --locales=  --modules="${grub_modules# }" \
-	    --install-modules="" \
-	    "/boot/grub/grub_default.cfg=$grubdata/config/$target" \
-	    "/boot/grub/grub.cfg=$grubdata/memdisk.cfg"; :
-
-	x_ printf "%s\n" "$grub_modules" > "$srcdir/grub.modlist" || :; :
 }
 
 # translate old names (shim)
@@ -265,16 +213,13 @@ mkcorebootbin_real()
 	fi
 
 	if [ -n "$payload_edk2" ] || [ "$edk2_inserted" = "y" ]; then
-		mk_coreboot_with edk2_grub
+		mk_coreboot_with edk2
 	fi
 
 	[ "$edk2_inserted" = "y" ] && \
 		return 0 # don't bulk-insert other payloads as in this context,
 			# the coreboot build system was used for the payload;
 			# so ends our post-processing on coreboot edk2 builds
-
-	[ "$payload_grub" = "y" ] && \
-		payload_seabios="y"
 
 	[ "$payload_seabios" = "y" ] && \
 		mk_coreboot_with seabios
@@ -320,7 +265,7 @@ add_cbfs_option()
 	x_ "$cbfstool" "$tmprom" add-int -i "$op_arg" -n "option/$op_name"
 }
 
-add_edk2_grub()
+add_edk2()
 {
 	# allowed modes for edk2: libgfxinit_corebootfb, fspgop, normal
 
@@ -330,15 +275,11 @@ add_edk2_grub()
 		return 1 # text mode incompatible
 
 	# edk2_inserted=y is set when the target specified edk2 in defconfig,
-	# we still want to e.g. add multiple grub keymaps in different roms
 
 	[ "$edk2_inserted" != "y" ] && \
 		cbfs "$tmprom" "$(edk2path)" "fallback/payload"
 
-	# for GRUB EFI backward compatibility module
-	add_grub_background
-
-	cprom "uefi_edk2_grub"
+	cprom "uefi_edk2"
 }
 
 edk2path()
@@ -352,22 +293,11 @@ edk2path()
 	[ "$payload_edk2" != "edk2_chromebook_nohpet" ] && \
 		edk2dir="elf/coreboot/chromebook"
 
-	# these are used on targets with 2-3MB of CBFS space
-	# NOTE: hpet timer used on these configs
-	[ "$payload_edk2" = "edk2_nogrub" ] && \
-		edk2dir="elf/coreboot/cros_arm"
-
 	printf "%s/%s/libgfxinit_corebootfb/UEFIPAYLOAD.fd\n" \
 	    "$edk2dir" "$payload_edk2"
 }
 
-# in our design, SeaBIOS is also responsible for starting either
-# a GRUB or U-Boot payload. this is because SeaBIOS is generally
-# a more reliable codebase, so it's less likely to cause a brick
-# during testing and development, or user configuration. if one
-# of the u-boot or grub payloads fails, the user still has a
-# functional SeaBIOS setup to fall back on. watch:
-
+# legacy targets only
 add_seabios()
 {
 	_seabioself="elf/seabios/default/build/$initmode/bios.bin.elf"
@@ -393,37 +323,7 @@ add_seabios()
 		    "elf/memtest86plus/default/default/noconfig/mt86plus" \
 		    img/memtest; :
 
-	[ "$payload_grub" = "y" ] && \
-		add_grub_coreboot_payload
-
-	# SeaBIOS without auto-loading GRUB; US QWERTY layout
 	cprom "bios_seabios"
-
-	[ "$payload_grub" = "y" ] && \
-		mk_seagrub_images; :
-}
-
-add_grub_coreboot_payload()
-{
-	add_grub_background
-
-	# coreboot payload (non-EFI build)
-	cbfs "$tmprom" "elf/grub/default/default/noconfig/grub.elf" "img/grub2"
-}
-
-add_grub_background()
-{
-	x_ chkvar "$grubdata" grubdata
-	[ "$initmode" != "normal" ] && [ "$displaymode" != "txtmode" ] && \
-		cbfs "$tmprom" "$grubdata/background/background1280x800.png" \
-		    "background.png" raw; :
-}
-
-mk_seagrub_images()
-{
-	# multiple images with keymaps, and GRUB first in bootorder:
-	cbfs "$tmprom" "$grubdata/bootorder" bootorder raw
-	fx_ "cprom bios_seagrub" x_ find "$grubdata/keymap" -type f -name "*.gkb"
 }
 
 # cros_arm hardcoded here, because this is
@@ -463,25 +363,6 @@ cprom()
 		newrom="${newrom%.rom}_$displaymode.rom"
 
 	irom="$tmprom"
-
-	# keymapped GRUB images
-	if [ $# -gt 0 ] && [ "${1%.gkb}" != "$1" ]; then
-
-		tmpnew="${1##*/}"
-		newrom="${newrom%.rom}_${tmpnew%.gkb}.rom"
-
-		irom="$(mktemp || err "!mk irom, $(echo "$@")")" || \
-		    err "can't copy rom" "cprom" "$@"
-
-		x_ cp "$tmprom" "$irom"
-
-		cpcmd="mv"
-
-		if [ "${1%.gkb}" != "$1" ]; then
-			x_ chkvar "$grubdata" grubdata
-			cbfs "$irom" "$grubdata/keymap/$tmpnew" keymap.gkb raw
-		fi
-	fi
 
 	printf "Creating new %s image: '%s'\n" "$projectname" "$newrom"
 

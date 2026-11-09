@@ -1,5 +1,0 @@
-grub.elf
-grub.modlist
-grub-core/moddep.lst
-grub-mkpasswd-argon2
-grub-mkpasswd-pbkdf2
