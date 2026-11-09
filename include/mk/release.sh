@@ -145,7 +145,7 @@ prep_release_test()
 	# earlier parts don't fail first.
 
 	progs="biosutilities deguard docs flashprog int libarchive \
-	    me_cleaner memtest86plus mxmdump pcsx-redux pico-sdk pico-serprog \
+	    me_cleaner mxmdump pcsx-redux pico-sdk pico-serprog \
 	    seabios stm32-vserprog u-boot uefitool coreboot"
 
 	for ptest in $progs; do

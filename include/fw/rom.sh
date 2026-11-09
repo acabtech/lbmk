@@ -179,11 +179,6 @@ mkcorebootbin_real()
 		err "'$target' defines bad u-boot type '$payload_uboot'" \
 		    "mkcorebootbin_real" "$@"
 
-	[ "$payload_memtest" != "y" ] && \
-		payload_memtest="n"
-	[ "$(uname -m)" != "x86_64" ] && \
-		payload_memtest="n"
-
 	$if_skip_build \
 		return 0
 
@@ -317,11 +312,6 @@ add_seabios()
 	if [ "$initmode" = "libgfxinit" ] || [ "$initmode" = "fspgop" ]; then
 		cbfs "$tmprom" "$seavgabiosrom" vgaroms/seavgabios.bin raw
 	fi
-
-	[ "$payload_memtest" = "y" ] && \
-		cbfs "$tmprom" \
-		    "elf/memtest86plus/default/default/noconfig/mt86plus" \
-		    img/memtest; :
 
 	cprom "bios_seabios"
 }
