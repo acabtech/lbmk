@@ -77,7 +77,7 @@ index ebbef658dd..9d789a826b 100644
 +config EDK2_CSM_OPTION_NAME
 +	string "ReBIOS EFI option name"
 +	depends on EDK2_ENABLE_CSM
-+	default "SeaBIOS ReBIOS EFI Payload"
++	default "ReBIOS EFI Payload"
 +	help
 +	  Configures how the ReBIOS EFI boot option should be displayed in
 +	  boot menu of EDK2 Payload. This name will be passed as PCD to the
