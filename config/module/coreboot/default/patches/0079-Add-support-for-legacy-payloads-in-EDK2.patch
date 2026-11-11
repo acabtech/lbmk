@@ -1,0 +1,152 @@
+From f6fb6c1064fd43f9d94002021fefecd84a07cef3 Mon Sep 17 00:00:00 2001
+From: Leah Rowe <leah@libreboot.org>
+Date: Wed, 11 Nov 2026 13:12:26 +0000
+Subject: [PATCH 1/1] Add support for legacy payloads in EDK2
+
+Signed-off-by: Leah Rowe <leah@libreboot.org>
+---
+ payloads/external/Makefile.mk   |  6 +++++
+ payloads/external/edk2/Kconfig  | 48 +++++++++++++++++++++++++++++++++
+ payloads/external/edk2/Makefile | 38 +++++++++++++++++++++++++-
+ 3 files changed, 91 insertions(+), 1 deletion(-)
+
+diff --git a/payloads/external/Makefile.mk b/payloads/external/Makefile.mk
+index 26334e3e83..308962e66b 100644
+--- a/payloads/external/Makefile.mk
++++ b/payloads/external/Makefile.mk
+@@ -255,6 +255,12 @@ EDK2_PAYLOAD_ARGS = \
+ 	MFLAGS= MAKEFLAGS= \
+ 	CONFIG_EDK2_IPXE=$(CONFIG_EDK2_ENABLE_IPXE) \
+ 	CONFIG_EDK2_IPXE_OPTION_NAME=$(CONFIG_EDK2_IPXE_OPTION_NAME) \
++	CONFIG_EDK2_MT86=$(CONFIG_EDK2_ENABLE_MT86) \
++	CONFIG_EDK2_MT86_OPTION_NAME=$(CONFIG_EDK2_MT86_OPTION_NAME) \
++	CONFIG_EDK2_GRUB=$(CONFIG_EDK2_ENABLE_GRUB) \
++	CONFIG_EDK2_GRUB_OPTION_NAME=$(CONFIG_EDK2_GRUB_OPTION_NAME) \
++	CONFIG_EDK2_CSM=$(CONFIG_EDK2_ENABLE_CSM) \
++	CONFIG_EDK2_CSM_OPTION_NAME=$(CONFIG_EDK2_CSM_OPTION_NAME) \
+ 	CONFIG_EDK2_USE_LVGL_RENDERER=$(CONFIG_EDK2_USE_LVGL_RENDERER)
+ 
+ $(obj)/UEFIPAYLOAD.fd: $(DOTCONFIG) $(IPXE_EFI)
+diff --git a/payloads/external/edk2/Kconfig b/payloads/external/edk2/Kconfig
+index ebbef658dd..9d789a826b 100644
+--- a/payloads/external/edk2/Kconfig
++++ b/payloads/external/edk2/Kconfig
+@@ -359,4 +359,52 @@ config EDK2_IPXE_OPTION_NAME
+ 	  of EDK2 Payload. This name will be passed as PCD to the EDK2 build
+ 	  system.
+ 
++config EDK2_ENABLE_MT86
++	bool "Include MemTest86+ in edk2 payload"
++	depends on !EDK2_REPO_OFFICIAL
++	default n
++	help
++	  Install a user-provided build of Memtest86plus for EDK2.
++
++config EDK2_MT86_OPTION_NAME
++	string "MemTest86plus option name"
++	depends on EDK2_ENABLE_MT86
++	default "MemTest86+ EFI Payload"
++	help
++	  Configures how the MemTest86plus boot option should be displayed in
++	  boot menu of EDK2 Payload. This name will be passed as PCD to the
++	  EDK2 build system.
++
++config EDK2_ENABLE_GRUB
++	bool "Include GRUB EFI in edk2 payload"
++	depends on !EDK2_REPO_OFFICIAL
++	default n
++	help
++	  Install a user-provided build of GRUB EFI for EDK2.
++
++config EDK2_GRUB_OPTION_NAME
++	string "GRUB EFI option name"
++	depends on EDK2_ENABLE_GRUB
++	default "GRUB EFI Payload"
++	help
++	  Configures how the GRUB EFI boot option should be displayed in
++	  boot menu of EDK2 Payload. This name will be passed as PCD to the
++	  EDK2 build system.
++
++config EDK2_ENABLE_CSM
++	bool "Include ReBIOS EFI in edk2 payload"
++	depends on !EDK2_REPO_OFFICIAL
++	default n
++	help
++	  Install a user-provided build of ReBIOS EFI for EDK2.
++
++config EDK2_CSM_OPTION_NAME
++	string "ReBIOS EFI option name"
++	depends on EDK2_ENABLE_CSM
++	default "SeaBIOS ReBIOS EFI Payload"
++	help
++	  Configures how the ReBIOS EFI boot option should be displayed in
++	  boot menu of EDK2 Payload. This name will be passed as PCD to the
++	  EDK2 build system.
++
+ endif
+diff --git a/payloads/external/edk2/Makefile b/payloads/external/edk2/Makefile
+index 20ed01ca31..762d026365 100644
+--- a/payloads/external/edk2/Makefile
++++ b/payloads/external/edk2/Makefile
+@@ -219,6 +219,21 @@ ifeq ($(CONFIG_EDK2_IPXE),y)
+ BUILD_STR += -D NETWORK_IPXE=TRUE
+ BUILD_STR += --pcd gUefiPayloadPkgTokenSpaceGuid.PcdiPXEOptionName=L"$(CONFIG_EDK2_IPXE_OPTION_NAME)"
+ endif
++# PAYLOAD_MT86                  = FALSE
++ifeq ($(CONFIG_EDK2_MT86),y)
++BUILD_STR += -D PAYLOAD_MT86=TRUE
++BUILD_STR += --pcd gUefiPayloadPkgTokenSpaceGuid.PcdMT86OptionName=L"$(CONFIG_EDK2_MT86_OPTION_NAME)"
++endif
++# PAYLOAD_GRUB                  = FALSE
++ifeq ($(CONFIG_EDK2_GRUB),y)
++BUILD_STR += -D PAYLOAD_GRUB=TRUE
++BUILD_STR += --pcd gUefiPayloadPkgTokenSpaceGuid.PcdGRUBOptionName=L"$(CONFIG_EDK2_GRUB_OPTION_NAME)"
++endif
++# PAYLOAD_CSM                  = FALSE
++ifeq ($(CONFIG_EDK2_CSM),y)
++BUILD_STR += -D PAYLOAD_CSM=TRUE
++BUILD_STR += --pcd gUefiPayloadPkgTokenSpaceGuid.PcdCSMOptionName=L"$(CONFIG_EDK2_CSM_OPTION_NAME)"
++endif
+ # EDK2_USE_LVGL_RENDERER		= FALSE
+ ifeq ($(CONFIG_EDK2_USE_LVGL_RENDERER),y)
+ BUILD_STR += -D LVGL_ENABLE=TRUE
+@@ -292,6 +307,27 @@ ipxe_rom: $(EDK2_PATH)
+ 			$(EDK2_PATH)/UefiPayloadPkg/NetworkDrivers/ipxe.efi; \
+ 	fi \
+ 
++mt86_rom: $(EDK2_PATH)
++	if [ "$(CONFIG_EDK2_MT86)" == "y" ]; then \
++		echo "    Including externally built MT86 EFI payload"; \
++		cp $(top)/mt86plus.efi \
++			$(EDK2_PATH)/UefiPayloadPkg/mt86plus.efi; \
++	fi \
++
++grub_rom: $(EDK2_PATH)
++	if [ "$(CONFIG_EDK2_GRUB)" == "y" ]; then \
++		echo "    Including externally built GRUB EFI payload"; \
++		cp $(top)/grub.efi \
++			$(EDK2_PATH)/UefiPayloadPkg/grub.efi; \
++	fi \
++
++csm_rom: $(EDK2_PATH)
++	if [ "$(CONFIG_EDK2_CSM)" == "y" ]; then \
++		echo "    Including externally built ReBIOS EFI payload"; \
++		cp $(top)/rebios.efi \
++			$(EDK2_PATH)/UefiPayloadPkg/rebios.efi; \
++	fi \
++
+ checktools:
+ 	echo -n "EDK2: Checking uuid-dev:"
+ 	echo "#include <uuid/uuid.h>" > libtest.c
+@@ -349,7 +385,7 @@ print:
+ 		-e 's/s /Build:          Silent/' \
+ 		-e 's/t /Toolchain:      /'
+ 
+-prep: $(EDK2_PATH) $(EDK2_PLATFORMS_PATH) clean checktools logo gop_driver ipxe_rom
++prep: $(EDK2_PATH) $(EDK2_PLATFORMS_PATH) clean checktools logo gop_driver ipxe_rom mt86_rom grub_rom csm_rom
+ 	cd $(WORKSPACE); \
+ 		source $(EDK2_PATH)/edksetup.sh; \
+ 		unset CC; $(MAKE) -C $(EDK2_PATH)/BaseTools 2>&1; \
+-- 
+2.47.3
+

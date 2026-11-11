@@ -43,8 +43,14 @@ delete_old_project_files()
 	x_ chkvar "$xbmkcache" xbmkcache
 
 	# delete only target builds, if only the target changed
-	same_pjhash y "$target" "$configdir/$target" || \
-	    x_ rm -Rf "elf/$project/$tree/$target"
+	if [ "$project" = "coreboot" ]; then
+		# user-supplied payloads must trigger a re-build
+		same_pjhash y "$target" "$configdir/$target" "efi" || \
+		    x_ rm -Rf "elf/$project/$tree/$target"
+	else
+		same_pjhash y "$target" "$configdir/$target" || \
+		    x_ rm -Rf "elf/$project/$tree/$target"
+	fi
 
 	x_ cp "$xbtmp/new.hash" "$xbmkcache/xhash/$project$target"
 }

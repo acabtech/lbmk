@@ -85,7 +85,50 @@ cook_coreboot_config()
 	    >> "$srcdir/$cfgname" || \
 	    err "can't write to coreboot config" cook_coreboot_config "$@"
 
+	add_legacy_efi_payloads
+
 	x_ make -C "$srcdir" olddefconfig
+}
+
+# xbmk no longer builds these. users may supply them.
+#
+add_legacy_efi_payloads()
+{
+	# these coreboot defconfig options will still
+	# not apply if EDK2 is not enabled. see, in coreboot:
+	# payloads/external/edk2/Kconfig
+
+	# this design allows specific boards to override
+	# it, by adding a corresponding disablement rule
+	# when building edk2, in its own Kconfig file,
+	# or it can be done in site-local
+
+	# MemTest86+ EFI payload
+	if [ -f "efi/mt86plus.efi" ]; then
+		x_ cp "efi/mt86plus.efi" "$srcdir/mt86plus.efi"
+		write_coreboot_toggle "EDK2_ENABLE_MT86" "y"
+	fi
+
+	# GRUB EFI payload
+	if [ -f "efi/grub.efi" ]; then
+		x_ cp "efi/grub.efi" "$srcdir/grub.efi"
+		write_coreboot_toggle "EDK2_ENABLE_GRUB" "y"
+	fi
+
+	# SeaBIOS CSM (ReBIOS) EFI payload
+	if [ -f "efi/rebios.efi" ]; then
+		x_ cp "efi/rebios.efi" "$srcdir/rebios.efi"
+		write_coreboot_toggle "EDK2_ENABLE_CSM" "y"
+	fi
+}
+
+write_coreboot_toggle()
+{
+	x_ chkvar "$srcdir" srcdir
+	x_ chkvar "$cfgname" cfgname
+
+	printf "CONFIG_%s=%s\n" "$1" "$2" >> "$srcdir/$cfgname" || \
+	    err "can't write to coreboot config" write_coreboot_toggle "$@"; :
 }
 
 check_coreboot_util()
