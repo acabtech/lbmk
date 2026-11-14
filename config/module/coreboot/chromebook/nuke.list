@@ -3,3 +3,4 @@
 3rdparty/qc_blobs
 3rdparty/amd_blobs
 3rdparty/intel-microcode
+payloads/external/edk2/edk2_src/UefiPayloadPkg/NetworkDrivers
