@@ -1,1 +1,2 @@
 3rdparty/vboot/tests
+payloads/external/edk2/edk2_src/UefiPayloadPkg/NetworkDrivers
