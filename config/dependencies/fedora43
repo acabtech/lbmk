@@ -13,4 +13,5 @@ python-unversioned-command python3 python3-setuptools rsync sharutils \
 subversion systemd-devel texinfo unifont unifont-fonts uuid-devel \
 unifont-ttf-fonts unzip wget xz zlib-ng-compat swig python3-devel \
 libuuid-devel gnutls-devel tar unar libtool imagemagick \
+glibc-devel.i686 libstdc++-devel.i686 \
 "
