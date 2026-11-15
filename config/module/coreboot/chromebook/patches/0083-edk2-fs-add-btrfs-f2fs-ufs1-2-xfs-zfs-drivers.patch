@@ -1,0 +1,54 @@
+From b8c28aaee95c3b02bbfd1ab81546fb8a4ae6dd0d Mon Sep 17 00:00:00 2001
+From: Leah Rowe <leah@libreboot.org>
+Date: Sun, 15 Nov 2026 23:44:35 +0000
+Subject: [PATCH 1/1] edk2 fs: add btrfs, f2fs, ufs1/2, xfs, zfs drivers
+
+now we are complete!
+
+Signed-off-by: Leah Rowe <leah@libreboot.org>
+---
+ payloads/external/edk2/Makefile | 28 ++++++++++++++++++++++++++++
+ 1 file changed, 28 insertions(+)
+
+diff --git a/payloads/external/edk2/Makefile b/payloads/external/edk2/Makefile
+index b50220954c..e2106347f5 100644
+--- a/payloads/external/edk2/Makefile
++++ b/payloads/external/edk2/Makefile
+@@ -298,6 +298,34 @@ $(EDK2_PATH): $(WORKSPACE)
+ 		"$(EDK2_PATH)/FSDrivers/IA32/exfat_ia32.efi"; \
+ 	cp "$(top)/../../../elf/edk2_fs_drivers/default/default/noconfig/xbuild/EfiFsPkg/exfat_x64.efi" \
+ 		"$(EDK2_PATH)/FSDrivers/X64/exfat_x64.efi"; \
++	cp "$(top)/../../../elf/edk2_fs_drivers/default/default/noconfig/xbuild/EfiFsPkg/btrfs_ia32.efi" \
++		"$(EDK2_PATH)/FSDrivers/IA32/btrfs_ia32.efi"; \
++	cp "$(top)/../../../elf/edk2_fs_drivers/default/default/noconfig/xbuild/EfiFsPkg/btrfs_x64.efi" \
++		"$(EDK2_PATH)/FSDrivers/X64/btrfs_x64.efi"; \
++	cp "$(top)/../../../elf/edk2_fs_drivers/default/default/noconfig/xbuild/EfiFsPkg/f2fs_ia32.efi" \
++		"$(EDK2_PATH)/FSDrivers/IA32/f2fs_ia32.efi"; \
++	cp "$(top)/../../../elf/edk2_fs_drivers/default/default/noconfig/xbuild/EfiFsPkg/f2fs_x64.efi" \
++		"$(EDK2_PATH)/FSDrivers/X64/f2fs_x64.efi"; \
++	cp "$(top)/../../../elf/edk2_fs_drivers/default/default/noconfig/xbuild/EfiFsPkg/ufs1_ia32.efi" \
++		"$(EDK2_PATH)/FSDrivers/IA32/ufs1_ia32.efi"; \
++	cp "$(top)/../../../elf/edk2_fs_drivers/default/default/noconfig/xbuild/EfiFsPkg/ufs1_x64.efi" \
++		"$(EDK2_PATH)/FSDrivers/X64/ufs1_x64.efi"; \
++	cp "$(top)/../../../elf/edk2_fs_drivers/default/default/noconfig/xbuild/EfiFsPkg/ufs1_be_ia32.efi" \
++		"$(EDK2_PATH)/FSDrivers/IA32/ufs1_be_ia32.efi"; \
++	cp "$(top)/../../../elf/edk2_fs_drivers/default/default/noconfig/xbuild/EfiFsPkg/ufs1_be_x64.efi" \
++		"$(EDK2_PATH)/FSDrivers/X64/ufs1_be_x64.efi"; \
++	cp "$(top)/../../../elf/edk2_fs_drivers/default/default/noconfig/xbuild/EfiFsPkg/ufs2_ia32.efi" \
++		"$(EDK2_PATH)/FSDrivers/IA32/ufs2_ia32.efi"; \
++	cp "$(top)/../../../elf/edk2_fs_drivers/default/default/noconfig/xbuild/EfiFsPkg/ufs2_x64.efi" \
++		"$(EDK2_PATH)/FSDrivers/X64/ufs2_x64.efi"; \
++	cp "$(top)/../../../elf/edk2_fs_drivers/default/default/noconfig/xbuild/EfiFsPkg/xfs_ia32.efi" \
++		"$(EDK2_PATH)/FSDrivers/IA32/xfs_ia32.efi"; \
++	cp "$(top)/../../../elf/edk2_fs_drivers/default/default/noconfig/xbuild/EfiFsPkg/xfs_x64.efi" \
++		"$(EDK2_PATH)/FSDrivers/X64/xfs_x64.efi"; \
++	cp "$(top)/../../../elf/edk2_fs_drivers/default/default/noconfig/xbuild/EfiFsPkg/zfs_ia32.efi" \
++		"$(EDK2_PATH)/FSDrivers/IA32/zfs_ia32.efi"; \
++	cp "$(top)/../../../elf/edk2_fs_drivers/default/default/noconfig/xbuild/EfiFsPkg/zfs_x64.efi" \
++		"$(EDK2_PATH)/FSDrivers/X64/zfs_x64.efi"; \
+ 	cp "$(top)/../../../elf/edk2_fs_drivers/default/default/noconfig/xbuild/ntfs-3g/ntfs_ia32.efi" \
+ 		"$(EDK2_PATH)/FSDrivers/IA32/ntfs_ia32.efi"; \
+ 	cp "$(top)/../../../elf/edk2_fs_drivers/default/default/noconfig/xbuild/ntfs-3g/ntfs_x64.efi" \
+-- 
+2.47.3
+

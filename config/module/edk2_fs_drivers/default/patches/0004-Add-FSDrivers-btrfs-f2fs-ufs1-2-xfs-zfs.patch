@@ -1,0 +1,301 @@
+From d1974e35b89702a8383c08a60ed8562061d7034a Mon Sep 17 00:00:00 2001
+From: Leah Rowe <leah@libreboot.org>
+Date: Sun, 15 Nov 2026 23:31:27 +0000
+Subject: [PATCH 1/1] Add FSDrivers: btrfs, f2fs, ufs1/2, xfs, zfs
+
+NOTE: Actual builds not added, because this is being
+added for Libreboot and RBoot, whose build systems
+build these drivers from source. These builds are
+placed into EDK2 when building UefiPayloadPkg.
+
+Upstream may wish to add these, and it will simply
+add the builds alongside this diff.
+
+Signed-off-by: Leah Rowe <leah@libreboot.org>
+---
+ FSDrivers/SOURCE.txt              | 24 ++++++++++++------------
+ FSDrivers/btrfs.inf               | 23 +++++++++++++++++++++++
+ FSDrivers/f2fs.inf                | 23 +++++++++++++++++++++++
+ FSDrivers/ufs1.inf                | 23 +++++++++++++++++++++++
+ FSDrivers/ufs1_be.inf             | 23 +++++++++++++++++++++++
+ FSDrivers/ufs2.inf                | 23 +++++++++++++++++++++++
+ FSDrivers/xfs.inf                 | 23 +++++++++++++++++++++++
+ FSDrivers/zfs.inf                 | 23 +++++++++++++++++++++++
+ UefiPayloadPkg/UefiPayloadPkg.fdf | 15 +++++++++++++++
+ 9 files changed, 188 insertions(+), 12 deletions(-)
+ create mode 100644 FSDrivers/btrfs.inf
+ create mode 100644 FSDrivers/f2fs.inf
+ create mode 100644 FSDrivers/ufs1.inf
+ create mode 100644 FSDrivers/ufs1_be.inf
+ create mode 100644 FSDrivers/ufs2.inf
+ create mode 100644 FSDrivers/xfs.inf
+ create mode 100644 FSDrivers/zfs.inf
+
+diff --git a/FSDrivers/SOURCE.txt b/FSDrivers/SOURCE.txt
+index aada99b4e9..d1b05dadef 100644
+--- a/FSDrivers/SOURCE.txt
++++ b/FSDrivers/SOURCE.txt
+@@ -1,12 +1,12 @@
+-Filesystem drivers
+-==================
+-
+-ext2 (ext2/3/4) and exFAT
+-  https://github.com/pbatard/EfiFs/releases/tag/v1.13
+-  License: GPLv3+ (LICENSE_EfiFs.txt)
+-
+-NTFS
+-  https://github.com/pbatard/ntfs-3g/releases/tag/1.9
+-  License: GPLv2 (LICENSE_NTFS.txt)
+-
+-ISO9660 is intentionally not included; it breaks El Torito boot.
++Filesystem drivers
++==================
++
++ext2 (ext2/3/4), exFAT, f2fs, ZFS, XFS, btrfs, ufs1_be, ufs1, ufs2
++  https://github.com/pbatard/EfiFs/releases/tag/v1.13
++  License: GPLv3+ (LICENSE_EfiFs.txt)
++
++NTFS
++  https://github.com/pbatard/ntfs-3g/releases/tag/1.9
++  License: GPLv2 (LICENSE_NTFS.txt)
++
++ISO9660 is intentionally not included; it breaks El Torito boot.
+diff --git a/FSDrivers/btrfs.inf b/FSDrivers/btrfs.inf
+new file mode 100644
+index 0000000000..0949c33fa7
+--- /dev/null
++++ b/FSDrivers/btrfs.inf
+@@ -0,0 +1,23 @@
++# btrfs filesystem driver.
++# From https://github.com/pbatard/EfiFs/releases/tag/v1.13
++
++[Defines]
++  INF_VERSION                    = 0x00010005
++  BASE_NAME                      = btrfs
++  FILE_GUID                      = f517e715-64ba-4807-bd3d-a3b643da74fd
++  MODULE_TYPE                    = UEFI_DRIVER
++  VERSION_STRING                 = 1.13
++
++#
++# The following information is for reference only and not required by the build tools.
++#
++#  VALID_ARCHITECTURES           = IA32 X64
++#
++
++VALID_ARCHITECTURES           = X64 IA32
++
++[Binaries.X64]
++  PE32|X64/btrfs_x64.efi|*
++
++[Binaries.IA32]
++  PE32|IA32/btrfs_ia32.efi|*
+diff --git a/FSDrivers/f2fs.inf b/FSDrivers/f2fs.inf
+new file mode 100644
+index 0000000000..af68a814f9
+--- /dev/null
++++ b/FSDrivers/f2fs.inf
+@@ -0,0 +1,23 @@
++# F2FS filesystem driver.
++# From https://github.com/pbatard/EfiFs/releases/tag/v1.13
++
++[Defines]
++  INF_VERSION                    = 0x00010005
++  BASE_NAME                      = f2fs
++  FILE_GUID                      = 0c84d99e-3bdf-4c78-a4df-6aa4a732b305
++  MODULE_TYPE                    = UEFI_DRIVER
++  VERSION_STRING                 = 1.13
++
++#
++# The following information is for reference only and not required by the build tools.
++#
++#  VALID_ARCHITECTURES           = IA32 X64
++#
++
++VALID_ARCHITECTURES           = X64 IA32
++
++[Binaries.X64]
++  PE32|X64/f2fs_x64.efi|*
++
++[Binaries.IA32]
++  PE32|IA32/f2fs_ia32.efi|*
+diff --git a/FSDrivers/ufs1.inf b/FSDrivers/ufs1.inf
+new file mode 100644
+index 0000000000..9be5d5c860
+--- /dev/null
++++ b/FSDrivers/ufs1.inf
+@@ -0,0 +1,23 @@
++# UFS1 filesystem driver.
++# From https://github.com/pbatard/EfiFs/releases/tag/v1.13
++
++[Defines]
++  INF_VERSION                    = 0x00010005
++  BASE_NAME                      = ufs1
++  FILE_GUID                      = dd75414c-162d-4b8b-9cfe-5b7b9549b080
++  MODULE_TYPE                    = UEFI_DRIVER
++  VERSION_STRING                 = 1.13
++
++#
++# The following information is for reference only and not required by the build tools.
++#
++#  VALID_ARCHITECTURES           = IA32 X64
++#
++
++VALID_ARCHITECTURES           = X64 IA32
++
++[Binaries.X64]
++  PE32|X64/ufs1_x64.efi|*
++
++[Binaries.IA32]
++  PE32|IA32/ufs1_ia32.efi|*
+diff --git a/FSDrivers/ufs1_be.inf b/FSDrivers/ufs1_be.inf
+new file mode 100644
+index 0000000000..f3c6bb0e97
+--- /dev/null
++++ b/FSDrivers/ufs1_be.inf
+@@ -0,0 +1,23 @@
++# UFS1 Big Endian filesystem driver.
++# From https://github.com/pbatard/EfiFs/releases/tag/v1.13
++
++[Defines]
++  INF_VERSION                    = 0x00010005
++  BASE_NAME                      = ufs1_be
++  FILE_GUID                      = 1e7617cd-bcaa-45e3-8ea3-a74847f8412e
++  MODULE_TYPE                    = UEFI_DRIVER
++  VERSION_STRING                 = 1.13
++
++#
++# The following information is for reference only and not required by the build tools.
++#
++#  VALID_ARCHITECTURES           = IA32 X64
++#
++
++VALID_ARCHITECTURES           = X64 IA32
++
++[Binaries.X64]
++  PE32|X64/ufs1_be_x64.efi|*
++
++[Binaries.IA32]
++  PE32|IA32/ufs1_be_ia32.efi|*
+diff --git a/FSDrivers/ufs2.inf b/FSDrivers/ufs2.inf
+new file mode 100644
+index 0000000000..aab1fc93d7
+--- /dev/null
++++ b/FSDrivers/ufs2.inf
+@@ -0,0 +1,23 @@
++# UFS2 filesystem driver.
++# From https://github.com/pbatard/EfiFs/releases/tag/v1.13
++
++[Defines]
++  INF_VERSION                    = 0x00010005
++  BASE_NAME                      = ufs2
++  FILE_GUID                      = 83d1c980-65ca-4d9d-8413-27897854a518
++  MODULE_TYPE                    = UEFI_DRIVER
++  VERSION_STRING                 = 1.13
++
++#
++# The following information is for reference only and not required by the build tools.
++#
++#  VALID_ARCHITECTURES           = IA32 X64
++#
++
++VALID_ARCHITECTURES           = X64 IA32
++
++[Binaries.X64]
++  PE32|X64/ufs2_x64.efi|*
++
++[Binaries.IA32]
++  PE32|IA32/ufs2_ia32.efi|*
+diff --git a/FSDrivers/xfs.inf b/FSDrivers/xfs.inf
+new file mode 100644
+index 0000000000..497459c521
+--- /dev/null
++++ b/FSDrivers/xfs.inf
+@@ -0,0 +1,23 @@
++# XFS filesystem driver.
++# From https://github.com/pbatard/EfiFs/releases/tag/v1.13
++
++[Defines]
++  INF_VERSION                    = 0x00010005
++  BASE_NAME                      = xfs
++  FILE_GUID                      = 447077c9-25d2-40b5-ab9e-0bb720aa34d6
++  MODULE_TYPE                    = UEFI_DRIVER
++  VERSION_STRING                 = 1.13
++
++#
++# The following information is for reference only and not required by the build tools.
++#
++#  VALID_ARCHITECTURES           = IA32 X64
++#
++
++VALID_ARCHITECTURES           = X64 IA32
++
++[Binaries.X64]
++  PE32|X64/xfs_x64.efi|*
++
++[Binaries.IA32]
++  PE32|IA32/xfs_ia32.efi|*
+diff --git a/FSDrivers/zfs.inf b/FSDrivers/zfs.inf
+new file mode 100644
+index 0000000000..58f43e17e8
+--- /dev/null
++++ b/FSDrivers/zfs.inf
+@@ -0,0 +1,23 @@
++# ZFS filesystem driver.
++# From https://github.com/pbatard/EfiFs/releases/tag/v1.13
++
++[Defines]
++  INF_VERSION                    = 0x00010005
++  BASE_NAME                      = zfs
++  FILE_GUID                      = be4dc63f-6961-4c7c-b509-343f96e0ce54
++  MODULE_TYPE                    = UEFI_DRIVER
++  VERSION_STRING                 = 1.13
++
++#
++# The following information is for reference only and not required by the build tools.
++#
++#  VALID_ARCHITECTURES           = IA32 X64
++#
++
++VALID_ARCHITECTURES           = X64 IA32
++
++[Binaries.X64]
++  PE32|X64/zfs_x64.efi|*
++
++[Binaries.IA32]
++  PE32|IA32/zfs_ia32.efi|*
+diff --git a/UefiPayloadPkg/UefiPayloadPkg.fdf b/UefiPayloadPkg/UefiPayloadPkg.fdf
+index 4e5fe7e8d8..79e63a7b6a 100644
+--- a/UefiPayloadPkg/UefiPayloadPkg.fdf
++++ b/UefiPayloadPkg/UefiPayloadPkg.fdf
+@@ -430,13 +430,28 @@ INF FatPkg/EnhancedFatDxe/Fat.inf
+ # Filesystem drivers
+ #
+ !if $(ARCH) == IA32
++INF  RuleOverride=BINARY USE = IA32 FSDrivers/btrfs.inf
+ INF  RuleOverride=BINARY USE = IA32 FSDrivers/exfat.inf
+ INF  RuleOverride=BINARY USE = IA32 FSDrivers/ext2.inf
++INF  RuleOverride=BINARY USE = IA32 FSDrivers/f2fs.inf
+ INF  RuleOverride=BINARY USE = IA32 FSDrivers/ntfs.inf
++INF  RuleOverride=BINARY USE = IA32 FSDrivers/ufs1_be.inf
++INF  RuleOverride=BINARY USE = IA32 FSDrivers/ufs1.inf
++INF  RuleOverride=BINARY USE = IA32 FSDrivers/ufs2.inf
++INF  RuleOverride=BINARY USE = IA32 FSDrivers/xfs.inf
++INF  RuleOverride=BINARY USE = IA32 FSDrivers/zfs.inf
++
+ !else
++INF  RuleOverride=BINARY USE = X64 FSDrivers/btrfs.inf
+ INF  RuleOverride=BINARY USE = X64 FSDrivers/exfat.inf
+ INF  RuleOverride=BINARY USE = X64 FSDrivers/ext2.inf
++INF  RuleOverride=BINARY USE = X64 FSDrivers/f2fs.inf
+ INF  RuleOverride=BINARY USE = X64 FSDrivers/ntfs.inf
++INF  RuleOverride=BINARY USE = X64 FSDrivers/ufs1_be.inf
++INF  RuleOverride=BINARY USE = X64 FSDrivers/ufs1.inf
++INF  RuleOverride=BINARY USE = X64 FSDrivers/ufs2.inf
++INF  RuleOverride=BINARY USE = X64 FSDrivers/xfs.inf
++INF  RuleOverride=BINARY USE = X64 FSDrivers/zfs.inf
+ !endif
+ 
+ #
+-- 
+2.47.3
+
