@@ -4,3 +4,11 @@
 3rdparty/amd_blobs
 3rdparty/intel-microcode
 payloads/external/edk2/edk2_src/UefiPayloadPkg/NetworkDrivers
+payloads/external/edk2/edk2_src/FSDrivers/IA32/ext2_ia32.efi
+payloads/external/edk2/edk2_src/FSDrivers/IA32/ntfs_ia32.efi
+payloads/external/edk2/edk2_src/FSDrivers/IA32/exfat_ia32.efi
+payloads/external/edk2/edk2_src/FSDrivers/IA32/ext4_ia32.efi
+payloads/external/edk2/edk2_src/FSDrivers/X64/ext2_x64.efi
+payloads/external/edk2/edk2_src/FSDrivers/X64/ntfs_x64.efi
+payloads/external/edk2/edk2_src/FSDrivers/X64/ext4_x64.efi
+payloads/external/edk2/edk2_src/FSDrivers/X64/exfat_x64.efi

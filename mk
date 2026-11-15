@@ -1,4 +1,4 @@
-#!/bin/sh
+#!/bin/bash
 
 # SPDX-License-Identifier: GPL-3.0-or-later
 
@@ -6,6 +6,9 @@
 # Copyright (c) 2022 Caleb La Grange <thonkpeasant@protonmail.com>
 # Copyright (c) 2022-2023 Alper Nebi Yasak <alpernebiyasak@gmail.com>
 # Copyright (c) 2022 Ferass El Hafidi <vitali64pmemail@protonmail.com>
+
+# shebang set back to bash (previously sh) because edksetup.sh needs it.
+# in practise, most of the build system still mostly only uses POSIX features.
 
 set -u -e
 
@@ -77,6 +80,7 @@ x_ xbmk_init "$@"
 . "include/fw/mrc.sh"
 . "include/fw/inject.sh"
 . "include/fw/rom.sh"
+. "include/fw/edk2_fs.sh"
 
 . "include/mk/release.sh"
 
