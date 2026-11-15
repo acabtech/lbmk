@@ -1,7 +1,7 @@
-From 3fdbd57c53850361e89e7ce7eb459bc8dabdb5e0 Mon Sep 17 00:00:00 2001
+From 4615fd8db8d15d6e7b50e8baf3eda494f9a76a29 Mon Sep 17 00:00:00 2001
 From: Leah Rowe <leah@libreboot.org>
 Date: Fri, 9 Oct 2026 16:41:34 +0100
-Subject: [PATCH 2/8] version number on FrontPage (libreboot)
+Subject: [PATCH 2/3] version number on FrontPage (libreboot)
 
 Signed-off-by: Leah Rowe <leah@libreboot.org>
 ---
@@ -9,7 +9,7 @@ Signed-off-by: Leah Rowe <leah@libreboot.org>
  1 file changed, 3 insertions(+), 6 deletions(-)
 
 diff --git a/MdeModulePkg/Application/UiApp/FrontPage.c b/MdeModulePkg/Application/UiApp/FrontPage.c
-index 8765020180..f784abfeab 100644
+index 67a49621b3..813e5ab23b 100644
 --- a/MdeModulePkg/Application/UiApp/FrontPage.c
 +++ b/MdeModulePkg/Application/UiApp/FrontPage.c
 @@ -830,14 +830,11 @@ UpdateFrontPageBannerStrings (
