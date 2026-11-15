@@ -21,6 +21,8 @@ CryptoPkg/Library/OpensslLib/openssl/wycheproof:edk2_module_wycheproof
 EfiFsPkg:edk2_efifspkg
 EfiFsPkg/grub:edk2_efifspkg_grub
 EfiFsPkg/gnu-efi:edk2_efifspkg_gnuefi
+LvglPkg:edk2_module_LvglPkg
+LvglPkg/Library/LvglLib/lvgl:edk2_module_lvgl
 MdeModulePkg/Library/BrotliCustomDecompressLib/brotli:edk2_module_brotli
 MdeModulePkg/Universal/RegularExpressionDxe/oniguruma:edk2_module_oniguruma
 MdePkg/Library/BaseFdtLib/libfdt:edk2_module_libfdt
