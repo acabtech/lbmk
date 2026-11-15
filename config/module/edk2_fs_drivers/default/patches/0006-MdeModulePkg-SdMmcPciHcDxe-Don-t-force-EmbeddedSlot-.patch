@@ -1,7 +1,7 @@
-From 91db0edd134b67f55499d683eeed07dce89fcdf3 Mon Sep 17 00:00:00 2001
+From 4df5da4f80940a9b016126263399e50907c22874 Mon Sep 17 00:00:00 2001
 From: Matt DeVillier <matt.devillier@gmail.com>
 Date: Sun, 27 Sep 2026 13:24:02 -0500
-Subject: [PATCH 9/9] MdeModulePkg/SdMmcPciHcDxe: Don't force EmbeddedSlot for
+Subject: [PATCH 6/8] MdeModulePkg/SdMmcPciHcDxe: Don't force EmbeddedSlot for
  Bayhub
 
 Forcing EmbeddedSlot for every supported Bayhub/O2 Micro device ID

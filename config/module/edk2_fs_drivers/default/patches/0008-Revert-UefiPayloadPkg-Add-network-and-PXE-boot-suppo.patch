@@ -1,7 +1,7 @@
-From 2c48788ce9466f37c3c04c8047d3fc2755e4b4f6 Mon Sep 17 00:00:00 2001
+From 45b347270398b253a93e6b29ecbd33b958c41c44 Mon Sep 17 00:00:00 2001
 From: Leah Rowe <leah@libreboot.org>
 Date: Sat, 14 Nov 2026 09:16:10 +0000
-Subject: [PATCH 1/1] Revert "UefiPayloadPkg: Add network and PXE boot support"
+Subject: [PATCH 8/8] Revert "UefiPayloadPkg: Add network and PXE boot support"
 
 This reverts commit 0ec988f2d4b8bf7beb1fa7a40f1615914ac453b2.
 
