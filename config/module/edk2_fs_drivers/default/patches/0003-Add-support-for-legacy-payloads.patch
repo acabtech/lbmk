@@ -1,7 +1,7 @@
-From ecb80e62516bbc8f80e82abe02d273af8dc25ec6 Mon Sep 17 00:00:00 2001
+From ba60bf5e8548de8d1ac0fb44a8faa01c70b2b92e Mon Sep 17 00:00:00 2001
 From: Leah Rowe <leah@libreboot.org>
 Date: Wed, 11 Nov 2026 13:04:50 +0000
-Subject: [PATCH 7/8] Add support for legacy payloads
+Subject: [PATCH 3/3] Add support for legacy payloads
 
 These have to be inserted into UefiPayloadPkg/ thus:
 grub.efi
@@ -32,10 +32,10 @@ Signed-off-by: Leah Rowe <leah@libreboot.org>
  5 files changed, 81 insertions(+), 6 deletions(-)
 
 diff --git a/UefiPayloadPkg/Library/PlatformBootManagerLib/PlatformBootManager.c b/UefiPayloadPkg/Library/PlatformBootManagerLib/PlatformBootManager.c
-index a2539ee5c5..1cd6e59a15 100644
+index 5adbe44b5f..0cac5a77df 100644
 --- a/UefiPayloadPkg/Library/PlatformBootManagerLib/PlatformBootManager.c
 +++ b/UefiPayloadPkg/Library/PlatformBootManagerLib/PlatformBootManager.c
-@@ -544,6 +544,39 @@ PlatformBootManagerAfterConsole (
+@@ -598,6 +598,39 @@ PlatformBootManagerAfterConsole (
        );
    }
  
@@ -72,9 +72,9 @@ index a2539ee5c5..1cd6e59a15 100644
 +      );
 +  }
 +
-   if (FixedPcdGetBool (PcdBootManagerEscape)) {
-     if (FixedPcdGetBool (PcdSerialTerminalPrintEnabled)) {
-       Print (
+   //
+   // No boot wait when timeout is zero, so skip setup/boot-menu hints.
+   //
 diff --git a/UefiPayloadPkg/Library/PlatformBootManagerLib/PlatformBootManagerLib.inf b/UefiPayloadPkg/Library/PlatformBootManagerLib/PlatformBootManagerLib.inf
 index d1a15df444..2e7bd29715 100644
 --- a/UefiPayloadPkg/Library/PlatformBootManagerLib/PlatformBootManagerLib.inf
@@ -90,10 +90,10 @@ index d1a15df444..2e7bd29715 100644
 +  gUefiPayloadPkgTokenSpaceGuid.PcdCSMFile
 +  gUefiPayloadPkgTokenSpaceGuid.PcdCSMOptionName
 diff --git a/UefiPayloadPkg/UefiPayloadPkg.dec b/UefiPayloadPkg/UefiPayloadPkg.dec
-index 7f9b4391e5..8a8978bcff 100644
+index cd86780366..706550dd73 100644
 --- a/UefiPayloadPkg/UefiPayloadPkg.dec
 +++ b/UefiPayloadPkg/UefiPayloadPkg.dec
-@@ -116,6 +116,18 @@ gUefiPayloadPkgTokenSpaceGuid.PcdBootloaderParameter|0|UINT64|0x10000004
+@@ -119,6 +119,18 @@ gUefiPayloadPkgTokenSpaceGuid.PcdBootloaderParameter|0|UINT64|0x10000004
  gUefiPayloadPkgTokenSpaceGuid.PcdiPXEFile|{ 0xC7, 0x53, 0x86, 0xB6, 0xA1, 0xEE, 0x35, 0x44, 0xA1, 0x99, 0xA4, 0x4F, 0x59, 0xE4, 0x47, 0x6C }|VOID*|0x10000032
  gUefiPayloadPkgTokenSpaceGuid.PcdiPXEOptionName|L"iPXE Network Boot"|VOID*|0x10000033
  
@@ -113,7 +113,7 @@ index 7f9b4391e5..8a8978bcff 100644
  gUefiPayloadPkgTokenSpaceGuid.PcdMemoryTypeEfiACPIReclaimMemory|0x19|UINT32|0x10000012
  gUefiPayloadPkgTokenSpaceGuid.PcdMemoryTypeEfiACPIMemoryNVS|0x04|UINT32|0x10000013
 diff --git a/UefiPayloadPkg/UefiPayloadPkg.dsc b/UefiPayloadPkg/UefiPayloadPkg.dsc
-index ef0c49c95f..5a48917a9b 100644
+index 7a028eb129..00dd56f9fa 100644
 --- a/UefiPayloadPkg/UefiPayloadPkg.dsc
 +++ b/UefiPayloadPkg/UefiPayloadPkg.dsc
 @@ -207,6 +207,12 @@
@@ -130,7 +130,7 @@ index ef0c49c95f..5a48917a9b 100644
    DEFINE NETWORK_ENABLE                 = TRUE
    DEFINE NETWORK_DRIVER_ENABLE          = TRUE
 diff --git a/UefiPayloadPkg/UefiPayloadPkg.fdf b/UefiPayloadPkg/UefiPayloadPkg.fdf
-index 3577a4df13..2f01fb5360 100644
+index 9c6ad64fdb..4e5fe7e8d8 100644
 --- a/UefiPayloadPkg/UefiPayloadPkg.fdf
 +++ b/UefiPayloadPkg/UefiPayloadPkg.fdf
 @@ -14,15 +14,15 @@ DEFINE FD_BASE       = 0x00800000
@@ -155,7 +155,7 @@ index 3577a4df13..2f01fb5360 100644
  !endif
  !endif
  
-@@ -498,6 +498,24 @@ INF MdeModulePkg/Application/BootManagerMenuApp/BootManagerMenuApp.inf
+@@ -513,6 +513,24 @@ INF MdeModulePkg/Application/BootManagerMenuApp/BootManagerMenuApp.inf
    #
    INF  SecurityPkg/Hash2DxeCrypto/Hash2DxeCrypto.inf
  !endif
