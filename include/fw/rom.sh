@@ -359,7 +359,7 @@ add_seabios()
 	cprom "bios_seabios"
 }
 
-# cros_arm hardcoded here, because this is
+# default hardcoded here, because this is
 # only for arm64 which uses that u-boot tree now
 # instead of /default
 add_uboot()
@@ -367,7 +367,7 @@ add_uboot()
 	[ -z "$uboot_config" ] && \
 		uboot_config="default"
 
-	ubootelf="elf/u-boot/cros_arm/$target/$uboot_config/u-boot.elf"
+	ubootelf="elf/u-boot/default/$target/$uboot_config/u-boot.elf"
 	[ ! -f "$ubootelf" ] && \
 		ubootelf="${ubootelf%.elf}" # hack (fix arm64 build)
 
