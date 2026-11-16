@@ -1,0 +1,42 @@
+From 4cd8aa71d04c94eecbf7c37c8dad4e4d0ff5910b Mon Sep 17 00:00:00 2001
+From: Leah Rowe <leah@libreboot.org>
+Date: Mon, 16 Nov 2026 10:47:33 +0000
+Subject: [PATCH 1/1] libntfs-3g/attrib.c: fix unused variable
+MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
+
+unused outside of the if/else chain. mitigate
+by casting to void outside. should fix the
+error:
+
+libntfs-3g/attrib.c:1564:29: error: variable ‘n’ set but not used [-Werror=unused-but-set-variable=]"
+
+Signed-off-by: Leah Rowe <leah@libreboot.org>
+---
+ libntfs-3g/attrib.c | 2 ++
+ 1 file changed, 2 insertions(+)
+
+diff --git a/libntfs-3g/attrib.c b/libntfs-3g/attrib.c
+index 9c747d3a..1548b36d 100644
+--- a/libntfs-3g/attrib.c
++++ b/libntfs-3g/attrib.c
+@@ -1562,6 +1562,7 @@ static int split_compressed_hole(ntfs_attr *na, runlist_element **prl,
+ 		if (endblock < rl[0].length) {
+ 			runlist_element *xrl;
+ 			int n;
++			(void) n;
+ 
+ 			/*
+ 			 * we have to split into three parts if the run
+@@ -1633,6 +1634,7 @@ ntfs_log_error("No free run, case 2\n");
+ 			if (rl[1].length) {
+ 				runlist_element *xrl;
+ 				int n;
++				(void) n;
+ 
+ 				/*
+ 				 * split into two parts and use the
+-- 
+2.47.3
+
