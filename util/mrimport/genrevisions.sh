@@ -146,7 +146,9 @@ init_tree_cfg()
 	printf "tree=\"chromebook\"\n\n"
 
 	printf "build_depend=\"\"\n"
-	printf "payload_edk2=\"\"\n"
+	printf "payload_edk2=\"\"\n\n"
+
+	printf "release=\"n\"\n"
 }
 
 prep_mrtarget()
