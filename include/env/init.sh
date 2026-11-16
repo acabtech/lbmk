@@ -135,9 +135,12 @@ set_env()
 
 	if [ "$is_child" = "y" ]; then
 		xbmk_child_set_env
+		export SOURCE_DATE_EPOCH="$versiondate"
 		return 1 # child instance. discontinue initialisation.
 	fi
 	xbmk_parent_set_env
+
+	export SOURCE_DATE_EPOCH="$versiondate"
 }
 
 xbmk_child_set_env()
