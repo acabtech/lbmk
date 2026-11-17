@@ -145,7 +145,7 @@ init_tree_cfg()
 
 	printf "tree=\"chromebook\"\n\n"
 
-	printf "build_depend=\"\"\n"
+	printf "build_depend=\"edk2_fs_drivers/default\"\n"
 	printf "payload_edk2=\"\"\n\n"
 
 	printf "release=\"n\"\n"
