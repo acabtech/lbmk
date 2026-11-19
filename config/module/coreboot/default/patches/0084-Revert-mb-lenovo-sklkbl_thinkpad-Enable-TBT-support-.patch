@@ -1,0 +1,226 @@
+From 32820029ef9967ce387c513b06ee249948e0e7c2 Mon Sep 17 00:00:00 2001
+From: Leah Rowe <leah@libreboot.org>
+Date: Thu, 19 Nov 2026 20:44:08 +0000
+Subject: [PATCH 1/1] Revert "mb/lenovo/sklkbl_thinkpad: Enable TBT support for
+ T580"
+
+This reverts commit 049a580bbf6d4fbe63d0f507d2410effe7b985a9.
+
+Revert "mb/lenovo/{t480,t480s,x280}: Enable TBT support"
+
+This reverts commit 1f12249ec017aa48434b715d3a17d3c45f76d520.
+
+patch given to biovoid for testing s3 issue on t480
+---
+ Documentation/mainboard/lenovo/skylake.md              |  3 ++-
+ src/mainboard/lenovo/sklkbl_thinkpad/Kconfig           |  4 ----
+ .../lenovo/sklkbl_thinkpad/acpi/mainboard.asl          |  5 -----
+ src/mainboard/lenovo/sklkbl_thinkpad/acpi/sleep.asl    |  8 --------
+ src/mainboard/lenovo/sklkbl_thinkpad/dsdt.asl          |  1 -
+ .../lenovo/sklkbl_thinkpad/variants/t480/gpio.c        |  8 ++++----
+ .../lenovo/sklkbl_thinkpad/variants/t480s/gpio.c       |  8 ++++----
+ .../lenovo/sklkbl_thinkpad/variants/t580/gpio.c        |  8 ++++----
+ .../lenovo/sklkbl_thinkpad/variants/x280/gpio.c        | 10 +++++-----
+ 9 files changed, 19 insertions(+), 36 deletions(-)
+ delete mode 100644 src/mainboard/lenovo/sklkbl_thinkpad/acpi/mainboard.asl
+ delete mode 100644 src/mainboard/lenovo/sklkbl_thinkpad/acpi/sleep.asl
+
+diff --git a/Documentation/mainboard/lenovo/skylake.md b/Documentation/mainboard/lenovo/skylake.md
+index 352d91b3ef..64e075e2cd 100644
+--- a/Documentation/mainboard/lenovo/skylake.md
++++ b/Documentation/mainboard/lenovo/skylake.md
+@@ -193,6 +193,8 @@ binaries if only flashing the `bios` region.
+ 
+ ## Known Issues
+ 
++- Alpine Ridge Thunderbolt 3 controller does not work
++  - Lower (right) USB-C port only works for charging/DP alt mode, not USB/PCIe data
+ - Some Fn+F{1-12} keys aren't handled correctly
+ - Nvidia dGPU is finicky
+   - Needs option ROM
+@@ -204,7 +206,6 @@ binaries if only flashing the `bios` region.
+ 
+ ## Verified Working
+ 
+-- Alpine Ridge Thunderbolt 3 controller
+ - Integrated graphics init with libgfxinit
+ - video output: internal (eDP), miniDP
+ - ACPI support
+diff --git a/src/mainboard/lenovo/sklkbl_thinkpad/Kconfig b/src/mainboard/lenovo/sklkbl_thinkpad/Kconfig
+index 2a9cfba7f5..a6ac36159d 100644
+--- a/src/mainboard/lenovo/sklkbl_thinkpad/Kconfig
++++ b/src/mainboard/lenovo/sklkbl_thinkpad/Kconfig
+@@ -32,27 +32,23 @@ config BOARD_LENOVO_T470S
+ 
+ config BOARD_LENOVO_T480
+ 	select BOARD_LENOVO_SKLKBL_THINKPAD_COMMON
+-	select DRIVERS_INTEL_DTBT
+ 	select SOC_INTEL_KABYLAKE
+ 	select MEC1653_HAS_DEBUG_UNLOCK
+ 	select VARIANT_HAS_DGPU
+ 
+ config BOARD_LENOVO_T480S
+ 	select BOARD_LENOVO_SKLKBL_THINKPAD_COMMON
+-	select DRIVERS_INTEL_DTBT
+ 	select SOC_INTEL_KABYLAKE
+ 	select VARIANT_HAS_DGPU
+ 
+ config BOARD_LENOVO_T580
+ 	select BOARD_LENOVO_SKLKBL_THINKPAD_COMMON
+-	select DRIVERS_INTEL_DTBT
+ 	select SOC_INTEL_KABYLAKE
+ 	select MEC1653_HAS_DEBUG_UNLOCK
+ 	select VARIANT_HAS_DGPU
+ 
+ config BOARD_LENOVO_X280
+ 	select BOARD_LENOVO_SKLKBL_THINKPAD_COMMON
+-	select DRIVERS_INTEL_DTBT
+ 	select SOC_INTEL_KABYLAKE
+ 	select HAVE_SPD_IN_CBFS
+ 
+diff --git a/src/mainboard/lenovo/sklkbl_thinkpad/acpi/mainboard.asl b/src/mainboard/lenovo/sklkbl_thinkpad/acpi/mainboard.asl
+deleted file mode 100644
+index 34b90af325..0000000000
+--- a/src/mainboard/lenovo/sklkbl_thinkpad/acpi/mainboard.asl
++++ /dev/null
+@@ -1,5 +0,0 @@
+-/* SPDX-License-Identifier: GPL-2.0-only */
+-
+-Scope (\_SB) {
+-	#include "sleep.asl"
+-}
+diff --git a/src/mainboard/lenovo/sklkbl_thinkpad/acpi/sleep.asl b/src/mainboard/lenovo/sklkbl_thinkpad/acpi/sleep.asl
+deleted file mode 100644
+index 7460baeabb..0000000000
+--- a/src/mainboard/lenovo/sklkbl_thinkpad/acpi/sleep.asl
++++ /dev/null
+@@ -1,8 +0,0 @@
+-/* SPDX-License-Identifier: GPL-2.0-only */
+-
+-/* Prepare discrete TBT controller before sleep */
+-Method(MPTS, 1, Serialized) {
+-	If (CondRefOf(\TBTS)) {
+-		\TBTS()
+-	}
+-}
+diff --git a/src/mainboard/lenovo/sklkbl_thinkpad/dsdt.asl b/src/mainboard/lenovo/sklkbl_thinkpad/dsdt.asl
+index 801e0cb0d1..65e2ffa32a 100644
+--- a/src/mainboard/lenovo/sklkbl_thinkpad/dsdt.asl
++++ b/src/mainboard/lenovo/sklkbl_thinkpad/dsdt.asl
+@@ -11,7 +11,6 @@ DefinitionBlock(
+ )
+ {
+ 	#include <acpi/dsdt_top.asl>
+-	#include <soc/intel/common/block/acpi/acpi/platform.asl>
+ 	#include <soc/intel/common/block/acpi/acpi/globalnvs.asl>
+ 	#include <cpu/intel/common/acpi/cpu.asl>
+ 
+diff --git a/src/mainboard/lenovo/sklkbl_thinkpad/variants/t480/gpio.c b/src/mainboard/lenovo/sklkbl_thinkpad/variants/t480/gpio.c
+index ffd2841e49..f337843fd9 100644
+--- a/src/mainboard/lenovo/sklkbl_thinkpad/variants/t480/gpio.c
++++ b/src/mainboard/lenovo/sklkbl_thinkpad/variants/t480/gpio.c
+@@ -86,7 +86,7 @@ static const struct pad_config gpio_table[] = {
+ 	PAD_NC(GPP_C18, NONE),
+ 	PAD_NC(GPP_C19, NONE),
+ 	PAD_CFG_GPO(GPP_C20, 0, DEEP),					/* EPRIVACY_ON */
+-	PAD_CFG_GPO(GPP_C21, 1, PLTRST),				/* TBT_FORCE_PWR */
++	PAD_CFG_GPO(GPP_C21, 0, DEEP),					/* TBT_FORCE_PWR */
+ 	PAD_CFG_GPI_SCI(GPP_C22, NONE, DEEP, EDGE_SINGLE, INVERT),	/* -EC_SCI */
+ 	PAD_CFG_GPI_SCI(GPP_C23, NONE, DEEP, EDGE_SINGLE, INVERT),	/* -EC_WAKE */
+ 
+@@ -191,9 +191,9 @@ static const struct pad_config gpio_table[] = {
+ 	PAD_NC(GPP_G1, NONE),
+ 	PAD_NC(GPP_G2, NONE),
+ 	PAD_NC(GPP_G3, NONE),
+-	PAD_CFG_GPO(GPP_G4, 1, PLTRST),					/* TBT_RTD3_PWR_EN */
+-	PAD_CFG_GPO(GPP_G5, 1, PLTRST),					/* TBT_FORCE_USB_PWR */
+-	PAD_CFG_GPO(GPP_G6, 1, PLTRST),					/* -TBT_PERST */
++	PAD_CFG_GPO(GPP_G4, 0, DEEP),					/* TBT_RTD3_PWR_EN */
++	PAD_CFG_GPO(GPP_G5, 0, DEEP),					/* TBT_FORCE_USB_PWR */
++	PAD_CFG_GPO(GPP_G6, 0, DEEP),					/* -TBT_PERST */
+ 	PAD_CFG_GPI_SCI(GPP_G7, NONE, DEEP, LEVEL, INVERT),		/* -TBT_PCIE_WAKE */
+ };
+ 
+diff --git a/src/mainboard/lenovo/sklkbl_thinkpad/variants/t480s/gpio.c b/src/mainboard/lenovo/sklkbl_thinkpad/variants/t480s/gpio.c
+index c24c1abb07..4f1c57390d 100644
+--- a/src/mainboard/lenovo/sklkbl_thinkpad/variants/t480s/gpio.c
++++ b/src/mainboard/lenovo/sklkbl_thinkpad/variants/t480s/gpio.c
+@@ -82,7 +82,7 @@ static const struct pad_config gpio_table[] = {
+ 	PAD_NC(GPP_C18, NONE),
+ 	PAD_NC(GPP_C19, NONE),
+ 	PAD_CFG_GPO(GPP_C20, 0, DEEP),					/* EPRIVACY_ON */
+-	PAD_CFG_GPO(GPP_C21, 1, PLTRST),					/* TBT_FORCE_PWR */
++	PAD_CFG_GPO(GPP_C21, 0, DEEP),					/* TBT_FORCE_PWR */
+ 	PAD_CFG_GPI_SCI(GPP_C22, NONE, DEEP, EDGE_SINGLE, INVERT),	/* -EC_SCI */
+ 	PAD_CFG_GPI_SCI(GPP_C23, NONE, DEEP, EDGE_SINGLE, INVERT),	/* -EC_WAKE */
+ 
+@@ -187,9 +187,9 @@ static const struct pad_config gpio_table[] = {
+ 	PAD_NC(GPP_G1, NONE),
+ 	PAD_NC(GPP_G2, NONE),
+ 	PAD_NC(GPP_G3, NONE),
+-	PAD_CFG_GPO(GPP_G4, 1, PLTRST),					/* TBT_RTD3_PWR_EN */
+-	PAD_CFG_GPO(GPP_G5, 1, PLTRST),					/* TBT_FORCE_USB_PWR */
+-	PAD_CFG_GPO(GPP_G6, 1, PLTRST),					/* -TBT_PERST */
++	PAD_CFG_GPO(GPP_G4, 0, DEEP),					/* TBT_RTD3_PWR_EN */
++	PAD_CFG_GPO(GPP_G5, 0, DEEP),					/* TBT_FORCE_USB_PWR */
++	PAD_CFG_GPO(GPP_G6, 0, DEEP),					/* -TBT_PERST */
+ 	PAD_CFG_GPI_SCI(GPP_G7, NONE, DEEP, LEVEL, INVERT),		/* -TBT_PCIE_WAKE */
+ };
+ 
+diff --git a/src/mainboard/lenovo/sklkbl_thinkpad/variants/t580/gpio.c b/src/mainboard/lenovo/sklkbl_thinkpad/variants/t580/gpio.c
+index 04c04cf1e0..9c0da3c37e 100644
+--- a/src/mainboard/lenovo/sklkbl_thinkpad/variants/t580/gpio.c
++++ b/src/mainboard/lenovo/sklkbl_thinkpad/variants/t580/gpio.c
+@@ -86,7 +86,7 @@ static const struct pad_config gpio_table[] = {
+ 	PAD_NC(GPP_C18, NONE),
+ 	PAD_NC(GPP_C19, NONE),
+ 	PAD_CFG_GPO(GPP_C20, 0, DEEP),					/* EPRIVACY_ON */
+-	PAD_CFG_GPO(GPP_C21, 1, PLTRST),				/* TBT_FORCE_PWR */
++	PAD_CFG_GPO(GPP_C21, 0, DEEP),					/* TBT_FORCE_PWR */
+ 	PAD_CFG_GPI_SCI(GPP_C22, NONE, DEEP, EDGE_SINGLE, INVERT),	/* -EC_SCI */
+ 	PAD_CFG_GPI_SCI(GPP_C23, NONE, DEEP, EDGE_SINGLE, INVERT),	/* -EC_WAKE */
+ 
+@@ -191,9 +191,9 @@ static const struct pad_config gpio_table[] = {
+ 	PAD_NC(GPP_G1, NONE),
+ 	PAD_NC(GPP_G2, NONE),
+ 	PAD_NC(GPP_G3, NONE),
+-	PAD_CFG_GPO(GPP_G4, 1, PLTRST),					/* TBT_RTD3_PWR_EN */
+-	PAD_CFG_GPO(GPP_G5, 1, PLTRST),					/* TBT_FORCE_USB_PWR */
+-	PAD_CFG_GPO(GPP_G6, 1, PLTRST),					/* -TBT_PERST */
++	PAD_CFG_GPO(GPP_G4, 0, DEEP),					/* TBT_RTD3_PWR_EN */
++	PAD_CFG_GPO(GPP_G5, 0, DEEP),					/* TBT_FORCE_USB_PWR */
++	PAD_CFG_GPO(GPP_G6, 0, DEEP),					/* -TBT_PERST */
+ 	PAD_CFG_GPI_SCI(GPP_G7, NONE, DEEP, LEVEL, INVERT),		/* -TBT_PCIE_WAKE */
+ };
+ 
+diff --git a/src/mainboard/lenovo/sklkbl_thinkpad/variants/x280/gpio.c b/src/mainboard/lenovo/sklkbl_thinkpad/variants/x280/gpio.c
+index 13c4a5240b..f38734be85 100644
+--- a/src/mainboard/lenovo/sklkbl_thinkpad/variants/x280/gpio.c
++++ b/src/mainboard/lenovo/sklkbl_thinkpad/variants/x280/gpio.c
+@@ -82,7 +82,7 @@ static const struct pad_config gpio_table[] = {
+ 	PAD_NC(GPP_C18, NONE),
+ 	PAD_NC(GPP_C19, NONE),
+ 	PAD_NC(GPP_C20, NONE),
+-	PAD_CFG_GPO(GPP_C21, 1, PLTRST),				/* TBT_FORCE_PWR */
++	PAD_CFG_GPO(GPP_C21, 0, DEEP),					/* TBT_FORCE_PWR */
+ 	PAD_CFG_GPI_SCI(GPP_C22, NONE, DEEP, EDGE_SINGLE, INVERT),	/* -EC_SCI */
+ 	PAD_CFG_GPI_SCI(GPP_C23, NONE, DEEP, EDGE_SINGLE, INVERT),	/* -EC_WAKE */
+ 
+@@ -187,10 +187,10 @@ static const struct pad_config gpio_table[] = {
+ 	PAD_NC(GPP_G1, NONE),
+ 	PAD_NC(GPP_G2, NONE),
+ 	PAD_NC(GPP_G3, NONE),
+-	PAD_CFG_GPO(GPP_G4, 1, PLTRST),					/* TBT_RTD3_PWR_EN */
+-	PAD_CFG_GPO(GPP_G5, 1, PLTRST),					/* TBT_FORCE_USB_PWR */
+-	PAD_CFG_GPO(GPP_G6, 1, PLTRST),					/* -TBT_PERST */
+-	PAD_CFG_GPI_SCI(GPP_G7, NONE, DEEP, LEVEL, INVERT),		/* -TBT_PCIE_WAKE */
++	PAD_CFG_GPO(GPP_G4, 0, DEEP),                                   /* TBT_RTD3_PWR_EN */
++	PAD_CFG_GPO(GPP_G5, 0, DEEP),                                   /* TBT_FORCE_USB_PWR */
++	PAD_CFG_GPO(GPP_G6, 0, DEEP),                                   /* -TBT_PERST */
++	PAD_CFG_GPI_SCI(GPP_G7, NONE, DEEP, LEVEL, INVERT),             /* -TBT_PCIE_WAKE */
+ 
+ };
+ 
+-- 
+2.47.3
+
