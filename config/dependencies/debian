@@ -17,3 +17,5 @@ unifont unifont-bin unzip uuid-dev wget xfonts-unifont zlib1g-dev \
 make genisoimage mtools libx86-1 libx86-dev autoconf-archive imagemagick \
 gcc-multilib g++-multilib libc6-dev-i386 \
 "
+
+pkg_notice="Delete mipsel/arm-eabi gcc/binutils and so on in apt, to fix conflict with e.g. gcc-multilib and libc6-dev-i386. Build mipsel gcc from source instead. arm-eabi not needed, we build rk3399 chromebooks using crossgcc anyway, u-boot included."
