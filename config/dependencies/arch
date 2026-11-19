@@ -12,4 +12,4 @@ sharutils subversion swig texinfo ttf-dejavu unarchiver unzip wget xz zlib-ng-co
 lib32-glibc lib32-gcc-libs multilib-devel \
 "
 
-aur_notice="bdf-unifont pcf-unifont psf-unifont mipsel-linux-gnu-binutils mipsel-linux-gnu-gcc"
+pkg_notice="You need AUR packages: bdf-unifont pcf-unifont psf-unifont mipsel-linux-gnu-binutils mipsel-linux-gnu-gcc"

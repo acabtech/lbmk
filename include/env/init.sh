@@ -8,7 +8,7 @@
 projectname="libreboot"
 projectsite="https://libreboot.org/"
 
-aur_notice=""
+pkg_notice=""
 basetmp=""
 board=""
 checkvarschk=""
@@ -84,10 +84,13 @@ xbmkpkg()
 		printf "%s\n" "$pkg_use" >> "$pkg_use_file"
 	fi
 
+	[ -n "$pkg_notice" ] && \
+		printf "PLEASE READ: %s\n" "$pkg_notice" 1>&2; :
+
 	x_ $pkg_add $pkglist
 
-	[ -n "$aur_notice" ] && \
-		printf "You need AUR packages: %s\n" "$aur_notice" 1>&2; :
+	[ -n "$pkg_notice" ] && \
+		printf "%s\n" "$pkg_notice" 1>&2; :
 }
 
 get_ver()
