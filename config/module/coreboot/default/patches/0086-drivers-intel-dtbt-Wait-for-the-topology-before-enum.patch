@@ -1,0 +1,67 @@
+From c067e9f97b799686e50aa61214f28e8b6a96a47b Mon Sep 17 00:00:00 2001
+From: Sophiel Zhou <sophiel@zzy040330.moe>
+Date: Sat, 19 Sep 2026 16:37:44 +0800
+Subject: [PATCH 1/3] drivers/intel/dtbt: Wait for the topology before
+ enumerating it
+
+Boot_On only permits the controller to start connecting attached
+devices, it does not wait for that to finish. dtbt_enable() returns
+straight into PCI enumeration, so on a board with a Thunderbolt dock
+attached at power-on the bus scan races the controller building the PCIe
+tunnels. On a ThinkPad T480 with an Alpine Ridge TB3 dock that shows up
+as a device answering its vendor ID and then going away again a few
+config reads later:
+
+  PCI: 00:1f:00.0 [1b73/1100] enabled
+  ...
+  PCI: 00:1f:00.0 register 10(ffffffff), read-only ignoring it
+  <hang>
+
+The last read never gets a completion and the boot stops dead.
+
+Connect_Topology (Table 37, command 31) is acknowledged only once the
+controller has connected the topology, so sending it after Boot_On and
+waiting for the Done bit is what makes the tunnel safe to walk. This is
+also what Intel's reference firmware does before it enumerates.
+
+Change-Id: Ie2109d041915373b75ef0e6cc980f3cd0f6cb63e
+Signed-off-by: Sophiel Zhou <sophiel@zzy040330.moe>
+Reviewed-on: https://review.coreboot.org/c/coreboot/+/95609
+Reviewed-by: Patrick Rudolph <patrick.rudolph@9elements.com>
+Tested-by: build bot (Jenkins) <no-reply@coreboot.org>
+---
+ src/drivers/intel/dtbt/dtbt.c | 5 +++++
+ src/drivers/intel/dtbt/dtbt.h | 3 +++
+ 2 files changed, 8 insertions(+)
+
+diff --git a/src/drivers/intel/dtbt/dtbt.c b/src/drivers/intel/dtbt/dtbt.c
+index f4837a4769..62e990e68c 100644
+--- a/src/drivers/intel/dtbt/dtbt.c
++++ b/src/drivers/intel/dtbt/dtbt.c
+@@ -218,6 +218,11 @@ static void dtbt_enable(struct device *dev)
+ 		} else {
+ 			printk(BIOS_ERR, "dTBT BOOT_ON failed, skipping USB_ON\n");
+ 		}
++
++		printk(BIOS_DEBUG, "dTBT connect topology\n");
++		if (!dtbt_cmd(dev, PCIE2TBT_CONNECT_TOPOLOGY, 0,
++			      CONNECT_TOPOLOGY_TIMEOUT_MS))
++			printk(BIOS_ERR, "dTBT Connect_Topology failed\n");
+ 	}
+ }
+ 
+diff --git a/src/drivers/intel/dtbt/dtbt.h b/src/drivers/intel/dtbt/dtbt.h
+index 3d2823536d..cfa4f68577 100644
+--- a/src/drivers/intel/dtbt/dtbt.h
++++ b/src/drivers/intel/dtbt/dtbt.h
+@@ -85,4 +85,7 @@
+ // Timeout for controller to ack GO2SX/GO2SX_NO_WAKE mailbox command.
+ #define GO2SX_TIMEOUT_MS		600
+ 
++// Timeout for Connect_Topology.
++#define CONNECT_TOPOLOGY_TIMEOUT_MS	10000
++
+ #endif /* _DRIVERS_INTEL_DTBT_H_ */
+-- 
+2.47.3
+
