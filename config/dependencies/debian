@@ -15,7 +15,7 @@ perl pkg-config python3 python3-distutils-extra python3-pkg-resources python3-py
 python3-pyelftools python3-setuptools python-is-python3 sharutils swig unar \
 unifont unifont-bin unzip uuid-dev wget xfonts-unifont zlib1g-dev \
 make genisoimage mtools libx86-1 libx86-dev autoconf-archive imagemagick \
-gcc-multilib g++-multilib libc6-dev-i386 \
+gcc-multilib g++-multilib libc6-dev-i386 gcc-arm-none-eabi \
 "
 
-pkg_notice="Delete mipsel/arm-eabi gcc/binutils and so on in apt, to fix conflict with e.g. gcc-multilib and libc6-dev-i386. Build mipsel gcc from source instead. arm-eabi not needed, we build rk3399 chromebooks using crossgcc anyway, u-boot included."
+pkg_notice="Delete mipsel/arm-eabi *linux* gcc/binutils and so on in apt, to fix conflict with e.g. gcc-multilib and libc6-dev-i386. Build mipsel gcc from source instead. arm-eabi not needed, we build rk3399 chromebooks using crossgcc anyway, u-boot included. The 'gcc-arm-none-eabi' package was added to dependencies instead of the linux target. gcc-arm-none-eabi needed for stm32-verprog and pico-serprog."
