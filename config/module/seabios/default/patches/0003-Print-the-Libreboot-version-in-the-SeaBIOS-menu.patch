@@ -17,7 +17,7 @@ index 538b316d..e02bf3d2 100644
  
      // Write to screen.
 -    printf("SeaBIOS (version %s)\n", VERSION);
-+    printf("Libreboot 26.11rev3 Rubber Duck (SeaBIOS): https://libreboot.org/\n");
++    printf("Libreboot 26.11rev4 Rubber Duck (SeaBIOS): https://libreboot.org/\n");
      display_uuid();
  }
  

@@ -18,7 +18,7 @@ index 67a49621b3..813e5ab23b 100644
  
 -      // Allocate buffer: " FW: " (5) + version + " " (1) + date + null
 -      BufferSize = (5 + StrLen (FwVersion) + 1 + StrLen (FwDate) + 1) * sizeof (CHAR16);
-+      // Allocate buffer: " Libreboot 26.11rev3 Rubber Duck - https://libreboot.org/" + null
++      // Allocate buffer: " Libreboot 26.11rev4 Rubber Duck - https://libreboot.org/" + null
 +      BufferSize = 58 * sizeof (CHAR16);
        TmpBuffer  = AllocateZeroPool (BufferSize);
  
@@ -26,7 +26,7 @@ index 67a49621b3..813e5ab23b 100644
 -      StrCatS (TmpBuffer, BufferSize / sizeof (CHAR16), FwVersion);
 -      StrCatS (TmpBuffer, BufferSize / sizeof (CHAR16), L" ");
 -      StrCatS (TmpBuffer, BufferSize / sizeof (CHAR16), FwDate);
-+      StrCatS (TmpBuffer, BufferSize / sizeof (CHAR16), L" Libreboot 26.11rev3 Rubber Duck - https://libreboot.org/");
++      StrCatS (TmpBuffer, BufferSize / sizeof (CHAR16), L" Libreboot 26.11rev4 Rubber Duck - https://libreboot.org/");
  
        HiiSetString (gFrontPagePrivate.HiiHandle, STRING_TOKEN (STR_FRONT_PAGE_BIOS_VERSION), TmpBuffer, NULL);
  
