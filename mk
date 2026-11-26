@@ -79,6 +79,7 @@ x_ xbmk_init "$@"
 . "include/fw/vendor.sh"
 . "include/fw/mrc.sh"
 . "include/fw/inject.sh"
+. "include/fw/serprog.sh"
 . "include/fw/rom.sh"
 . "include/fw/edk2_fs.sh"
 
