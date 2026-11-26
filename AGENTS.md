@@ -5,6 +5,109 @@ https://libreboot.org/news/clankers.html
 % Lhehaa Rhoeow
 % 20 November 2026
 
+Addition on 26 November 2026, to make very clear. A loud and vocal minority
+of quite foolish people on the internet were able to exploit the fact that
+this wasn't made clear. This article has therefore been extended heavily, adding
+in this first section an unambigious political statement that should leave
+absolutely no room for doubt what my intentions are, as they were also my
+intentions (albeit poorly communicated) in the original article.
+
+We will begin:
+
+**Libreboot is against AI, and will do everything in its power to resist AI.
+AI in its implementation is extremely unethical, economically and environmentally
+damaging, deskills human beings and literally reduces their IQ at an industrial
+scale unprecedented in history (even the television can't match it), and I
+do not want it. I will do everything feasible to avoid it.**
+
+Libreboot's main gimmick is *lbmk*, the source-based package manager that
+downloads, patches and builds upstream sources to provide firmware images;
+with this, releases are built. That build system, lbmk, does not contain
+any AI slop whatsoever, nor will it. As Libreboot's permanently benevolent
+dictator for life, I will absolutely ensure this. I write most of the lbmk
+code myself, and I don't need no clanker to help me write GNU BASH scripts.
+Yes GNU BASH, because recent releases build EDK2 sources and EDK2's build
+system requires BASH, so I use BASH now instead of posix sh.
+
+Yes, that's what Libreboot is, a source-based coreboot distribution. Binary
+artifacts are also provided in the form of release tarballs, but the entire
+design is source-based. It is to coreboot what a distribution is to GNU and
+Linux. It is a *free UEFI firmware distribution based on coreboot*. As such,
+the actual files worked on in a Libreboot context are scripts and configs
+that handle various upstream sources; work is also done upstream where
+desired, if work is needed on an upstream project, or a patch is added
+downstream in Libreboot to the given project.
+
+Libreboot then has other repos e.g. lbwww (website files) and others. Ditto
+here too, no AI whatsoever (as far as I know - notwithstanding contributors
+who never marked as such). A lot more of lbwww is contributor-driven. I can
+say reliably though that I've never used AI here.
+
+To be clear: I do not use AI at all, myself, in the development of Libreboot.
+I simply do not need it. I have over twenty years of experiencing touching
+computers, having studied computer science for fun since I was 14 years old.
+
+This page never made that clear, when published, **and some [very special
+people](https://mas.to/@libreleah/117667253711920298) were able to exploit
+that fact dishonestly**. That stickied post on my Mastodon
+page, and this link to it in this article are both implemented quite
+intentionally. Such people may have thought that Libreboot is suddenly
+jumping on the AI bandwagon. It is not.
+
+Yes, how nice. The rest of this article though, covers mainly the upstream
+projects that Libreboot uses. At the time of this article, Libreboot's build
+system (lbmk) is about 3000 lines of GNU BASH scripts. It then makes use of
+configuration files that point to upstream projects, directories of patches
+for these projects, and things like exact Git revisions, submodules, revisions
+of submodules, patches for submodules... it's basically similar to how Gentoo
+portage or a BSD ports system works.
+
+I once again want to be clear, so let me summarise that: Libreboot is 3000
+lines of BASH. That's what it is. A package manager written in BASH, for
+building firmware images. It is an extremely [well-designed](../docs/maintain)
+package manager written in BASH shell scripts.
+
+The issue for Libreboot is precisely those upstream projects that it imports
+for use in releases, such as coreboot and EDK2 sources. Many of these projects
+are less strict about AI, so this policy page was written to deal with that.
+This policy is currently extremely conservative in that regard, due to the
+sheer scale of the problem. We are talking millions of lines of code.
+Millions. This document - yes, this policy - is honest about the fact that
+most of the existing slop in upstream code has not yet been removed. A desire
+does exist for it to be removed, and blocked where that is sensible. Libreboot
+has little control over these large upstream projects, but efforts will be made.
+
+I plan to aggressively catalogue all of the various slop patches going into
+upstream projects that Libreboot uses. This can be done by scanning Assisted-by
+tags, scannning commit messages and so on - sometimes, certain characters and
+symbols may be in code comments e.g. funny equals signs, maths symbols that
+normal people never use, etc. With this, I can at least then keep track of it,
+and I intend to find likeminded people in each upstream project that can help
+me to remove (where feasible) or rewrite certain patches. The rest of this
+policy pertains only to the scope that is maintainence of Libreboot itself,
+irrespective of upstream; solving upstream slop issues will require working
+with upstreams. Code without an assisted-by tag, where the code was otherwise
+written at superhuman speed will also be detected where possible, and catalogued
+as being suspect for AI use - for example, writing 30,000 lines of code in a
+few days is not possible for most human beings.
+
+It is widely expected that the AI industry is probably going to face an
+economic meltdown at some point, probably in 2027, definitely this decade.
+When that happens it'll be even easier, as I suspect a lot of frivolous AI
+usage will shut down and all these slop commits will plummet. There will
+probably still be people using local models and such, but it'll all become
+much more manageable. The *worst* fact to consider is that, in spite of hype,
+models are actually collapsing as they feed on their own slop, a fact that
+a good friend of mine refers to as the *AI photocopier effect* I hope AI dies.
+
+Now, the article, as originally published and currently unaltered (except
+the addition of the "AI is dumb" header, to rub it in further):
+
+AI is dumb, and yet...
+----------------
+
+*The rest of the text from this point on is the original article:*
+
 Think AI makes you super hacker? Think again! (while you still can) - see:
 <https://arxiv.org/abs/2507.09089>
 
