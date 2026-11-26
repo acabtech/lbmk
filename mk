@@ -88,20 +88,20 @@ xbmkcache="$xbmkpwd/cache"
 
 x_ cd "$xbmkpwd"
 
-. "include/lib.sh"
+. "include/lib/mk.sh"
 . "include/env/init.sh"
 x_ xbmk_init "$@"
 
 . "include/env/get.sh"
 
-. "include/fw/vendor.sh"
-. "include/fw/vendor_mrc.sh"
-. "include/fw/inject.sh"
-. "include/fw/rom_serprog.sh"
-. "include/fw/rom_coreboot.sh"
-. "include/fw/edk2_fs.sh"
+. "include/fw/inject/vendor.sh"
+. "include/fw/inject/vendor_mrc.sh"
+. "include/fw/inject/inject.sh"
+. "include/fw/rom/serprog.sh"
+. "include/fw/rom/coreboot.sh"
+. "include/fw/edk2/fs.sh"
 
-. "include/mk/release.sh"
+. "include/lib/release.sh"
 
 _f="${1-}"
 shift 1 2>/dev/null || :
