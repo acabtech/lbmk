@@ -5,6 +5,13 @@
 # Copyright (c) 2020-2026 Leah Rowe <leah@libreboot.org>
 # Copyright (c) 2025 Alper Nebi Yasak <alpernebiyasak@gmail.com>
 
+# Set up the build system environment: variables, tmpfiles and so on.
+# This is what mainly controls execution of logic in the build system,
+# with one master/parent instance and N child instances depending on
+# how the build system is re-called; it is called recursively, and
+# initialisation is handled here every time, including child instances.
+#
+
 projectname="libreboot"
 projectsite="https://libreboot.org/"
 

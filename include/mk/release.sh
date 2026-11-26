@@ -2,6 +2,13 @@
 
 # Copyright (c) 2023-2026 Leah Rowe <leah@libreboot.org>
 
+# This file contains logic for building full releases, coordinating
+# all other logic from the rest of the best system. Shim logic here.
+
+# Usage (src and roms): ./mk release
+# To get just src: ./mk release src
+#
+
 reldest=""
 reldir=""
 rsrc=""

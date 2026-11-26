@@ -6,6 +6,19 @@
 # Copyright (c) 2022-2023 Alper Nebi Yasak <alpernebiyasak@gmail.com>
 # Copyright (c) 2023-2024 Riku Viitanen <riku.viitanen@protonmail.com>
 
+# Build full coreboot images.
+
+# Actual images, without payloads, are build using the generalised
+# logic in "mk" - this file, rom_coreboot.sh, merely glues everything
+# together as payloads are handled in mk via build_depend, and then
+# the logic here assembles no-payload coreboot images, adding payloads
+# and then copying them. Building of EDK2 also not handled there, as
+# that is a generic coreboot dummy build, extracted and inserted per-target.
+
+# This file inserts EDK2 into coreboot images, ditto SeaBIOS and U-Boot. It
+# also handles things like tarball creation, image padding and so on.
+#
+
 # translate old names (shim)
 coreboot_build_target()
 {

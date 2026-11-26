@@ -4,6 +4,11 @@
 # Copyright (c) 2022 Ferass El Hafidi <vitali64pmemail@protonmail.com>
 # Copyright (c) 2023-2026 Leah Rowe <leah@libreboot.org>
 
+# We scrub vendor code in releases, to mitigate copyright liability.
+# Vendor firmware handled via download at build time, via this file.
+# It is inserted at build time and scrubbed on releases; this logic
+# is re-used for re-insertion of such firmware on release images.
+
 # These are variables and functions, extending the functionality of
 # inject.sh, to be used with lbmk; they are kept separate here, so that
 # the main inject.sh can be as similar as possible between lbmk and cbmk,
@@ -12,6 +17,7 @@
 # When reading this file, you should imagine that it is part of inject.sh,
 # with inject.sh concatenated onto vendor.sh; they are inexorably intertwined.
 # The main "mk" script sources vendor.sh first, and then inject.sh, in lbmk.
+#
 
 x_ chkvar "$xbmkpwd" xbmkpwd
 

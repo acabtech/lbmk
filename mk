@@ -10,6 +10,24 @@
 # shebang set back to bash (previously sh) because edksetup.sh needs it.
 # in practise, most of the build system still mostly only uses POSIX features.
 
+# Source-based package manager for building firmware images and releases.
+
+# This file contains the main centralised logic by which builds are conducted.
+# Logic is generalised across all upstream projects, which all have very
+# different build systems; the design here is "build system that runs other
+# build systems* - individual "helpers" can be defined per project, pointing
+# to a function that extends base functionality. Native support provided here
+# for e.g. Kconfig, Autoconf and CMake build systems. Individual projects do
+# not provide their own core build logic, instead only providing mkhelper
+# extensions on top of base logic.
+
+# All logic must be coordinated on this design. This way, locking can be
+# done effectively to reduce the chance of race conditions if multiple parent
+# instances are attempted; the logic here basically implements a source-based
+# package manager that downloads, patches and builds upstream source projects
+# according to generalised rules. It is similar conceptually to e.g. portage.
+#
+
 set -u -e
 
 export LC_ALL="C.UTF-8"
@@ -77,7 +95,7 @@ x_ xbmk_init "$@"
 . "include/env/get.sh"
 
 . "include/fw/vendor.sh"
-. "include/fw/mrc.sh"
+. "include/fw/vendor_mrc.sh"
 . "include/fw/inject.sh"
 . "include/fw/rom_serprog.sh"
 . "include/fw/rom_coreboot.sh"

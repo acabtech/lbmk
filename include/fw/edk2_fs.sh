@@ -2,34 +2,18 @@
 
 # Copyright (c) 2026 Leah Rowe <leah@libreboot.org>
 
-# Build filesystem drivers for EDK2, from source.
-
-# We do not use MrChromebox EDK2's bundled filesystem drivers.
-# We build our own, to have complete control over the source code.
-# MrChromebox bundles them pre-compiled, with source code revisions
-# specified, but we still can't know reliably which EDK2 tree was
-# used or how exactly they were compiled. These drivers are built
-# using Pete Batard's modifications of GRUB and ntfs-3g drivers.
-
-# MrChromebox also uses these sources. The build logic in this
-# file is an analog of what MrChromebox likely did for his builds.
+# Build filesystem drivers for EDK2, from source. Uses Pete Batard's
+# EfiFs(GRUB fs driver ports) and ntfs-3g projects. Replaces pre-built
+# images otherwise provided in MrChromebox EDK2 upstream.
 
 # Check files in:
 # config/module/edk2_fs_drivers
 # config/submodule/edk2_fs_drivers
 # config/data/edk2_fs_drivers
 
-# We replace FS driver builds in MrChromeBox EDK2, at:
-# FSDrivers/
-# See: modifications to coreboot edk2 Makefiles
-
-# An mkhelper runs build_edk2_fs_drivers and we place Pete's
-# code into EDK2 as submodules. We then use the builds in EDK2,
-# replacing MrChromebox's own builds inside his EDK2 payload.
-# This allows us to add whatever drivers we want in builds.
-
 # Please note: expected to build on an x86_64 host (gcc-linux).
 # Multilib toolchain required for IA32 driver builds.
+#
 
 # mkhelper for: config/module/edk2_fs_drivers
 build_edk2_fs_drivers()

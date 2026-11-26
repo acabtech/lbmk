@@ -4,6 +4,10 @@
 # Copyright (c) 2022 Ferass El Hafidi <vitali64pmemail@protonmail.com>
 # Copyright (c) 2023-2026 Leah Rowe <leah@libreboot.org>
 
+# Inject GbE NVM images in Intel IFD-based coreboot images.
+# Coupled with this is also vendor.sh, for inserting vendor code.
+#
+
 cbcfgsdir="config/module/coreboot"
 tmpromdel="$xbmkcache/DO_NOT_FLASH"
 nvmutil="util/nvmutil/nvmutil"

@@ -1,8 +1,13 @@
 # SPDX-License-Identifier: GPL-2.0-only
 
+# Used with vendor.sh for inserting Intel MRC code on Haswell and Broadwell.
+# The Haswell MRC is only used on boards where ECC support is needed, but
+# upstream has native ECC support now so this will later only do Broadwell.
+
 # Logic based on util/chromeos/crosfirmware.sh in coreboot cfc26ce278.
 # Modifications in this version are Copyright 2021,2023-2025 Leah Rowe.
 # Original copyright detailed in repo: https://review.coreboot.org/coreboot/
+#
 
 MRC_board=""
 MRC_hash=""

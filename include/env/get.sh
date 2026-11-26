@@ -3,6 +3,13 @@
 # Copyright (c) 2020-2021,2023-2026 Leah Rowe <leah@libreboot.org>
 # Copyright (c) 2022 Caleb La Grange <thonkpeasant@protonmail.com>
 
+# This file handles the building of git repositories, including submodules
+# which we replicate instead of using Git's own submodules feature.
+
+# This logic is also used to download individual files, which can be
+# used as "subfiles" in projects - also used for vendor logic.
+#
+
 url=""
 bkup_url=""
 fetch_depend=""

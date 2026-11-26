@@ -3,6 +3,10 @@
 # Copyright (c) 2023-2026 Leah Rowe <leah@libreboot.org>
 # Copyright (c) 2023-2024 Riku Viitanen <riku.viitanen@protonmail.com>
 
+# Build serprog images: stm32-vserprog and pico-serprog. These are
+# used to create cheap NOR flash programmers for image flashing.
+#
+
 buildser()
 {
 	x_ chkvar "$serdir" serdir
