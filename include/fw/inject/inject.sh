@@ -5,7 +5,7 @@
 # Copyright (c) 2023-2026 Leah Rowe <leah@libreboot.org>
 
 # Inject GbE NVM images in Intel IFD-based coreboot images.
-# Coupled with this is also vendor.sh, for inserting vendor code.
+# Extra logic provided in vendor.sh, coupled here via setvfile.
 #
 
 cbcfgsdir="config/module/coreboot"

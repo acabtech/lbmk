@@ -11,21 +11,14 @@
 # in practise, most of the build system still mostly only uses POSIX features.
 
 # Source-based package manager for building firmware images and releases.
+# Generalised logic with support for Kconfig, Autoconf and CMake build
+# systems; specific projects define plugin logic via "mkhelpers" which
+# define functions to execute pre-config, pre-make, post-make and so on.
+# It is similar conceptually to what you'd find in a BSD ports system.
 
-# This file contains the main centralised logic by which builds are conducted.
-# Logic is generalised across all upstream projects, which all have very
-# different build systems; the design here is "build system that runs other
-# build systems* - individual "helpers" can be defined per project, pointing
-# to a function that extends base functionality. Native support provided here
-# for e.g. Kconfig, Autoconf and CMake build systems. Individual projects do
-# not provide their own core build logic, instead only providing mkhelper
-# extensions on top of base logic.
-
-# All logic must be coordinated on this design. This way, locking can be
-# done effectively to reduce the chance of race conditions if multiple parent
-# instances are attempted; the logic here basically implements a source-based
-# package manager that downloads, patches and builds upstream source projects
-# according to generalised rules. It is similar conceptually to e.g. portage.
+# All projects are built using this file. It builds absolutely everything.
+# This logic implements what is essentially a source-based package manager,
+# analogous to something like Gentoo's portage build system, or BSD ports.
 #
 
 set -u -e

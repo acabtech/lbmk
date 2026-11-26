@@ -6,18 +6,21 @@
 # Copyright (c) 2022-2023 Alper Nebi Yasak <alpernebiyasak@gmail.com>
 # Copyright (c) 2023-2024 Riku Viitanen <riku.viitanen@protonmail.com>
 
-# Build full coreboot images.
+# Assemble full coreboot images, post-build (glue together with payloads).
+# Actual build logic is handled via generalised rules in "mk", and we use
+# functions in *this* file as defined by mkhelper config. This also applies
+# to the payloads inserted here, handled via build_depend on coreboot.
 
-# Actual images, without payloads, are build using the generalised
-# logic in "mk" - this file, rom_coreboot.sh, merely glues everything
-# together as payloads are handled in mk via build_depend, and then
-# the logic here assembles no-payload coreboot images, adding payloads
-# and then copying them. Building of EDK2 also not handled there, as
-# that is a generic coreboot dummy build, extracted and inserted per-target.
-
-# This file inserts EDK2 into coreboot images, ditto SeaBIOS and U-Boot. It
-# also handles things like tarball creation, image padding and so on.
+# Pure shim logic basically. This file is the magic glue.
 #
+
+# mkhelper: uboot cook_config TODO: move
+#
+cook_uboot_config()
+{
+	# u-boot uses defconfigs now in lbmk
+	x_ make -C "$srcdir" olddefconfig
+}
 
 # translate old names (shim)
 coreboot_build_target()
@@ -25,6 +28,7 @@ coreboot_build_target()
 	x_ coreboot_target_translate "$target"
 }
 
+# mkhelper: coreboot preconfig
 corebootpreconfig()
 {
 	[ "$XBMK_RELEASE" = "y" ] && [ "$release" = "n" ] && \
@@ -34,6 +38,7 @@ corebootpreconfig()
 	check_coreboot_util ifdtool
 }
 
+# mkhelper: coreboot premake
 corebootpremake()
 {
 	[ "$XBMK_RELEASE" = "y" ] && [ "$release" = "n" ] && \
@@ -48,6 +53,7 @@ corebootpremake()
 		x_ "$mk" download "$target"; :
 }
 
+# mkhelper: coreboot cook_config
 cook_coreboot_config()
 {
 	x_ chkvar "$srcdir" srcdir
@@ -59,24 +65,15 @@ cook_coreboot_config()
 	    >> "$srcdir/$cfgname" || \
 	    err "can't write to coreboot config" cook_coreboot_config "$@"
 
-	add_legacy_efi_payloads
+	enable_legacy_efi_payloads
 
 	x_ make -C "$srcdir" olddefconfig
 }
 
 # xbmk no longer builds these. users may supply them.
 #
-add_legacy_efi_payloads()
+enable_legacy_efi_payloads()
 {
-	# these coreboot defconfig options will still
-	# not apply if EDK2 is not enabled. see, in coreboot:
-	# payloads/external/edk2/Kconfig
-
-	# this design allows specific boards to override
-	# it, by adding a corresponding disablement rule
-	# when building edk2, in its own Kconfig file,
-	# or it can be done in site-local
-
 	# MemTest86+ EFI payload
 	if [ -f "efi/mt86plus.efi" ]; then
 		x_ cp "efi/mt86plus.efi" "$srcdir/mt86plus.efi"
@@ -133,24 +130,26 @@ check_coreboot_util()
 		x_ cp "$utilsrcdir/rmodtool" "$utilelfdir"; :
 }
 
+# mkhelper: coreboot mkhelper
 coreboot_pad_one_byte()
 {
 	[ "$XBMK_RELEASE" = "y" ] && [ "$release" = "n" ] && \
 		return 0
 
+	# prevent flashing an image due to padding because a full
+	# one will be created late with payloads added
+	#
 	$if_not_skip_build pad_one_byte "$srcdir/build/coreboot.rom"
 }
 
-cook_uboot_config()
-{
-	# u-boot uses defconfigs now in lbmk
-	x_ make -C "$srcdir" olddefconfig
-}
-
+# mkhelper: coreboot postmake
 mkcorebootbin()
 {
 	[ "$XBMK_RELEASE" = "y" ] && [ "$release" = "n" ] && \
 		return 0
+
+	# here we actually add payloads to coreboot images
+	#
 
 	x_ chkvar "$defscan" defscan
 
@@ -245,6 +244,9 @@ mkcorebootbin_real()
 
 mk_coreboot_with()
 {
+	# add actual payload to coreboot image
+	#
+
 	add_$1 || return 0
 
 	prep_tmprom
@@ -253,6 +255,10 @@ mk_coreboot_with()
 
 prep_tmprom()
 {
+	# each coreboot image gets a specific payload.
+	# we copy back the one without payloads, after
+	#
+
 	x_ cp "$elfrom" "$tmprom"
 	unpad_one_byte "$tmprom"
 
@@ -261,7 +267,7 @@ prep_tmprom()
 }
 
 # options for cbfs backend (as opposed to nvram/smmstore):
-
+#
 add_cbfs_option()
 {
 	op_name="$(printf "%s\n" "$1" | awk '{print $1}')"
@@ -277,6 +283,9 @@ add_cbfs_option()
 	x_ "$cbfstool" "$tmprom" add-int -i "$op_arg" -n "option/$op_name"
 }
 
+# check dummy coreboot targets e.g. coreboot/edk2_chromebook
+# to know how they're build. see also: edk2_fs_drivers/default
+#
 add_edk2()
 {
 	# allowed modes for edk2: libgfxinit_corebootfb, fspgop, normal

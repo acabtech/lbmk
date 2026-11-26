@@ -7,12 +7,12 @@
 # We scrub vendor code in releases, to mitigate copyright liability.
 # Vendor firmware handled via download at build time, via this file.
 # It is inserted at build time and scrubbed on releases; this logic
-# is re-used for re-insertion of such firmware on release images.
+# is re-used for re-insertion of such firmware on release images too.
 
 # These are variables and functions, extending the functionality of
 # inject.sh, to be used with lbmk; they are kept separate here, so that
-# the main inject.sh can be as similar as possible between lbmk and cbmk,
-# so that cherry-picking lbmk patches into cbmk yields fewer merge conflicts.
+# the main inject.sh can be as similar as possible between lbmk and rbmk,
+# so that cherry-picking lbmk patches into rbmk yields fewer merge conflicts.
 
 # When reading this file, you should imagine that it is part of inject.sh,
 # with inject.sh concatenated onto vendor.sh; they are inexorably intertwined.
@@ -29,12 +29,12 @@ bsdunzip="$xbmkpwd/elf/libarchive/default/default/noconfig/bsdunzip"
 appdir="vendorfiles/app"
 vfix="DO_NOT_FLASH_YET._FIRST,_INJECT_FILES_VIA_INSTRUCTIONS_ON_LIBREBOOT.ORG_"
 
-# lbmk-specific extension to the "checkvars" variable (not suitable for cbmk)
+# lbmk-specific extension to the "checkvars" variable (not suitable for rbmk)
 checkvarschk="CONFIG_INCLUDE_SMSC_SCH5545_EC_FW CONFIG_HAVE_MRC \
     CONFIG_HAVE_ME_BIN CONFIG_LENOVO_TBFW_BIN CONFIG_FSP_M_FILE \
     CONFIG_FSP_S_FILE CONFIG_KBC1126_FW1 CONFIG_KBC1126_FW2"
 
-# lbmk-specific extensions to the "checkvars" variable (not suitable for cbmk)
+# lbmk-specific extensions to the "checkvars" variable (not suitable for rbmk)
 checkvarsxbmk="CONFIG_ME_BIN_PATH CONFIG_SMSC_SCH5545_EC_FW_FILE \
     CONFIG_FSP_FULL_FD CONFIG_KBC1126_FW1_OFFSET CONFIG_KBC1126_FW2_OFFSET \
     CONFIG_FSP_USE_REPO CONFIG_FSP_S_CBFS CONFIG_HAVE_REFCODE_BLOB \

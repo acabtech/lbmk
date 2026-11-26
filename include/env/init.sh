@@ -11,6 +11,9 @@
 # how the build system is re-called; it is called recursively, and
 # initialisation is handled here every time, including child instances.
 #
+# Actual build logic handled in mk; this file handles core pre-initialisation
+# readying the build system so that the main logic can run as it should.
+#
 
 projectname="libreboot"
 projectsite="https://libreboot.org/"
