@@ -453,9 +453,10 @@ class clean_ftpr:
                     chunk_end = removable_chunk[1] - ORIG_FTPR_OFFSET
                     self.clear_ftpr_data(chunk_start, chunk_end)
 
-            end_addr = max(
-                end_addr, max(unremovable_huff_chunks, key=lambda x: x[1])[1]
-            )
+            if unremovable_huff_chunks:
+                end_addr = max(
+                    end_addr, max(unremovable_huff_chunks, key=lambda x: x[1])[1]
+                )
             end_addr -= ORIG_FTPR_OFFSET
 
         return end_addr
