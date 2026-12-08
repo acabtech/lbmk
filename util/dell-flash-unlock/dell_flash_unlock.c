@@ -189,7 +189,7 @@ wait_ec(void)
 int
 check_bios_write_en(void)
 {
-	uint8_t bios_cntl = pci_read_32(LPC_DEV, 0xdc) & 0xff;
+	uint32_t bios_cntl = pci_read_32(LPC_DEV, 0xdc);
 	/* Bit 5 = SMM BIOS Write Protect Disable (SMM_BWP)
 	 * Bit 1 = BIOS Lock Enable (BLE)
 	 * If both are 0, then there's no write protection */

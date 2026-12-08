@@ -310,8 +310,8 @@ edk2path()
 	# multiple edk2 payloads all under coreboot/chromebook
 
 	edk2dir="elf/coreboot/default"
-	[ "$payload_edk2" != "edk2_chromebook" ] && \
-	[ "$payload_edk2" != "edk2_chromebook_nohpet" ] && \
+	{ [ "$payload_edk2" = "edk2_chromebook" ] || \
+	  [ "$payload_edk2" = "edk2_chromebook_nohpet" ]; } && \
 		edk2dir="elf/coreboot/chromebook"
 
 	printf "%s/%s/libgfxinit_corebootfb/UEFIPAYLOAD.fd\n" \

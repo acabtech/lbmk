@@ -559,7 +559,7 @@ swap(int partnum)
 	uint8_t *n = (uint8_t *) gbe[partnum];
 	int e = 1;
 
-	for (w = NVM_SIZE * ((uint8_t *) &e)[0], x = 1; w < NVM_SIZE;
+	for (w = (size_t) nf * ((uint8_t *) &e)[0], x = 1; w < (size_t) nf;
 	    w += 2, x += 2) {
 		n[w] ^= n[x];
 		n[x] ^= n[w];
