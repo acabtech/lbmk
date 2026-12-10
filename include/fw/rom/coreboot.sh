@@ -206,7 +206,7 @@ mkcorebootbin_real()
 		[ "$testpayload" = "CONFIG_PAYLOAD_NONE=y" ] && \
 			payload_none="y"; :
 	done < "$buildcfg" || \
-	    err "can't read config (edk2) '$buildfcg'" mkcorebootbin_real "$@"
+	    err "can't read config (edk2) '$buildcfg'" mkcorebootbin_real "$@"
 
 	[ "$tree" = "chromebook" ] && \
 		edk2_inserted="y"; :

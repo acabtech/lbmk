@@ -45,3 +45,5 @@
 /xbmkpath/
 /xbmkwd/
 /efi/
+__pycache__/
+*.py[cod]
