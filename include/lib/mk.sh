@@ -80,8 +80,24 @@ mktarball()
 	[ "${2%/*}" != "$2" ] && \
 		x_ mkdir -p "${2%/*}"
 
-	x_ tar -c "$1" | xz -T$XBMK_THREADS -9e > "$2" || \
-	    err "can't make tarball '$1'" "mktarball" "$@"
+	# tar and xz are run separately, each error-checked, because
+	# a pipeline's exit status is that of the last command; xz
+	# would otherwise mask a tar failure, yielding a corrupt tarball
+	#
+	xtardir="${2%/*}"
+	[ "$xtardir" = "$2" ] && xtardir="."
+
+	xtar="$(mktemp "$xtardir/tarball.XXXXXX" || \
+	    err "mktemp mktarball")" || \
+	    err "can't make tmpfile" "mktarball" "$@"
+
+	x_ tar -c "$1" -f "$xtar" || \
+	    err "can't make tar archive '$1'" "mktarball" "$@"
+
+	x_ xz -T$XBMK_THREADS -9e -c "$xtar" > "$2" || \
+	    err "can't compress tarball '$2'" "mktarball" "$@"
+
+	x_ rm -f "$xtar"
 }
 
 e()
@@ -147,8 +163,14 @@ fx_()
 
 	shift 1
 
-	"$@" 2>/dev/null | sort 1>"$xfile" 2>/dev/null || \
+	# producer stderr must not be discarded, and pipefail must be
+	# used, because sort's exit status would otherwise hide a
+	# producer failure, causing dx_ to process a partial list
+	#
+	set -o pipefail
+	"$@" | sort 1>"$xfile" 2>/dev/null || \
 	    err "can't sort to '$xfile'" "fx_" "$xcmd" "$@"
+	set +o pipefail
 
 	dx_ "$xcmd" "$xfile" || :
 	x_ rm -f "$xfile"

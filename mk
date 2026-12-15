@@ -600,9 +600,22 @@ copy_elf_bin()
 
 	dest_cpbin="${dest_dir%/*}"
 	x_ mkdir -p "bin"
-	x_ tar -c "$dest_cpbin" | \
-	    xz -9e > "bin/$relname-$project-${dest_cpbin##*/}.tar.xz" \
-	    || err "can't copy '$dest_cpbin' to bin/" copy_elf "$@"; :
+
+	# tar and xz are run separately, each error-checked, because
+	# a pipeline's exit status is that of the last command; xz
+	# would otherwise mask a tar failure, yielding a corrupt tarball
+	#
+	xtar="$(mktemp "bin/tarball.XXXXXX" || \
+	    err "mktemp copy_elf_bin")" || \
+	    err "can't make tmpfile" "copy_elf_bin" "$@"
+
+	x_ tar -c "$dest_cpbin" -f "$xtar" || \
+	    err "can't archive '$dest_cpbin'" "copy_elf_bin" "$@"
+
+	x_ xz -9e -c "$xtar" > "bin/$relname-$project-${dest_cpbin##*/}.tar.xz" || \
+	    err "can't copy '$dest_cpbin' to bin/" copy_elf "$@"
+
+	x_ rm -f "$xtar"
 }
 
 x_ main "$_f" "$@"
