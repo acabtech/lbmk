@@ -141,6 +141,14 @@ _tcfg=""
 # when saved to e.g. coreboot src. can be overridden by projects
 cfgname_default=".config" # e.g. src/coreboot/default/.config
 
+# label for dx_ (via fx_) when no project is given: run the current
+# flag against every module. the command label must not embed "$mk",
+# because dx_ word-splits it, so use a function instead.
+xmk_runall()
+{
+	x_ "$mk" "$flag" "$1"
+}
+
 main()
 {
 	flags="f:F:b:m:u:s:l:n:d:"
@@ -199,7 +207,7 @@ main()
 
 	[ -z "$flag" ] && err "missing flag ($flags)" "trees" "$@"
 	[ -z "$project" ] && \
-		x_ fx_ "x_ "$mk" $flag" x_ find "config/module" \
+		x_ fx_ xmk_runall x_ find "config/module" \
 		    -mindepth 1 -maxdepth 1 -type d && return 0
 	[ ! -d "config/module/$project" ] && \
 		err "module '$project' not found" main "$flag" "" "$@"
