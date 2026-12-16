@@ -23,7 +23,7 @@
 #define FREQ_DATA_MAX 60
 #define THRESHOLD 500
 
-#define reset_char() ascii = 0, ascii_bit = 7
+#define reset_char() (ascii = 0, ascii_bit = 7, sample_count = 0)
 
 signed short frame[MAX_SAMPLES], pulse[MAX_SAMPLES];
 int ringpos, debug, freq_data, freq_separator, sample_count, ascii_bit = 7;
@@ -58,7 +58,7 @@ void
 handle_audio(void)
 {
 	if (sample_count > (3 * SAMPLES_PER_FRAME))
-		sample_count = reset_char();
+		reset_char();
 	if ((freq_separator <= FREQ_SEP_MIN) || (freq_separator >= FREQ_SEP_MAX)
 	    || (freq_data <= FREQ_DATA_MIN) || (freq_data >= FREQ_DATA_MAX)) {
 		decode_pulse();
