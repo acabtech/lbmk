@@ -231,7 +231,10 @@ main()
 
 	x_ touch "$mkhelpercfg"
 
-	remkdir "${tmpgit%/*}"
+	# do not remkdir "${tmpgit%/*}"; that would wipe $xbtmp, deleting
+	# the python shim in $xbtmp/xbmkpath, which child instances (which
+	# skip initialisation) rely on via PATH. only ensure it exists:
+	x_ mkdir -p "${tmpgit%/*}"
 	x_ touch "$mkhelpercfg"
 
 	[ ! -d "$configdir" ] && err "missing '$configdir'" handle_target "$@"

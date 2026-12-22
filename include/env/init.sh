@@ -376,10 +376,10 @@ pybin()
 git_init()
 {
 	# the git identity check is only needed for: "$mk" -b coreboot [args]
-	[ "${2-}" = "-b" ] && [ "${3-}" = "coreboot" ] && \
+	[ "${1-}" = "-b" ] && [ "${2-}" = "coreboot" ] && \
 	    for gitarg in "user.name" "user.email"; do
 		git config --includes $gitarg 1>/dev/null 2>/dev/null || \
-			err "Run this first: $gitcmd \"your ${gitcmd##*.}\"" \
+			err "Run this first: git config \"your ${gitarg##*.}\"" \
 			    "git_init" "$@"; :
 	done
 
