@@ -593,25 +593,25 @@ if __name__ == "__main__":
     )
 
 
-parser.add_argument("file", help="ME/TXE image or full dump")
-parser.add_argument(
-    "-O",
-    "--output",
-    metavar="output_file",
-    help="save "
-    "save file name other than the default '" + DEFAULT_OUTPUT_FILE_NAME + "'",
-)
+    parser.add_argument("file", help="ME/TXE image or full dump")
+    parser.add_argument(
+        "-O",
+        "--output",
+        metavar="output_file",
+        help="save "
+        "save file name other than the default '" + DEFAULT_OUTPUT_FILE_NAME + "'",
+    )
 
-args = parser.parse_args()
+    args = parser.parse_args()
 
-output_file_name = DEFAULT_OUTPUT_FILE_NAME if not args.output else args.output
+    output_file_name = DEFAULT_OUTPUT_FILE_NAME if not args.output else args.output
 
-# Check if output file exists, ask to overwrite or exit
-if os.path.isfile(output_file_name):
-    input_msg = output_file_name
-    input_msg += " exists.  Do you want to overwrite? [y/N]: "
-    if not str(input(input_msg)).lower().startswith("y"):
-        sys.exit("Not overwriting file.  Exiting.")
+    # Check if output file exists, ask to overwrite or exit
+    if os.path.isfile(output_file_name):
+        input_msg = output_file_name
+        input_msg += " exists.  Do you want to overwrite? [y/N]: "
+        if not str(input(input_msg)).lower().startswith("y"):
+            sys.exit("Not overwriting file.  Exiting.")
 
-generate_me_blob(args.file, output_file_name)
-verify_output(output_file_name)
+    generate_me_blob(args.file, output_file_name)
+    verify_output(output_file_name)
