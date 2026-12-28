@@ -303,10 +303,9 @@ class clean_ftpr:
 
                     print(" Adjusting Huffman start offset...")
                     old_huff_offset = self.unpack_next_int(llut_start + 0x14)
-                    ftpr_offset_diff = MINIFIED_FTPR_OFFSET - ORIG_FTPR_OFFSET
                     self.write_ftpr_data(
                         llut_start + 0x14,
-                        pack("<I", old_huff_offset + ftpr_offset_diff),
+                        pack("<I", old_huff_offset + offset_diff),
                     )
 
                     print(" Adjusting chunks offsets...")
@@ -322,7 +321,7 @@ class clean_ftpr:
                             chunks[i:i_plus_3] = pack(
                                 "<I",
                                 self.unpack_val(chunks[i:i_plus_3] + b"\x00")
-                                + (MINIFIED_FTPR_OFFSET - ORIG_FTPR_OFFSET),
+                                + offset_diff,
                             )[0:3]
                     self.write_ftpr_data(offset, bytes(chunks))
                 else:
@@ -455,9 +454,10 @@ class clean_ftpr:
 
             if unremovable_huff_chunks:
                 end_addr = max(
-                    end_addr, max(unremovable_huff_chunks, key=lambda x: x[1])[1]
+                    end_addr,
+                    max(unremovable_huff_chunks, key=lambda x: x[1])[1]
+                    - ORIG_FTPR_OFFSET,
                 )
-            end_addr -= ORIG_FTPR_OFFSET
 
         return end_addr
 
