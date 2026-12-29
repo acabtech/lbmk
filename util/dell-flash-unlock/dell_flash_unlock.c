@@ -124,10 +124,11 @@ check_lpc_decode(void)
 		if ((reg_val & 1) == 0)
 			gen_dec_free = i;
 
-		/* Check if the current range register matches port 0x910.
-		 * 0x911 doesn't need to be checked as the LPC bridge only
-		 * decodes at the dword level, and thus a check is redundant */
-		if ((0x910 & ~mask) == base_addr) {
+		/* Check if the current range register matches port 0x910
+		 * and is enabled. 0x911 doesn't need to be checked as the
+		 * LPC bridge only decodes at the dword level, and thus a
+		 * check is redundant */
+		if ((reg_val & 1) && (0x910 & ~mask) == base_addr) {
 			return 0;
 		}
 	}
