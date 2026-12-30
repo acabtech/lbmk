@@ -116,8 +116,12 @@ void
 print_stats(void)
 {
 	long stdin_pos;
-	if ((stdin_pos = ftell(stdin)) == -1)
-		err(EXIT_FAILURE, NULL);
+	if ((stdin_pos = ftell(stdin)) == -1) {
+		/* stdin is not seekable (e.g. a pipe); position unknown. */
+		printf ("%d %d %d @?\n", freq_data, freq_separator,
+		    FREQ_DATA_THRESHOLD);
+		return;
+	}
 	printf ("%d %d %d @%ld\n", freq_data, freq_separator,
 	    FREQ_DATA_THRESHOLD, stdin_pos - sizeof(frame));
 }
